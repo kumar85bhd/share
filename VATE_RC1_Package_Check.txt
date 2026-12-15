@@ -1,0 +1,26 @@
+63927443b8597afc84d66d2c9c8a8cced3d23f5e7f43114a3d5733001b981f57  ../../VATE_V6_Engineering_Release_Candidate.zip
+No errors detected in compressed data of ../../VATE_V6_Engineering_Release_Candidate.zip.
+Release 6.0.0rc1 350 hashes verified
+3.10.12 135 test cases, no skips or failures. Verified sample script hashes, mappings, automated approval bindings, 3 clean runs, feedback outcomes and source digest.
+Frozen suite 8a6312190cb99aae024b08d005da62f71b4469d3b4e1ebb91d8c543549d67ffb
+Clean run IDs 9209b3d7e0ee4f0383ee3cb2a4842e03 de6a668221c14b709d1a6ffcbe1d92d6 74578160b8ef4f4f86f2eed0ea96b2ad
+3.12.16 135 test cases, no skips or failures. Verified sample script hashes, mappings, automated approval bindings, 3 clean runs, feedback outcomes and source digest.
+Frozen suite e12cb898cfc281a76a21194e5eb4279285097e04faf082d83dd6f24b889ee791
+Clean run IDs caa0f43e29c44af693230f291b8051a5 f7d74fe1195044edbd01bbcd5ed502e2 bb2b5f775d354f7e86b415c425b7d0c9
+No inference about human acceptance, the internal model, security approval or independent holdout results.
+Reference pins and saved outcomes, nine feedback trials, setup, browser, upgrade and load records verified. Temporary research artifacts are digest records only.
+Extended exercise, walkthrough and saved axe results verified.
+AssertionError: README.md
+PASS digest mismatch rejected on disposable copy
+/workspace/scratch/aee77b974ee9/repo/verified-ai-test-engineering/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS clean extraction imports packaged service, contracts parse, Control Center and health respond
+.................                                                        [100%]
+=============================== warnings summary ===============================
+../../../workspace/scratch/aee77b974ee9/repo/verified-ai-test-engineering/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/scratch/aee77b974ee9/repo/verified-ai-test-engineering/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 1 warning in 5.36s
+PASS
