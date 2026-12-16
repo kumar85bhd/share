@@ -1,384 +1,350 @@
-VATE V6 RC6 — Final Functional Completion and Stabilization Mandate
+VATE V6 RC6 — Office Development, Functional Completion and Native Platform Stabilization
 
-Product Engineering Closure, Native Windows Execution, Bug Fixes and Office Deployment Readiness
+1. Role and responsibility
 
+Act as a senior product engineering team with expertise in:
 
----
+- Software architecture.
+- Python and FastAPI.
+- React and TypeScript.
+- AI-assisted test engineering.
+- pytest, HTTPX and Playwright.
+- Windows and Linux execution.
+- Application security.
+- Enterprise UX.
+- Software quality assurance.
+- Release engineering.
 
-1. Development baseline
+You are responsible for continuing development of an existing product, correcting defects, completing partially implemented features and preparing a stable release for office UAT.
 
-Continue development from the latest integrated and independently reviewed WP-D repository.
+Do not restrict your work to recommendations or documentation. Inspect the repository, modify the actual implementation, execute tests, fix defects and verify the resulting product.
 
-Baseline details
+2. Development baseline
 
-- Repository: "VATE_V6_RC5_WP_D.zip"
-- Version: "6.0.0rc5.dev3"
-- Recovery checkpoint: "wpd-package"
-- Regression identities: 215
-- Reported Linux Python 3.10.12 regression: 215/215
-- Reported Linux Python 3.12.16 regression: 215/215
-- Evidence inventory: 1,137 hashes independently verified
-- Independently calculated ZIP SHA-256:
+The supplied repository is:
 
-"cf01b0a25bebd24755dad112b802ff42810fec3a816afd045d3267398658e4b4"
+- Product: Verified AI Test Engineering (VATE).
+- Package: VATE_V6_RC5_WP_D_Office_Lite.zip.
+- Baseline version: 6.0.0rc5.dev3.
+- Original recovery checkpoint: wpd-package.
+- Target release: VATE V6 RC6.
+- Office development branch: rc6-office.
+- Original regression baseline: 215 distinct regression identities.
+- Previously reported Linux Python 3.10.12 results: 215/215.
+- Previously reported Linux Python 3.12.16 results: 215/215.
 
-Integrated development history
+The Office Lite package is derived from the complete integrated WP-D repository.
 
-- WP-B: Discovery and application understanding.
-- WP-A.2: Execution engineering and operational improvements.
-- WP-C: Intelligent Scenario Engineering.
-- WP-D: Controlled integration of both development branches.
-- RC6: Final functional completion and stabilization.
+The historical verification directory was removed solely to reduce package size for transfer.
 
-Do not restart development.
+All other retained files were verified as byte-for-byte identical to the original package when the lightweight package was created.
 
-Do not create another parallel development branch strategy.
+Do not interpret missing historical verification artifacts as missing product functionality.
 
-Do not replace the existing product with a new implementation.
+Do not fabricate or reconstruct historical verification results.
 
-Preserve all working functionality, historical compatibility, existing regression identities and established product decisions.
+Create fresh RC6 office verification evidence.
 
+3. Parallel development and integration constraint
 
----
+A separate RC6 development session is temporarily paused in ChatGPT Work.
 
-2. Primary objective
+Its current implementation state is not available in this office repository.
 
-Deliver a stable, practically usable and professionally designed VATE product that is ready for meaningful office UAT.
+Therefore:
 
-RC6 must:
+1. Continue from the supplied WP-D Office Lite baseline.
+2. Preserve a clean baseline checkpoint.
+3. Create a dedicated rc6-office development branch where Git is available.
+4. Record all source modifications.
+5. Maintain logical, reviewable commits.
+6. Avoid unnecessary architectural changes.
+7. Preserve existing API contracts and persistent data compatibility.
+8. Document changes to shared interfaces.
+9. Record all newly added regression identities.
+10. Prepare the implementation for later integration with the paused RC6 development session.
 
-1. Fix existing functional defects.
-2. Complete internally resolvable partially implemented features.
-3. Implement missing native Windows execution capabilities.
-4. Improve the quality of Scenario Engineering.
-5. Complete practical Unit, API and UI execution workflows.
-6. Resolve remaining lifecycle inconsistencies.
-7. Improve usability without unnecessary redesign.
-8. Verify the complete product through actual end-to-end testing.
-9. Provide one consolidated, recoverable release package.
-10. Clearly identify only those remaining limitations that genuinely require external infrastructure, authorization or qualification.
+Do not assume that either development branch will automatically supersede the other.
 
-Office UAT must validate a substantially complete product.
+The final integration will compare both implementations, retain the strongest verified changes and resolve conflicts explicitly.
 
-It must not become a substitute for unfinished product engineering.
+4. Product objective
 
-RC6 is not a feature expansion release.
+VATE is an evidence-grounded AI test engineering application that supports:
 
+- Application Discovery.
+- Business-oriented application understanding.
+- Scenario identification.
+- Scenario validity assessment.
+- Scenario completeness assessment.
+- Detailed test case generation.
+- Human review and approval.
+- Deterministic automation generation.
+- Test data management.
+- Unit, API and UI execution.
+- Execution result collection.
+- Defect-based test quality validation.
+- AI-assisted test improvement.
+- End-to-end traceability.
+- Reporting.
 
----
+The product must identify meaningful tests, not simply generate large quantities of test scripts.
 
-3. Current acceptance baseline
+The intended user is an ordinary authorized test engineer.
 
-The WP-D delivery reported:
+The entire supported lifecycle should be accessible through the Control Center.
 
-Acceptance status| Count
-Verified within documented scope| 22
-Partial| 15
-Not implemented| 2
-Blocked by external dependency| 1
-Total| 40
+5. Non-negotiable product decisions
 
-The existing 215 passing regression tests do not establish that all 40 product acceptance criteria are complete.
+Preserve the following:
 
-Before implementation:
-
-- Read the actual WP-D acceptance matrix.
-- Review every partial, missing and externally blocked criterion.
-- Review the implementation and evidence associated with each criterion.
-- Identify the exact remaining engineering work.
-- Identify genuine external dependencies.
-- Reassess previously verified criteria affected by RC6 changes.
-
-Do not blindly carry forward previous status classifications.
-
-3.1 Mandatory closure classification
-
-Classify each outstanding item into one of the following categories:
-
-Category| Meaning
-A| Existing implementation defect
-B| Incomplete implementation
-C| Missing implementation
-D| Implemented but insufficiently verified
-E| Genuine external dependency
-F| Requirement clarification needed
-
-Categories A, B and C must receive engineering attention during RC6.
-
-Category D must be verified wherever the necessary environment is available.
-
-Category E must have an exact blocker, responsible owner and closure procedure.
-
-Category F must not be resolved by silently changing the approved product scope.
-
-Do not classify missing implementation as an external verification dependency.
-
-
----
-
-4. Non-negotiable product decisions
-
-Preserve the established product scope.
-
-4.1 Operating model
-
-- Local-first application.
-- Single-user product workflow.
-- No mandatory administrator, designer, reviewer or operator roles.
+- Python and FastAPI backend.
+- React and TypeScript frontend.
+- Prebuilt production frontend.
+- Python 3.10.12 minimum baseline.
 - Windows and Linux support.
-- Python 3.10.12 minimum supported baseline.
-- Prebuilt React production frontend.
-- FastAPI backend.
-- No Node.js requirement for normal product operation.
-- No routine CLI interaction after startup.
-- Clean mode by default.
-- Optional sample or demonstration mode.
+- Local-first deployment.
+- Single-user application workflow.
+- No mandatory application administrator, reviewer or operator roles.
+- Local, GitHub and authorized corporate Git repositories.
+- Global one-time LLM configuration.
+- Internal OpenAI-compatible LiteLLM support.
+- Authorized HTTP model endpoints.
+- Optional requirements.
+- Unit, API and UI testing.
+- Python Playwright for UI automation.
+- Human approval before publication and execution.
+- Deterministic typed automation compiler.
+- Independent application lifecycle ownership.
+- Clean startup mode by default.
+- Optional demonstration mode.
 
-Human approval is a workflow checkpoint, not a separate user identity.
+Do not introduce unnecessary microservices, distributed infrastructure, new frontend frameworks or competing subsystems.
 
-Operating system permissions and corporate security authorization remain separate from application roles.
+6. Start with actual repository inspection
 
-4.2 Repository support
+Before making changes:
 
-Preserve:
+1. Inspect the repository structure.
+2. Read README and existing product documentation.
+3. Inspect pyproject.toml and dependency lock files.
+4. Inspect Windows and Linux setup scripts.
+5. Inspect the backend architecture.
+6. Inspect frontend workspaces.
+7. Inspect existing execution providers.
+8. Inspect test generation and compiler contracts.
+9. Inspect persistence and migrations.
+10. Inspect all available regression tests.
+11. Inspect available acceptance matrices and issue registers.
+12. Identify missing verification-only resources.
+13. Establish actual current functionality.
+14. Record the initial repository fingerprint and Git state.
 
-- Local repositories.
-- GitHub repositories.
-- Authorized corporate Git repositories.
+Run the existing regression suite where possible.
 
-4.3 Application independence
+Do not assume that the historical 215/215 result applies to the current office environment.
 
-The application under test must remain independently managed by its owner.
+Classify failures as:
 
-VATE must not require ownership of the application startup, installation or shutdown lifecycle.
+- Product defect.
+- Environment dependency.
+- Missing historical verification artifact.
+- Platform limitation.
+- External authorization dependency.
+- Test defect.
 
-VATE may verify readiness and manage its own test workers, browsers, fixtures and execution artifacts.
+Do not delete or weaken tests to obtain passing results.
 
-Stopping VATE must not terminate the independently managed application.
+Create:
 
-4.4 Requirements are optional
+- RC6_OFFICE_BASELINE.md
+- RC6_OFFICE_ISSUES.md
+- RC6_OFFICE_WORK_STATE.md
+
+Keep initial planning concise and proceed to implementation.
+
+7. Priority order
+
+Implement in the following order:
+
+P0 — Mandatory
+
+1. Installation and startup stability.
+2. Actual internal LLM connectivity.
+3. Native Windows execution.
+4. Unit, API and UI execution integration.
+5. Scenario correctness and meaningful test generation.
+6. Review and approval integrity.
+7. Test data and expected outcome correctness.
+8. Critical functional bug fixes.
+9. Persistence and lifecycle consistency.
+10. Complete end-to-end verification.
+
+P1 — High priority
+
+1. Dynamic UI Discovery.
+2. Semantic duplicate detection.
+3. Coverage gap assessment.
+4. Structured test case editing.
+5. Execution progress and results usability.
+6. Historical traceability.
+7. Interrupted fixture reconciliation.
+8. Reporting consistency.
+9. Large-scale generation and recovery.
+
+P2 — Only after mandatory closure
+
+Minor cosmetic improvements and nonessential usability refinements.
+
+Do not expand the product scope.
+
+8. Office installation and startup
+
+Inspect the actual office environment.
+
+Identify:
+
+- Operating system and version.
+- Python version.
+- Available Python interpreters.
+- pip availability.
+- Virtual environment support.
+- Approved package repositories.
+- Network restrictions.
+- Browser availability.
+- Playwright availability.
+- Corporate execution policies.
+- Available isolation capabilities.
+
+Fix actual installation issues.
 
 Support:
 
-- Code-based Scenario Engineering.
-- Requirements-based Scenario Engineering.
-- Combined code and requirements-based Scenario Engineering.
+- setup_windows.bat
+- start_windows.bat
+- stop_windows.bat
+- Windows health check
+- Windows verification harness
 
-Do not make requirements mandatory.
+Preserve Linux scripts.
 
-4.5 Global LLM configuration
+Windows operation must not require changing corporate PowerShell execution policies.
 
-Preserve one-time global LLM configuration in Settings.
+Verify:
 
-Support the authorized internal OpenAI-compatible LiteLLM endpoint, including HTTP where explicitly permitted.
+- Fresh installation.
+- Repeat installation.
+- Missing pip diagnostics.
+- Paths containing spaces.
+- Unicode paths.
+- Dependency failures.
+- Startup and shutdown.
+- Stale process marker recovery.
+- Existing workspace preservation.
 
-Do not introduce repeated project-level model configuration.
+Do not bypass corporate security controls.
 
-4.6 Testing layers
+Do not install system-level components or change security policies without explicit authorization.
 
-Preserve complete product support for:
+9. Internal LLM integration
 
-- Unit.
-- API.
-- UI.
+Verify the actual internal OpenAI-compatible endpoint using authorized credentials.
 
-Do not remove a testing layer to simplify release acceptance.
+Support the available internal models through the existing global Settings interface.
 
-4.7 Design and execution independence
+Verify:
 
-The following must remain possible without a running application:
+- HTTP and HTTPS configuration as authorized.
+- Base URL handling.
+- Model selection.
+- API authentication.
+- Connectivity testing.
+- Request timeout.
+- Structured response parsing.
+- Invalid response handling.
+- Retry.
+- Cancellation.
+- Partial result retention.
+- Actionable error reporting.
 
-- Static Discovery.
-- Application understanding.
-- Scenario identification.
-- Scenario validation.
-- Detailed test case generation.
-- Review.
-- Approval.
-- Script publication.
-- Script export.
+Do not require model configuration for every project.
 
-Runtime URLs and execution data must only be required when relevant.
+Do not hardcode endpoint credentials.
 
+Do not expose secrets in prompts, logs, generated scripts or reports.
 
----
+Treat repository contents, requirements and application evidence as untrusted input.
 
-5. RC6 workstreams
+Distinguish actual internal model performance from controlled or mocked model responses.
 
-ID| Workstream| Priority
-RC6.0| Baseline verification and complete defect inventory| P0
-RC6.1| Native Windows execution implementation| P0
-RC6.2| Execution engineering completion and simplification| P0
-RC6.3| Discovery and application understanding completion| P0
-RC6.4| Scenario intelligence and validity improvements| P0
-RC6.5| Detailed test generation, data and assertion quality| P0
-RC6.6| Enterprise UX and review workflow stabilization| P0
-RC6.7| Lifecycle, persistence and traceability completion| P0
-RC6.8| Defect validation and independent quality evaluation| P0
-RC6.9| Installation, recovery and operational readiness| P0
-RC6.10| Full regression and independent acceptance| P0
-RC6.11| Final packaging and release assessment| P0
+Record real model integration results without recording sensitive credentials or proprietary application contents in transferable evidence.
 
-Prioritize critical functional defects and missing capabilities over cosmetic improvements.
+10. Native Windows execution — critical implementation gap
 
-Do not introduce unrelated features.
+The previous WP-D implementation contains Windows capability probes but does not contain a fully implemented and qualified native Windows execution provider.
 
+Capability probes are not equivalent to working execution.
 
----
-
-6. RC6.0 — Baseline verification and defect inventory
-
-6.1 Verify the supplied repository
-
-Before changing source code:
-
-- Verify ZIP integrity.
-- Verify the baseline SHA-256.
-- Verify the evidence inventory.
-- Verify the integrated version.
-- Verify all 215 regression identities.
-- Inspect existing acceptance matrices.
-- Inspect previous implementation decisions.
-- Inspect persistent development state.
-- Identify existing platform limitations.
-
-6.2 Perform a targeted source audit
-
-Review the actual implementation of:
-
-- Discovery.
-- Scenario identification.
-- Scenario validity.
-- Coverage assessment.
-- Detailed generation.
-- Typed operation contracts.
-- Compiler.
-- Approval and publication.
-- Test data.
-- Execution providers.
-- Worker lifecycle.
-- Job services.
-- Persistence.
-- Traceability.
-- Reports.
-- Frontend state management.
-- Installation and startup scripts.
-
-Do not rely exclusively on previous status reports.
-
-6.3 Establish a consolidated closure register
-
-Preserve and reconcile:
-
-- UAT-01 through UAT-20.
-- Original 35 independent review findings.
-- WPA1-01 through WPA1-12.
-- WPB-F01 through WPB-F11.
-- A2-F01 through A2-F10.
-- WP-C findings.
-- WP-D findings.
-- D-AC01 through D-AC40.
-
-Do not renumber existing issues.
-
-Do not duplicate the same underlying issue across multiple registers.
-
-Use cross-references.
-
-For each outstanding issue record:
-
-- Original identity.
-- Description.
-- Priority.
-- Current implementation status.
-- Root cause.
-- Affected components.
-- Proposed correction.
-- Verification method.
-- External dependency, if any.
-- Closure evidence.
-
-Use new RC6 issue identities only for genuinely new defects.
-
-6.4 Establish a bounded implementation plan
-
-Complete baseline inspection and move promptly into implementation.
-
-Do not consume the development session producing another extensive planning document.
-
-
----
-
-7. RC6.1 — Native Windows execution implementation
-
-This is a critical missing product capability.
-
-The current WP-D package includes Windows capability probes but does not contain a complete native Windows execution worker.
-
-Do not treat capability probes as a functioning execution provider.
-
-7.1 Windows functional objective
+10.1 Functional requirement
 
 An authorized Windows user must be able to:
 
-1. Install and start VATE.
-2. Register an independent application repository.
-3. Generate and approve tests.
-4. Configure a supported Python environment.
-5. Configure API and UI execution URLs where relevant.
-6. Select approved tests.
-7. Select test data.
-8. Select supported browser execution mode.
-9. Execute tests.
-10. Observe actual progress.
-11. Cancel execution.
-12. Inspect results.
-13. Inspect failure evidence.
-14. Rerun failed tests or records.
-15. Preserve execution history and traceability.
+1. Select a project.
+2. Select approved published tests.
+3. Configure relevant Python environments.
+4. Configure relevant API and UI endpoints.
+5. Select test data.
+6. Select supported browser mode.
+7. Execute tests.
+8. Observe actual progress.
+9. Cancel execution.
+10. Inspect results.
+11. Inspect failure evidence.
+12. Rerun failed tests or records.
 
-The user must not need to understand internal execution provider protocols.
+The user must not need to understand internal provider protocols.
 
-7.2 Feasibility-first implementation
+10.2 Execution feasibility
 
-Before implementing the complete Windows provider, establish the practical supported security and execution mechanism.
+Inspect the existing Linux execution provider and reuse its contracts.
 
-Evaluate available Windows capabilities, including:
+Evaluate practical Windows mechanisms, including:
 
 - Restricted process creation.
 - Job Objects.
 - Restricted tokens.
-- AppContainer or other approved isolation mechanisms.
-- Dedicated execution identities where required.
-- Private working directories and ACLs.
-- Controlled network access.
+- AppContainer.
+- Dedicated execution identities where approved.
+- Private working directories.
+- ACL-based filesystem protection.
+- Authorized network destination restrictions.
 - Browser profile isolation.
+- Resource limits.
 - Process tree cleanup.
-- Resource containment.
 
-Select the simplest mechanism that actually satisfies the required execution and security properties.
+Choose the simplest approved mechanism that satisfies the required security properties.
 
-Do not assume that any one Windows mechanism provides all necessary isolation.
+A virtual environment alone is not a security boundary.
 
-A Job Object alone is not a filesystem, network or credential security boundary.
-
-A Python virtual environment alone is not a security boundary.
+A Job Object alone is not a filesystem, credential or network security boundary.
 
 Do not introduce unrestricted host execution as a fallback.
 
-7.3 Windows execution worker
+If corporate restrictions prevent a mandatory isolation mechanism, document the exact blocker and continue other development tasks.
 
-Implement a complete provider candidate covering:
+10.3 Implement the Windows provider
+
+Implement or complete:
 
 - Execution request validation.
-- Approved publication verification.
+- Exact approved publication binding.
 - Source snapshot authorization.
-- Python environment validation.
+- Independent Python environment validation.
 - Controlled process launch.
-- Layer-specific configuration.
-- Working directory isolation.
-- Runtime credential handling.
-- Authorized destination enforcement.
+- Layer-specific runtime configuration.
+- Private working directories.
+- Credential references.
+- Authorized network destinations.
 - Actual result collection.
 - Timeout.
 - Cancellation.
@@ -387,319 +353,158 @@ Implement a complete provider candidate covering:
 - Worker failure recovery.
 - Durable execution ledger integration.
 
-Reuse existing execution interfaces and result contracts.
+Reuse existing provider interfaces.
 
-Do not create a separate Windows-only product workflow.
+Do not create a separate Windows-only application workflow.
 
-7.4 Native Unit execution
+10.4 Unit execution
 
-Support actual execution of approved pytest scripts.
+Verify actual pytest execution.
 
-Verify:
+Requirements:
 
-- Application service is not required.
-- Relevant source is accessible.
-- Supported Python environment is used.
+- The application service need not be running.
+- Relevant source is available.
+- Independent Python environment is supported.
 - Required dependencies are available.
-- Unrelated API and UI URLs are not required.
-- Test results are collected automatically.
-- Assertion failures are reported correctly.
-- Cancellation and timeout work.
-- Unauthorized host resources remain inaccessible.
+- No unrelated API or UI URL is required.
+- Assertions execute.
+- Results are automatically collected.
+- Failures are accurately reported.
+- Timeout and cancellation work.
+- Unauthorized resources remain inaccessible.
 
-7.5 Native API execution
+10.5 API execution
 
-Support actual execution of approved HTTPX-based tests.
+Verify actual HTTPX execution.
 
-Verify:
+Support:
 
-- Authorized API destination.
-- Request construction.
-- Request data.
+- Authorized API endpoints.
+- Request parameters.
+- Request bodies.
 - Authentication references.
-- Response assertions.
+- Response status assertions.
+- Response structure assertions.
+- Business value assertions.
 - Response extraction.
 - Dependent inputs.
-- Supported setup and cleanup.
-- Multiple records.
+- Authorized setup and cleanup.
+- Multiple data records.
 - Failed-record rerun.
-- Actual result collection.
 
-Do not disable TLS verification.
+Preserve TLS verification.
 
-Do not permit unrestricted redirects or destinations.
+Do not permit unauthorized redirects or destinations.
 
-7.6 Native UI execution
+10.6 UI execution
 
-Support actual Python Playwright execution.
+Verify actual Python Playwright execution.
 
-Verify:
+Support:
 
-- Fresh browser context.
-- Isolated browser profile.
-- Authorized application destination.
+- Chromium.
+- Fresh browser contexts.
+- Isolated browser profiles.
+- Authorized UI endpoints.
 - Evidence-backed locators.
-- Test data entry.
+- Form interactions.
 - Navigation.
+- Validation messages.
 - Business assertions.
 - Parameterized expected outcomes.
 - Failure reporting.
 - Browser process cleanup.
 - Automatic result collection.
 
-Support Chromium as the initial qualified browser.
+Support headless execution.
 
-Do not add unnecessary browser engines during RC6.
+Implement actual headed execution where a qualified isolated desktop mechanism is available.
 
-7.7 Native Windows verification
+Do not claim headed support based on screenshots, video playback or hidden framebuffer execution.
 
-Where an actual Windows environment is available, run:
+Do not expose the user's existing browser profile, clipboard or unrelated desktop credentials.
 
-- Fresh installation.
-- Repeat installation.
-- Startup and shutdown.
-- Python 3.10.12 or supported newer runtime.
-- Paths containing spaces.
-- Unicode paths.
-- Independent Python environments.
+10.7 Application independence
+
+The application owner starts and stops the application under test.
+
+VATE verifies readiness.
+
+Stopping VATE must not terminate the independently managed application.
+
+VATE owns only its test workers, browser processes, authorized fixtures and execution artifacts.
+
+10.8 Native Windows qualification
+
+Use the actual office workstation where authorized.
+
+Verify:
+
 - Actual Unit execution.
 - Actual API execution.
 - Actual headless UI execution.
-- Actual headed UI execution where qualified.
+- Actual headed UI execution where supported.
+- Separate Python environments.
+- Multiple data records.
+- Actual assertion failure.
+- Failed-record rerun.
 - Cancellation.
 - Timeout.
-- Worker crash recovery.
-- Process tree cleanup.
+- Worker crash.
+- Browser cleanup.
+- Descendant cleanup.
 - Credential protection.
 - Filesystem restrictions.
 - Network restrictions.
 - Application independence.
 
-7.8 If native Windows access is unavailable
+Record actual evidence.
 
-Do not stop all RC6 work.
+Do not report simulated or mocked tests as native qualification.
 
-Complete the feasible implementation and verification harness.
+11. Execution configuration and usability
 
-Clearly distinguish:
+Simplify the existing Execution workspace.
 
-- Implemented and verified.
-- Implemented but not natively qualified.
-- Partially implemented.
-- Not implemented.
-- Blocked by specific Windows capabilities or external infrastructure.
+Preserve:
 
-Provide a practical Windows qualification procedure.
+- Configure.
+- Active run.
+- Results and history.
 
-Do not claim that Linux tests or mocked Windows APIs establish native Windows execution support.
-
-Do not spend the entire RC6 session on speculative Windows architecture.
-
-If a complete secure native provider cannot be established, preserve the verified Linux execution path and report the exact remaining blocker.
-
-
----
-
-8. RC6.2 — Execution engineering completion
-
-8.1 Headed Playwright execution
-
-Resolve WPA1-02 and A2-F02.
-
-Support actual visible browser execution where a qualified isolated desktop mechanism is available.
-
-The user should be able to observe the browser executing approved test actions.
-
-Preserve headless execution.
-
-Do not substitute:
-
-- Hidden framebuffer execution.
-- Recorded video.
-- Simulated browser interaction.
-- Screenshot playback.
-
-Do not expose the user's existing browser profile, desktop credentials, clipboard or unrelated desktop resources.
-
-Clearly distinguish implemented headed support from platform qualification.
-
-8.2 Independent Python environments
-
-Preserve the existing verified Linux independent environment capability.
-
-Extend it to Windows where supported.
-
-Allow:
-
-- VATE backend Python environment.
-- Separate Unit test Python environment.
-- Relevant API and UI execution environments where required.
-
-Provide actionable dependency and compatibility diagnostics.
-
-Do not require the backend and application tests to use identical Python versions.
-
-8.3 Practical execution configuration
-
-Simplify the Configure view.
-
-Display only relevant settings for the selected test layers.
+Only display settings relevant to selected testing layers.
 
 For Unit tests:
 
 - Python environment.
-- Relevant source authorization.
-- Test data and fixtures.
+- Source readiness.
+- Test data.
 
 For API tests:
 
-- API base URL.
+- API URL.
 - Authorized environment.
-- Credential references.
-- Test data and fixtures.
+- Credentials.
+- Test data.
 
 For UI tests:
 
-- UI base URL.
-- Browser execution mode.
-- Authorized environment.
-- Credential references.
-- Test data and fixtures.
+- UI URL.
+- Browser mode.
+- Credentials.
+- Test data.
 
-Keep advanced provider settings expandable.
+Keep advanced provider details expandable.
 
-Do not require unrelated configuration fields.
+Show clear readiness indicators.
 
-8.4 Source authorization
+Do not require unrelated URLs during test generation, approval or publication.
 
-Preserve the established source authorization boundary.
+Actual progress
 
-Review the practical usability of signed snapshot renewal.
+Display:
 
-Ensure:
-
-- Ordinary case edits do not require new source authorization.
-- Approval changes do not require unnecessary external intervention.
-- Script republication within an authorized source snapshot remains practical.
-- New source snapshots receive appropriate authorization.
-- Unauthorized source changes remain blocked.
-- Revocation and expiry remain effective.
-
-Provide clear UI status and actionable instructions.
-
-Do not introduce self-authorizing execution or editable security allowlists that defeat the established trust boundary.
-
-8.5 Secure runtime credentials
-
-Complete practical layer-specific credential handling.
-
-Support authorized secure references without embedding actual values in:
-
-- Test case descriptions.
-- Generated scripts.
-- AI prompts.
-- Logs.
-- Screenshots.
-- Browser traces.
-- Reports.
-- Traceability.
-- Exported artifacts.
-
-Preserve separation between model credentials and application credentials.
-
-Do not expose application credentials to Unit workers unless an explicitly approved supported contract requires them.
-
-Where sensitive UI execution prevents safe screenshot or trace collection, provide a clear evidence limitation.
-
-Do not claim enterprise credential-store integration unless actually implemented and qualified.
-
-8.6 Fixture ownership and interrupted cleanup
-
-Improve existing durable fixture ownership records.
-
-Support where applicable:
-
-- Authorized fixture setup.
-- Runtime-generated unique identifiers.
-- Response extraction.
-- Dependent inputs.
-- Exact owned-resource cleanup.
-- Idempotent compensation.
-- Failure cleanup.
-- Cancellation cleanup.
-- Interrupted-run reconciliation.
-
-Provide a practical reconciliation view or actionable status for unresolved external test resources.
-
-Do not automatically replay ambiguous writes.
-
-Do not delete resources whose ownership cannot be established.
-
-Do not mark unresolved cleanup as successful.
-
-8.7 Resource containment
-
-Preserve existing process and resource controls.
-
-Qualify delegated Linux cgroup support where available.
-
-Verify:
-
-- Aggregate memory limits.
-- CPU limits.
-- Process limits.
-- Execution time.
-- Output size.
-- Artifact size.
-- Temporary storage.
-- Descendant cleanup.
-
-Implement corresponding supported Windows controls.
-
-Do not claim aggregate containment from per-process limits alone.
-
-Retain fail-closed behavior where mandatory controls are unavailable.
-
-8.8 Network restrictions and HTTPS
-
-Preserve authorized destination enforcement.
-
-Support:
-
-- Approved HTTP endpoints.
-- Approved HTTPS endpoints.
-- Approved internal trust roots.
-- Hostname verification.
-- Authorized destination resolution.
-- Controlled redirects where supported.
-
-Improve authorized multi-origin UI workflows where feasible.
-
-Do not introduce unrestricted network access.
-
-Do not disable certificate verification to obtain passing tests.
-
-8.9 Multiple project operation
-
-Preserve predictable sequential execution scheduling.
-
-Concurrent execution is not mandatory.
-
-Verify:
-
-- Project-specific source authorization.
-- Project-specific data.
-- Project-specific credentials.
-- Project-specific artifacts.
-- Queue cancellation.
-- No cross-project result contamination.
-- No cross-project source or credential access.
-
-8.10 Execution progress
-
-Display actual:
-
-- Run status.
 - Current test.
 - Current record.
 - Completed tests.
@@ -707,168 +512,135 @@ Display actual:
 - Failed tests.
 - Blocked tests.
 - Elapsed time.
-- Cancellation state.
-
-Provide a compact live result table where practical.
+- Cancellation status.
 
 Do not simulate progress.
 
-8.11 Execution results
+Results
 
-Ensure results contain:
+Display:
 
 - Readable test title.
-- Test layer.
-- Test type.
-- Testing dimension.
+- Layer.
+- Type.
+- Dimension.
 - Data record.
 - Outcome.
 - Duration.
 - Failure reason.
 - Expected outcome.
-- Actual outcome where available.
+- Actual outcome.
 
-Provide expandable:
+Provide expandable logs, screenshots, traces, dataset revisions, script references and cleanup information.
 
-- Execution logs.
-- Screenshots.
-- Traces.
-- Script reference.
-- Dataset revision.
-- Cleanup status.
-- Technical diagnostics.
+Do not expose sensitive values.
 
-Preserve failed-record rerun and historical result integrity.
+12. Discovery and application understanding
 
+Improve the existing Discovery subsystem rather than replacing it.
 
----
+12.1 Source-only Discovery
 
-9. RC6.3 — Discovery and application understanding completion
+Must operate without:
 
-Do not redesign the entire Discovery subsystem.
+- Running application.
+- Runtime URL.
+- Browser.
+- Mandatory requirements.
+- Functioning LLM.
 
-Improve existing partial capabilities.
+AI enrichment is optional and separately invoked.
 
-9.1 Business-oriented application map
-
-Ensure application understanding is not merely a technical folder hierarchy.
+12.2 Business-oriented application map
 
 Represent:
 
 - Business modules.
 - User-facing features.
 - Business operations.
-- Relevant workflows.
+- Workflows.
 - UI pages.
-- API operations.
+- API endpoints.
 - Unit functions.
 - Constraints.
 - Dependencies.
 - State transitions.
 
-Identify relationships across modules where supported by evidence.
+Avoid presenting only a technical folder hierarchy.
 
-9.2 Static Discovery
-
-Preserve repository-only Discovery.
-
-Verify that it operates without:
-
-- A running application.
-- Runtime URLs.
-- A configured browser.
-- Mandatory requirements.
-- A functioning LLM connection.
-
-AI enrichment may be optional and separately invoked.
-
-9.3 UI element registry
+12.3 UI element registry
 
 Improve support for:
 
-- React components.
+- React.
 - JSX and TSX.
-- HTML templates.
+- HTML.
 - Forms.
 - Input fields.
 - Buttons.
 - Links.
-- Select controls.
+- Dropdowns.
 - Checkboxes.
-- Accessible roles.
 - Labels.
+- Accessible roles.
 - Test IDs.
 - Event handlers.
+- Input constraints.
+- Validation messages.
 - Conditional rendering.
 - State-dependent visibility.
 - Navigation.
-- Associated API calls.
-- Input constraints.
-- Validation messages.
+- Associated API operations.
 
-Do not limit useful source-based UI understanding to "index.html" and literal test IDs.
+Do not restrict useful UI understanding to index.html or literal test IDs.
 
-Preserve explicit evidence references.
+12.4 Authorized runtime observation
 
-9.4 Optional runtime observation
-
-Improve authorized observation of:
+Where authorized, support observation of:
 
 - JavaScript-rendered controls.
 - Dynamic forms.
+- Authenticated pages.
 - Conditional states.
-- Authenticated pages where explicitly authorized.
-- Navigation changes.
-- Accessible names.
 - Actual locator uniqueness.
-- Visible validation messages.
+- Navigation.
+- Validation messages.
 
-Do not bypass authentication or authorization.
+Do not bypass authentication or perform unauthorized destructive interactions.
 
-Do not perform unauthorized destructive interactions.
+12.5 API understanding
 
-Clearly distinguish static inference from runtime observation.
+Identify:
 
-9.5 API understanding
-
-Improve evidence for:
-
-- Methods.
-- Routes.
+- Methods and routes.
 - Parameters.
 - Request schemas.
-- Required fields.
-- Validation constraints.
-- Response schemas.
-- Business response values.
-- Error behavior.
+- Validation rules.
 - Authentication.
+- Response schemas.
+- Business values.
+- Error behavior.
 - Dependencies.
 - State changes.
 
-Do not restrict source-only API generation to simplistic literal GET responses when broader evidence-backed behavior is available.
+12.6 Unit understanding
 
-9.6 Unit understanding
-
-Improve evidence for:
+Identify:
 
 - Function signatures.
-- Input types.
-- Return values.
+- Inputs and outputs.
 - Guard conditions.
-- Decision branches.
+- Branches.
 - Exceptions.
-- Business calculations.
-- Boundary conditions.
-- Dependency calls.
+- Calculations.
+- Boundaries.
+- Dependencies.
 - Side effects.
 - Fixture requirements.
 
-Do not invent behavior unsupported by source or confirmed requirements.
+12.7 Evidence classification
 
-9.7 Evidence quality
-
-Retain explicit distinctions between:
+Distinguish:
 
 - Requirement evidence.
 - Source evidence.
@@ -878,122 +650,57 @@ Retain explicit distinctions between:
 - Conflicting evidence.
 - Unknown behavior.
 
-AI-generated explanations are not independent evidence.
+Do not treat AI-generated explanations as independent evidence.
 
+13. Scenario Engineering
 
----
+This is the core intelligence of VATE.
 
-10. RC6.4 — Scenario intelligence and validity improvements
+Do not optimize for scenario count.
 
-This is the core product intelligence workstream.
+Optimize for relevant, valid, meaningful and distinct test objectives.
 
-The objective is not to increase scenario counts.
+13.1 Separate lifecycle stages
 
-The objective is to improve the relevance, correctness, completeness and usefulness of identified scenarios.
+Preserve:
 
-10.1 Separate identification and detailed generation
-
-Preserve the existing Identify, Validate and Review lifecycle.
+1. Identify.
+2. Validate.
+3. Generate detailed cases.
+4. Review and approve.
 
 Scenario identification determines what should be tested.
 
 Detailed generation determines how it should be tested.
 
-Do not automatically create detailed cases for every discovered target.
-
-10.2 Testing classifications
+13.2 Testing classifications
 
 Preserve three independent classifications.
 
-Test layer
+Layer:
 
 - Unit.
 - API.
 - UI.
 
-Test type
+Type:
 
 - Positive.
 - Negative.
 - Boundary.
 
-Testing dimension
+Dimension:
 
 - Functionality.
 - Constraint.
 - Interaction.
 - Content.
 
-Ensure classifications remain consistent throughout:
+Do not force every discovered target into every possible combination.
 
-- Scenario identification.
-- Validation.
-- Detailed generation.
-- Review.
-- Publication.
-- Execution.
-- Traceability.
-- Reports.
+13.3 Scenario validity
 
-10.3 Improve meaningful scenario identification
-
-Identify:
-
-- Business functionality.
-- Input validation.
-- Business invariants.
-- Boundary conditions.
-- Error behavior.
-- State transitions.
-- Workflow dependencies.
-- Content correctness.
-- Relevant authorization behavior.
-- Cross-module interactions.
-
-Do not force every target into every layer, type and dimension combination.
-
-10.4 Improve scenario relevance
-
-Reject or flag:
-
-- Generic irrelevant scenarios.
-- Nonexistent functionality.
-- Invented UI elements.
-- Unsupported endpoints.
-- Unsupported business assumptions.
-- Scenarios unrelated to actual application behavior.
-
-Retain explanations and evidence.
-
-10.5 Improve semantic duplicate detection
-
-The existing normalized operation and input matching is useful but insufficient for all semantic duplicates.
-
-Improve detection of:
-
-- Equivalent testing objectives expressed differently.
-- Duplicate business behavior across multiple source targets.
-- Repeated objectives across batches.
-- Previously rejected objectives.
-- Existing approved objectives.
-- Historical revisions.
-
-Do not incorrectly merge genuinely distinct:
-
-- Boundaries.
-- Business rules.
-- State transitions.
-- Expected outcomes.
-- Testing layers.
-- Defect detection objectives.
-
-Use deterministic matching where practical and bounded AI-assisted comparison where appropriate.
-
-Uncertain semantic matches must remain reviewable.
-
-10.6 Complete validity gates
-
-Preserve and strengthen:
+Strengthen the existing six validity gates:
 
 - SV-01: Evidence support.
 - SV-02: Application relevance.
@@ -1002,263 +709,178 @@ Preserve and strengthen:
 - SV-05: Expected outcome and oracle validity.
 - SV-06: Automation readiness.
 
-Each gate must provide a meaningful explanation.
+Provide meaningful explanations.
 
-Do not rely on opaque confidence scores as the sole validity mechanism.
+Reject or flag:
 
-10.7 Feasibility assessment
+- Invented functionality.
+- Unsupported endpoints.
+- Invented UI elements.
+- Irrelevant generic scenarios.
+- Unsupported business assumptions.
+- Duplicate objectives.
+- Conflicting expected outcomes.
 
-Assess:
+Keep business validity separate from automation readiness.
 
-- Required application state.
-- Preconditions.
-- Data availability.
-- Dependency availability.
-- Fixture requirements.
-- Supported operations.
-- Locator evidence.
-- Environment requirements.
-- Authorization requirements.
+13.4 Semantic duplicate detection
 
-Distinguish a meaningful scenario from a currently executable scenario.
+Improve detection of equivalent objectives expressed differently.
 
-Do not discard valid business scenarios merely because automation is currently unavailable.
+Compare against:
 
-10.8 Expected outcome and oracle validity
+- Current candidates.
+- Existing approved cases.
+- Previously rejected cases.
+- Historical revisions.
+- Earlier generation batches.
 
-Do not assume that existing implementation behavior is always correct.
+Do not merge genuinely different boundaries, constraints, expected outcomes, testing layers or business behaviors.
 
-Distinguish:
+13.5 Oracle correctness
 
-- Explicit requirement.
-- Confirmed intended behavior.
-- Source-supported behavior.
-- Observed behavior.
-- Inferred behavior.
-- Conflicting behavior.
-- Unknown expected outcome.
+Existing implementation behavior is not automatically correct.
 
-Require appropriate human confirmation when the intended behavior cannot be established.
+Distinguish intended behavior from observed behavior.
+
+Where intended behavior cannot be established, require human confirmation.
 
 Do not generate tests that merely reproduce an existing application defect.
 
-10.9 Human confirmation
+13.6 Completeness
 
-Preserve revision-bound confirmation.
+Assess known coverage across:
 
-Record:
-
-- Exact scenario revision.
-- Confirmed behavior.
-- Supporting evidence.
-- Confirmation reason.
-- Timestamp.
-- Source version.
-
-Human confirmation must not bypass compiler validation or execution authorization.
-
-10.10 Completeness assessment
-
-Improve coverage gap identification against:
-
-- Business modules.
-- Business operations.
-- Known behaviors.
+- Modules.
+- Operations.
+- Behaviors.
 - Constraints.
-- Applicable testing layers.
-- Applicable test types.
-- Applicable testing dimensions.
+- Applicable layers.
+- Applicable types.
+- Applicable dimensions.
 
-Show uncovered and uncertain areas.
+Identify meaningful gaps.
 
-Do not present heuristic registry coverage as complete application coverage or measured code coverage.
+Do not describe registry coverage as complete application coverage or measured code coverage.
 
-10.11 Targeted additive generation
+13.7 Targeted generation
 
-Allow additional generation for:
+Allow additional generation for selected modules, operations, behaviors and coverage gaps.
 
-- Selected modules.
-- Selected business operations.
-- Specific behaviors.
-- Specific constraints.
-- Selected layers.
-- Selected dimensions.
-- Identified coverage gaps.
-
-Preserve existing approved scenarios and test cases.
+Preserve existing approved work.
 
 Do not regenerate the entire project unnecessarily.
 
-10.12 Large-scale processing
-
-Preserve UAT-20.
+13.8 Large-scale processing
 
 Verify:
 
-- Hundreds of discovered targets.
 - Bounded evidence packages.
 - Module-based processing.
 - Batch processing.
-- Duplicate prevention across batches.
+- Duplicate prevention.
 - Actual progress.
 - Cancellation.
 - Partial result retention.
-- Controlled retry.
-- Recovery after interruption.
+- Retry.
+- Interruption recovery.
 
 Use representative workloads of at least 300 targets and 40 behavior or rule records where feasible.
 
-Distinguish controlled source processing from actual LLM performance.
+Measure actual internal model behavior separately from deterministic source processing.
 
-Do not treat large generated objective counts as evidence of quality.
+14. Detailed test case generation
 
+Every detailed test case must include:
 
----
-
-11. RC6.5 — Detailed test generation and assertion quality
-
-11.1 Structured test case format
-
-Every detailed test case must contain:
-
-- Readable test case ID.
-- Related scenario.
+- Readable ID.
 - Title.
 - Business description.
 - Testing objective.
+- Related scenario.
 - Application module.
-- Test layer.
-- Test type.
-- Testing dimension.
+- Layer.
+- Type.
+- Dimension.
 - Preconditions.
 - Data requirements.
 - Ordered actions.
 - Corresponding expected outcomes.
 - Postconditions.
-- Cleanup requirements.
+- Cleanup.
 - Requirement mapping where available.
 - Evidence mapping.
 - Automation readiness.
-- Known limitations.
 - Source version.
 - Case revision.
 - Review status.
 
-11.2 Action and expected outcome mapping
+14.1 Assertion quality
 
-Every meaningful test action must have an appropriate expected outcome.
-
-Each expected outcome must be classified as:
+Every meaningful expected outcome must be mapped to:
 
 - Executable assertion.
 - Manual verification.
 - Unsupported automation requirement.
 
-Do not silently omit expected outcomes.
+Do not silently omit assertions.
 
-Do not represent comments as executable assertions.
-
-11.3 Unit test quality
-
-Generate meaningful tests covering supported:
-
-- Business calculations.
-- Return values.
-- Validation rules.
-- Exceptions.
-- Boundaries.
-- Branches.
-- Dependencies.
-- State transformations.
-
-Avoid meaningless assertions such as checking only that a result is not null.
-
-11.4 API test quality
-
-Generate appropriate:
-
-- Request method.
-- Endpoint.
-- Parameters.
-- Request body.
-- Authentication references.
-- Expected status.
-- Response structure.
-- Expected business values.
-- State verification.
-- Setup and cleanup.
-
-Do not rely solely on HTTP status assertions when meaningful business assertions are supported.
-
-11.5 UI test quality
-
-Generate appropriate:
-
-- Navigation.
-- Form interactions.
-- Input values.
-- Button interactions.
-- Visibility checks.
-- Enabled and disabled checks.
-- Validation messages.
-- Navigation assertions.
-- Content assertions.
-- State verification.
-- Workflow verification.
-
-Use evidence-backed locator strategies.
-
-Do not invent selectors or test IDs.
-
-11.6 Remove unnecessary template restrictions
-
-Review existing deterministic source-only templates.
-
-Address unnecessary restrictions involving:
-
-- Literal input examples.
-- Hardcoded demonstration values.
-- Specific filenames.
-- Simplistic endpoint patterns.
-- Narrow locator assumptions.
-
-Preserve deterministic compilation.
-
-Do not replace the compiler with unrestricted LLM-generated executable code.
-
-11.7 Assertion quality validation
-
-Detect and reject or flag:
+Reject or flag:
 
 - Tautological assertions.
 - Self-comparisons.
-- Generic unrelated visibility checks.
-- Status-only assertions where insufficient.
+- Meaningless non-null checks.
+- Unrelated visibility checks.
+- Status-only API assertions where insufficient.
 - Missing business assertions.
-- Unsupported expected values.
 - Unresolved data references.
 - Ambiguous locators.
-- Assertions inconsistent with approved intent.
+- Unsupported expected values.
 
-11.8 Locator handling
+14.2 Improve source-only generation
 
-Support evidence-backed locator strategies.
+Remove unnecessary restrictions involving:
 
-Retain:
+- Hardcoded demonstration values.
+- Specific filenames.
+- Simplistic GET endpoints.
+- Literal test IDs.
+- Narrow input patterns.
 
-- Locator source.
-- UI element identity.
-- Interaction compatibility.
-- Uniqueness evidence where available.
-- Runtime readiness.
+Preserve deterministic compilation.
 
-Do not silently substitute a locator after approval.
+Do not replace the typed compiler with unrestricted LLM-generated executable code.
 
-Locator repair must be a reviewable revision proposal.
+14.3 Locator integrity
 
-11.9 Test data registry
+Use evidence-backed locators.
 
-Preserve and complete support for:
+Do not silently change approved locators during execution.
+
+Locator repair must be a reviewable proposal requiring appropriate reapproval.
+
+14.4 Contextual AI assistance
+
+Support reviewable proposals for:
+
+- Additional scenarios.
+- Improved descriptions.
+- Improved actions.
+- Improved expected outcomes.
+- Missing negative tests.
+- Boundary conditions.
+- Test data suggestions.
+- Failure analysis.
+- Locator repair.
+- Weak-test strengthening.
+
+Show existing content, proposed changes, reason, evidence and affected assertions.
+
+Do not silently overwrite approved cases.
+
+15. Test data and fixture management
+
+Preserve and complete:
 
 - Common data.
 - Environment-specific data.
@@ -1268,7 +890,7 @@ Preserve and complete support for:
 - Secure references.
 - Expected values.
 
-Preserve manual entry and supported CSV, Excel and JSON imports.
+Support manual entry and CSV, Excel and JSON imports.
 
 Verify:
 
@@ -1282,19 +904,13 @@ Verify:
 - Scope resolution.
 - Missing versus intentionally empty values.
 
-11.10 Parameterized expected outcomes
+Parameterized outcomes
 
-Preserve the integrated WP-D implementation.
+Support compatible multiple records using one approved test definition across Unit, API and UI.
 
-Verify parameterized expected outcomes across Unit, API and UI.
+Do not generate duplicate scripts for every record.
 
-A single approved test definition should support multiple compatible records without generating duplicate scripts.
-
-Do not permit data changes to silently alter the approved assertion intent.
-
-Materially different behavior must require separate approved cases or explicitly approved supported outcome branches.
-
-11.11 Approval and execution binding
+Do not permit runtime data to silently change approved assertion intent.
 
 Preserve exact binding between:
 
@@ -1307,62 +923,29 @@ Preserve exact binding between:
 - Published script.
 - Execution result.
 
-Reject unresolved or unauthorized references.
+Fixtures
 
-Verify failed-record rerun and historical compatibility.
+Support authorized:
 
-11.12 Contextual AI assistance
+- Setup.
+- Unique generated identifiers.
+- Response extraction.
+- Dependent inputs.
+- Exact owned-resource cleanup.
+- Idempotent compensation.
+- Failure cleanup.
+- Cancellation cleanup.
+- Interrupted-run reconciliation.
 
-Complete contextual proposal workflows for:
+Do not automatically replay ambiguous writes.
 
-- Additional scenarios.
-- Improved descriptions.
-- Improved steps.
-- Missing negative tests.
-- Boundary conditions.
-- Stronger assertions.
-- Test data suggestions.
-- Failure analysis.
-- Locator repair.
-- Weak-test strengthening.
+Do not delete resources whose ownership cannot be established.
 
-Display:
+Report unresolved cleanup accurately.
 
-- Existing content.
-- Proposed changes.
-- Reason.
-- Supporting evidence.
-- Affected assertions.
-- Automation implications.
+16. Enterprise UX
 
-Require user review and appropriate reapproval.
-
-Do not silently overwrite approved content.
-
-11.13 LLM integration safety
-
-Use bounded structured inputs and validated structured outputs.
-
-Treat source code, requirements, logs and runtime evidence as untrusted input.
-
-Do not allow embedded instructions to override product controls.
-
-Do not expose secrets or independent holdout defect information.
-
-Do not permit autonomous publication or unauthorized execution.
-
-
----
-
-12. RC6.6 — Enterprise UX and review stabilization
-
-The user expects a mature enterprise-level application.
-
-Do not undertake another complete visual redesign.
-
-Fix usability defects and complete existing workflows.
-
-12.1 Preserve the ten workspaces
+Preserve the ten existing workspaces:
 
 - Overview.
 - Projects.
@@ -1377,50 +960,46 @@ Fix usability defects and complete existing workflows.
 
 Do not add unnecessary top-level navigation.
 
-12.2 Review selection consistency
+16.1 Design principles
 
-Investigate the independently observed apparent mismatch between the highlighted queue item and the displayed detail panel in the WP-D Review and Validate screenshots.
+- Essential information first.
+- Supporting information expandable.
+- Technical details on demand.
+- Consistent action placement.
+- Readable typography.
+- Professional information hierarchy.
+- Minimal clutter.
+- Clear next actions.
+- Meaningful error messages.
+- Actual progress.
+- Context retention.
 
-Determine whether it is:
+16.2 Critical review selection issue
 
-- A visual focus issue.
-- A selection state issue.
-- A stale detail issue.
-- A navigation issue.
-- An actual approval-target mismatch.
+Investigate the previously observed apparent mismatch between the highlighted queue item and displayed case details.
 
-Correct the root cause.
+Ensure that:
 
-Verify that the displayed case, selected case and approval target always refer to the intended exact revision.
+- Highlighted case.
+- Selected case.
+- Displayed details.
+- Edit target.
+- Approval target.
+- Rejection target.
 
-This is a critical review integrity requirement.
+All refer to the intended exact case revision.
 
-12.3 Scenario Engineering views
+Fix the root cause rather than only changing visual styling.
 
-Preserve:
+16.3 Review experience
 
-- Identify.
-- Validate.
-- Review.
+Preserve master-detail layout.
 
-Ensure the user can understand:
+Display:
 
-- What was identified.
-- Why it is relevant.
-- Whether it is valid.
-- What is missing.
-- Whether it is automatable.
-- What action should be taken next.
-
-12.4 Review layout
-
-Preserve professional master-detail presentation.
-
-Immediately display:
-
-- Readable title.
+- Title.
 - Description.
-- Testing objective.
+- Objective.
 - Layer.
 - Type.
 - Dimension.
@@ -1429,52 +1008,35 @@ Immediately display:
 - Actions.
 - Expected outcomes.
 
-Provide expandable supporting information for:
+Provide expandable data, evidence, requirements, dependencies, automation details and history.
 
-- Test data.
-- Requirements.
-- Evidence.
-- Dependencies.
-- Cleanup.
-- Automation details.
-- Revision history.
+Do not expose raw JSON, UUIDs or hashes by default.
 
-Do not expose raw JSON, long UUIDs, hashes or internal protocols by default.
+16.4 Structured editing
 
-12.5 Structured editing
+Normal users must not need to edit raw JSON.
 
-Complete structured editing for supported:
+Provide structured editing for supported descriptions, preconditions, actions, expected outcomes, data references and automation operations.
 
-- Descriptions.
-- Preconditions.
-- Steps.
-- Expected outcomes.
-- Data references.
-- Automation operations.
+16.5 Approval
 
-Do not require normal users to edit raw JSON.
-
-Retain advanced technical inspection where useful.
-
-12.6 Review actions
-
-Preserve:
+Support:
 
 - Edit.
 - Reject.
 - Approve.
 - Approve and next.
+- Bulk approval.
+- Bulk rejection.
 - Contextual AI assistance.
 
-Keep primary actions consistently positioned.
+Approval comments are optional.
 
-Approval comments must remain optional.
+Rejection reasons are mandatory only for rejection.
 
-Rejection reasons must be mandatory only when rejecting.
+16.6 Filtering
 
-12.7 Filtering and search
-
-Support independent combined filters for:
+Support combined filters for:
 
 - Module.
 - Layer.
@@ -1486,162 +1048,55 @@ Support independent combined filters for:
 - Execution status.
 - Source impact.
 
-Verify:
+Verify matching counts, clear filters, empty states and selection behavior.
 
-- Matching counts.
-- Clear filters.
-- Meaningful empty states.
-- Search behavior.
-- Large-list usability.
-- Consistent selection behavior.
-
-12.8 Bulk approval and rejection
-
-Complete negative and edge-case verification.
+16.7 Bulk operations
 
 Verify:
 
-- Individual selection.
-- Eligible matching selection.
-- Bulk approval.
-- Bulk rejection.
-- Mandatory rejection reason.
-- Mixed eligible and ineligible cases.
+- Selected cases.
+- Eligible cases.
+- Excluded cases.
 - Hidden filtered cases.
 - Stale revisions.
-- Changed source.
-- Concurrent job updates.
+- Source changes.
+- Mixed eligibility.
 - Partial failures.
-
-Display selected, eligible and excluded counts.
 
 Never silently approve hidden or ineligible cases.
 
-12.9 Context persistence
+16.8 Context persistence
 
-Preserve appropriate:
-
-- Search.
-- Filters.
-- Focused case.
-- Review position.
-- Selected module.
-- Expanded information.
-
-Verify navigation and refresh behavior.
+Preserve appropriate search, filters, focused case, review position and expanded information.
 
 Invalidate stale selections safely.
 
-12.10 Job experience
+16.9 Visual verification
 
-Improve actual processing status for:
-
-- Discovery.
-- Application understanding.
-- Scenario identification.
-- Validation.
-- Detailed generation.
-- Contextual AI proposals.
-- Publication.
-- Execution.
-
-Provide:
-
-- Current stage.
-- Elapsed time.
-- Completed scope.
-- Partial results.
-- Failure reason.
-- Cancellation.
-- Controlled retry.
-- Next action.
-
-Do not simulate progress.
-
-12.11 Guided Overview
-
-The Overview workspace should help the user understand:
-
-- Current project state.
-- Completed stages.
-- Pending actions.
-- Blockers.
-- Review requirements.
-- Published tests.
-- Execution results.
-- Quality findings.
-- Recommended next action.
-
-Do not present unrelated counters without actionable context.
-
-12.12 Visual acceptance
-
-Inspect actual browser screenshots of all ten workspaces at:
+Inspect actual browser screenshots at:
 
 - 1366 × 768.
 - 1920 × 1080.
 
 Verify both supported themes.
 
-Inspect representative:
+Inspect all ten workspaces.
 
-- Empty states.
-- Loading states.
-- Active jobs.
-- Failed jobs.
-- Validation conflicts.
-- Structured editors.
-- Approval dialogs.
-- Bulk selection.
-- Execution blockers.
-- Failure details.
-- Revision comparison.
-- Traceability navigation.
+Check loading, empty, failure, active job, editing, approval and execution result states.
 
-Verify keyboard navigation, contrast, readable typography, focus consistency and absence of unnecessary horizontal scrolling.
+Do not claim enterprise UX acceptance solely from successful frontend compilation.
 
-Do not claim enterprise UX acceptance based only on frontend compilation or automated accessibility checks.
+17. Lifecycle, persistence and traceability
 
-
----
-
-13. RC6.7 — Lifecycle, persistence and traceability
-
-13.1 Complete lifecycle consistency
-
-Verify safe navigation and backtracking across:
-
-Discovery
-
-→ Scenario identification
-
-→ Validation
-
-→ Detailed generation
-
-→ Review
-
-→ Approval
-
-→ Publication
-
-→ Test data
-
-→ Execution
-
-→ Results
-
-→ Quality improvement
-
-→ Traceability
+Verify safe navigation and backtracking across the complete product lifecycle.
 
 Do not silently discard work.
 
 Do not execute stale or unapproved revisions.
 
-13.2 Incremental Discovery
+17.1 Incremental Discovery
 
-Verify one mixed source-change workflow containing:
+Verify a mixed source-change workflow containing:
 
 - Added source.
 - Modified source.
@@ -1649,21 +1104,15 @@ Verify one mixed source-change workflow containing:
 - Unchanged source.
 - Unknown impact.
 
-Preserve unaffected:
-
-- Scenarios.
-- Approved test cases.
-- Published scripts.
-- Data contracts.
-- Historical results.
+Preserve unaffected scenarios, approvals, scripts, data and historical results.
 
 Flag affected cases for review.
 
 Do not silently rewrite approved scripts.
 
-13.3 Version management
+17.2 Version management
 
-Preserve distinct identities for:
+Preserve separate identities for:
 
 - Source version.
 - Scenario revision.
@@ -1673,28 +1122,21 @@ Preserve distinct identities for:
 - Dataset revision.
 - Execution run.
 
-Do not create unnecessary source versions for unchanged scans.
+Unchanged scans must not create unnecessary logical versions.
 
-Do not create new script versions merely because runtime URLs change.
+Changing a runtime URL must not create an unnecessary script revision.
 
-13.4 Historical compatibility
+17.3 Historical compatibility
 
-Verify:
+Preserve existing WP-D projects, approved cases, publications, datasets, results and artifacts.
 
-- Existing WP-D projects.
-- Existing approved cases.
-- Existing published scripts.
-- Existing datasets.
-- Existing results.
-- Existing evidence links.
+Use compatible migrations.
 
-Provide compatible migrations where necessary.
+Provide backup and rollback instructions.
 
-Do not overwrite historical approvals or execution results.
+17.4 Traceability
 
-13.5 Traceability completion
-
-Maintain the complete relationship:
+Maintain:
 
 Requirement or application evidence
 
@@ -1726,119 +1168,47 @@ Requirement or application evidence
 
 Requirements remain optional.
 
-13.6 Traceability UX
+Use a searchable matrix as the primary traceability view.
 
-Preserve the matrix as the primary traceability view.
+Provide contextual navigation and expandable technical details.
 
-Complete contextual navigation to:
+17.5 Recovery
 
-- Source evidence.
-- Requirements.
-- Behavior.
-- Scenario.
-- Test case.
-- Approval.
-- Published script.
-- Dataset.
-- Execution result.
-- Defect evidence.
-- Historical revision.
-
-Provide supporting graph and technical views on demand.
-
-13.7 Persistence and recovery
-
-Verify:
-
-- Job interruption.
-- Backend restart.
-- Worker interruption.
-- Partial result persistence.
-- Duplicate prevention after retry.
-- Execution ledger recovery.
-- Artifact integrity.
-- Historical result preservation.
-- Workspace isolation.
+Verify job interruption, backend restart, worker interruption, partial results, duplicate prevention, ledger recovery and artifact integrity.
 
 Do not report interrupted runs as successful.
 
-13.8 Reporting consistency
+17.6 Reports
 
-Ensure Reports accurately represent:
+Verify consistency of:
 
-- Identified behaviors.
-- Scenario coverage.
+- Scenario counts.
 - Validity.
+- Coverage gaps.
 - Review status.
-- Published scripts.
+- Published tests.
 - Execution results.
 - Defect detection.
-- Coverage gaps.
-- Source impact.
 - Historical revisions.
+- Source impact.
 
 Distinguish measured results from inferred assessments.
 
+18. Defect-based quality validation
 
----
+This is a mandatory product differentiator.
 
-14. RC6.8 — Defect validation and independent quality evaluation
+Use an independent application repository.
 
-This workstream is mandatory.
+Start with the included parcel_lab example for controlled verification.
 
-VATE must demonstrate meaningful test engineering quality, not merely successful script generation.
+Then use an authorized representative office application where available.
 
-14.1 Independent application evaluation
+Do not introduce defects into production applications.
 
-Use an application separate from the bundled VATE sample.
+Use disposable test environments or isolated application copies.
 
-Where feasible, include an additional representative application beyond the existing parcel fixture to expose overfitting to demonstration-specific templates.
-
-Use an independently authored reference scenario set.
-
-Keep reference answers separate from generation inputs.
-
-14.2 Scenario quality evaluation
-
-Measure where defensible:
-
-- Scenario relevance.
-- Evidence support.
-- Duplicate rate.
-- Oracle correctness.
-- Behavior coverage.
-- Constraint coverage.
-- Interaction coverage.
-- Content verification.
-- Automation readiness.
-- Assertion completeness.
-
-Where a defensible reference exists, report:
-
-- Precision.
-- Recall.
-- F1 score.
-
-Document the matching methodology.
-
-Do not fabricate reference sets after inspecting generated outputs.
-
-Do not claim complete application coverage from an incomplete reference set.
-
-14.3 Defect validation
-
-Preserve the separation between:
-
-- Feedback defects.
-- Independent holdout defects.
-
-Feedback defects may support test strengthening.
-
-Holdout defects must remain unavailable to generation and strengthening prompts.
-
-Do not expose holdout implementation details to the generation pipeline.
-
-14.4 Defect evaluation across all three layers
+18.1 Defect evaluation
 
 Demonstrate meaningful defects across:
 
@@ -1846,345 +1216,183 @@ Demonstrate meaningful defects across:
 - API.
 - UI.
 
-Where feasible, use multiple valid feedback defects per layer.
-
-Include business-specific defects, not only trivial execution failures.
-
-Examples of defect categories include:
-
-- Incorrect business calculations.
-- Missing validation.
-- Incorrect boundary handling.
-- Incorrect response content.
-- Incorrect state transitions.
-- Incorrect UI content.
-- Incorrect navigation.
-
-Use application-specific evidence to establish intended behavior.
-
-14.5 Defect validity
+Include incorrect business calculations, validation rules, boundary behavior, response content, state transitions and UI content where appropriate.
 
 Distinguish:
 
 - Valid detected defect.
 - Valid escaped defect.
-- Invalid defect trial.
-- Equivalent behavior.
-- Environment-blocked trial.
+- Equivalent defect.
+- Invalid trial.
+- Environment blocker.
 - Infrastructure failure.
 
 Do not count infrastructure failures as detected application defects.
 
-14.6 Weak-test improvement
+18.2 Weak-test improvement
 
-Demonstrate the complete loop:
+Demonstrate:
 
 1. Generate a test.
-2. Review and approve it.
-3. Publish it.
-4. Execute against the clean application.
-5. Verify clean execution passes.
-6. Execute against a valid feedback defect.
-7. Demonstrate that a weak assertion misses the defect.
-8. Analyze the escaped defect.
-9. Propose a stronger behavior-specific assertion.
-10. Review and approve the revision.
+2. Review and approve.
+3. Publish.
+4. Execute against clean application.
+5. Confirm clean pass.
+6. Execute against valid feedback defect.
+7. Demonstrate an escaped defect.
+8. Analyze the weak assertion.
+9. Propose stronger assertion.
+10. Review and reapprove.
 11. Republish.
-12. Execute against the clean application.
-13. Execute against the defective application.
-14. Demonstrate improved detection.
-15. Preserve both revisions and their evidence.
+12. Confirm clean pass.
+13. Confirm defective application fails.
+14. Preserve both revisions and evidence.
 
-Do not change expected behavior merely to detect a known mutant.
+18.3 Independent holdout
 
-14.7 Independent holdout evaluation
+Keep feedback and holdout defects separate.
 
-Provide a usable independent holdout evaluation mechanism.
+Do not expose holdout answers to generation or strengthening agents.
 
-Run actual holdout evaluation only where independent evaluator access and suitable protected defect sets are available.
+Do not fabricate independent holdout results.
 
-Do not inspect protected holdout answers for development feedback.
+18.4 Scenario quality
 
-Do not claim holdout success without actual independent evidence.
+Where an independently authored reference set exists, measure:
 
-14.8 Manual versus AI productivity
+- Relevance.
+- Evidence support.
+- Duplicate rate.
+- Oracle correctness.
+- Precision.
+- Recall.
+- F1 score.
+- Assertion completeness.
 
-Complete the measurement framework.
+Document the matching methodology.
 
-Record actual effort for:
+Do not construct the reference set after inspecting generated outputs.
 
-- Application understanding.
-- Scenario identification.
-- Detailed test preparation.
-- Review and correction.
-- Automation preparation.
-- Defect detection.
+18.5 Productivity
 
-Use representative tasks and consistent measurement methods.
+Record actual manual and AI-assisted effort where independent participants are available.
 
-Do not invent productivity gains.
+Do not invent productivity improvement percentages.
 
-If independent human participants are unavailable, provide the evaluation procedure and mark the actual comparison pending.
+19. Security and operational boundaries
 
-14.9 Actual LLM qualification
+Preserve:
 
-Controlled model responses may verify integration behavior.
+- Approved publication enforcement.
+- Source snapshot authorization.
+- Credential isolation.
+- Authorized destination restrictions.
+- Project isolation.
+- Process cleanup.
+- Resource containment.
+- Artifact protection.
 
-They do not establish actual model intelligence.
+Improve practical source authorization renewal.
 
-Distinguish:
+Ordinary case edits must not require unnecessary source reauthorization.
 
-- Deterministic source-based generation.
-- Controlled model integration.
-- Actual LLM generation.
-- Human-reviewed quality.
-- Independent evaluation.
+New source snapshots must receive appropriate authorization.
 
-Use the actual internal model only when authorized access is available.
+Do not introduce self-authorizing execution.
 
+Do not disable TLS verification.
 
----
+Do not bypass corporate execution policies.
 
-15. RC6.9 — Installation and operational readiness
+Do not automatically send proprietary office code, credentials, logs or application data to external AI services.
 
-15.1 Windows distribution
+Use only authorized model endpoints.
 
-Provide:
+Do not include office secrets or proprietary application source in transferable RC6 packages.
 
-- "setup_windows.bat"
-- "start_windows.bat"
-- "stop_windows.bat"
-- Windows health check.
-- Windows dependency diagnostics.
-- Native execution verification harness.
+20. Existing issue register
 
-Verify normal Command Prompt operation.
+Preserve and reconcile existing issue identities wherever available.
 
-Do not require corporate PowerShell execution policy changes.
+UAT requirements
 
-Do not instruct users to bypass corporate security restrictions.
+- UAT-01: Internal LLM configuration.
+- UAT-02: Optional requirements.
+- UAT-03: Contextual AI assistance.
+- UAT-04: Job lifecycle.
+- UAT-05: Design and execution independence.
+- UAT-06: Practical test execution.
+- UAT-07: Guided product usability.
+- UAT-08: Three-layer test coverage.
+- UAT-09: Structured scenario presentation.
+- UAT-10: End-to-end traceability.
+- UAT-11: Version management.
+- UAT-12: Incremental Discovery.
+- UAT-13: Additive generation.
+- UAT-14: Lifecycle consistency.
+- UAT-15: Bulk review and approval.
+- UAT-16: Traceability matrix.
+- UAT-17: UI element identification.
+- UAT-18: Test data and fixtures.
+- UAT-19: Execution results and artifacts.
+- UAT-20: Large-scale generation.
 
-15.2 Linux distribution
+Execution findings
 
-Provide:
+- WPA1-01: Native Windows execution.
+- WPA1-02: Headed execution.
+- WPA1-03: Corporate authorization.
+- WPA1-04: Interrupted fixture cleanup.
+- WPA1-05: Credential and artifact protection.
+- WPA1-06: Source authorization renewal.
+- WPA1-07: Independent Python environments.
+- WPA1-08: Aggregate resource containment.
+- WPA1-09: Internal HTTPS.
+- WPA1-10: Multiple project isolation.
+- WPA1-11: Multi-origin workflows.
+- WPA1-12: Parameterized UI expected outcomes.
 
-- "setup_linux.sh"
-- "start_linux.sh"
-- "stop_linux.sh"
-- Linux health check.
-- Dependency diagnostics.
-- Execution provider prerequisites.
-- Authorization instructions.
+Inspect available WP-B, WP-A.2, WP-C and WP-D findings.
 
-15.3 Python compatibility
+Preserve original issue identities.
 
-Preserve support for:
+Do not duplicate or renumber existing issues.
 
-- Python 3.10.12.
-- Python 3.12.16 or the established qualified equivalent.
+Use RC6-OFFICE-001 onward for genuinely new office findings.
 
-Do not unnecessarily raise the minimum supported version.
+If historical registers are unavailable because of lightweight packaging, explicitly record their absence and reconcile them during final integration.
 
-15.4 Frontend packaging
-
-Provide a prebuilt production frontend.
-
-Normal office installation must not require Node.js.
-
-Verify frontend assets correspond to the delivered source.
-
-15.5 Setup verification
-
-Verify where supported:
-
-- Fresh installation.
-- Repeat installation.
-- Paths containing spaces.
-- Unicode paths.
-- Dependency failure handling.
-- Missing pip diagnostics.
-- Interrupted installation.
-- Startup.
-- Shutdown.
-- Stale process marker recovery.
-
-15.6 Upgrade and rollback
-
-Verify:
-
-- Upgrade from WP-D.
-- Existing workspace preservation.
-- Existing approvals.
-- Existing scripts.
-- Existing data.
-- Existing results.
-- Existing artifacts.
-- Rollback procedure.
-- Startup recovery.
-
-Do not destroy existing project data.
-
-Provide a clear backup procedure.
-
-15.7 Operational diagnostics
-
-Provide actionable diagnostics for:
-
-- Python version.
-- Missing dependencies.
-- Browser installation.
-- Model connectivity.
-- Source authorization.
-- API readiness.
-- UI readiness.
-- Execution provider availability.
-- Unsupported platform capabilities.
-- Worker failure.
-- Cleanup failure.
-
-The user must understand what is wrong and what action is required.
-
-
----
-
-16. Mandatory existing issue closure
-
-16.1 Execution issue register
-
-Issue| Required RC6 action
-WPA1-01| Implement native Windows execution and qualify where possible
-WPA1-02| Implement actual headed execution where securely feasible
-WPA1-03| Prepare corporate authorization workflow; obtain approval only where available
-WPA1-04| Improve interrupted fixture cleanup and reconciliation
-WPA1-05| Complete secure credential and artifact handling
-WPA1-06| Improve practical source authorization renewal
-WPA1-07| Preserve and extend independent Python environments
-WPA1-08| Qualify aggregate resource containment
-WPA1-09| Preserve HTTPS and qualify actual internal trust configuration
-WPA1-10| Verify multiple project isolation
-WPA1-11| Improve authorized multi-origin workflows
-WPA1-12| Preserve and fully verify parameterized UI expected outcomes
-
-16.2 WP-B findings
-
-Reassess and close internally resolvable portions of:
-
-- WPB-F01: Business-oriented application understanding.
-- WPB-F02: Dynamic and state-dependent UI evidence.
-- WPB-F03: Business constraints and cross-module relationships.
-- WPB-F04: Structured authoring.
-- WPB-F05: Review action usability.
-- WPB-F06: Execution workspace information density.
-- WPB-F07: Filter and selection persistence.
-- WPB-F08: Four testing dimensions.
-- WPB-F09: Source authorization usability.
-- WPB-F10: Platform-dependent test separation.
-- WPB-F11: Actual office application and model qualification.
-
-16.3 WP-A.2 findings
-
-Reassess:
-
-- A2-F01: Native Windows worker.
-- A2-F02: Headed execution.
-- A2-F03: External snapshot authorization.
-- A2-F04: Runtime layout compatibility.
-- A2-F05: Sensitive UI evidence limitations.
-- A2-F06: Aggregate resource qualification.
-- A2-F07: Interrupted external writes.
-- A2-F08: Multi-origin workflows.
-- A2-F09: Execution classification metadata.
-- A2-F10: Platform-dependent authorization tests.
-
-Preserve verified WP-D corrections.
-
-Do not reopen already resolved items without evidence of regression.
-
-16.4 WP-C and WP-D findings
-
-Review the actual delivered registers.
-
-Resolve remaining implementation defects involving:
-
-- Scenario relevance.
-- Semantic duplicate detection.
-- Oracle validation.
-- Narrow source-only generation templates.
-- Dynamic UI understanding.
-- Structured editing.
-- Review selection consistency.
-- Lifecycle consistency.
-- Historical navigation.
-- Traceability.
-- Reporting.
-- Independent quality evaluation.
-
-16.5 UAT requirements
-
-Preserve UAT-01 through UAT-20.
-
-Provide a consolidated final disposition for every requirement.
-
-Do not declare all UAT requirements closed solely because regression tests pass.
-
-
----
-
-17. Mandatory regression verification
-
-17.1 Baseline preservation
+21. Regression testing
 
 Preserve all 215 existing regression identities.
 
-Do not remove previous tests.
+Run all available tests in the actual office environment.
 
-Do not weaken assertions.
+Add regression tests for every corrected defect.
 
-Do not increase timeouts merely to obtain passing results.
+Include:
 
-Document genuinely necessary test modifications.
-
-17.2 New regression coverage
-
-Add meaningful tests for RC6 corrections, including:
-
-- Windows provider contracts.
-- Windows process lifecycle.
+- Native Windows provider contracts.
+- Process lifecycle.
 - Platform capability denial.
-- Authorization validation.
+- Authorization.
 - Review selection integrity.
 - Exact approval binding.
-- Semantic duplicate detection.
+- Semantic duplicates.
 - Oracle conflicts.
 - Broader source-based generation.
 - Structured editing.
-- Bulk review edge cases.
-- Parameterized expected values.
+- Bulk review.
+- Parameterized expected outcomes.
 - Fixture reconciliation.
 - Mixed source changes.
-- Traceability navigation.
 - Historical compatibility.
+- Traceability.
 - Installation and recovery.
 
-17.3 Separate platform qualification from logic tests
+Separate platform-independent authorization logic tests from actual platform qualification tests.
 
-Resolve the existing platform-dependent authorization test issue.
-
-Authorization logic tests must be independently testable where practical.
-
-Maintain separate real-platform integration tests.
-
-The existing "test_scoped_renewal" environment dependency must be handled appropriately.
-
-Do not mock security mechanisms and then claim platform qualification.
-
-17.4 Full regression execution
-
-Run the complete suite on:
-
-- Linux Python 3.10.12.
-- Linux Python 3.12.16 or qualified equivalent.
-- Native Windows where available.
+Do not mock security mechanisms and claim native qualification.
 
 Report:
 
@@ -2195,229 +1403,204 @@ Report:
 - Newly added.
 - Modified with justification.
 
-Do not hide failures by classifying them as skipped without a valid reason.
+Preserve Linux compatibility even when developing on Windows.
 
-17.5 Evidence verification
+Do not claim Linux regression verification unless actually executed.
 
-Preserve and update the evidence checker.
+22. Mandatory continuous end-to-end verification
 
-Verify:
+Perform the following workflow through the actual product wherever supported:
 
-- Package inventory.
+1. Install and start VATE.
+2. Configure the internal LLM.
+3. Create a project.
+4. Register an independent repository.
+5. Leave requirements optional.
+6. Perform source-only Discovery.
+7. Inspect business modules.
+8. Inspect UI, API and Unit registries.
+9. Identify scenarios.
+10. Verify layer, type and dimension classifications.
+11. Validate evidence and relevance.
+12. Identify duplicates and unsupported scenarios.
+13. Review coverage gaps.
+14. Generate targeted additional scenarios.
+15. Generate detailed test cases.
+16. Inspect actions and expected outcomes.
+17. Edit through the structured editor.
+18. Verify review selection integrity.
+19. Request contextual AI improvement.
+20. Reject an invalid case.
+21. Approve and advance.
+22. Perform filtered bulk approval.
+23. Publish without unrelated runtime URLs.
+24. Enter or import test data.
+25. Verify parameterized expected outcomes.
+26. Configure independent Python environments.
+27. Execute Unit tests while the application is stopped.
+28. Verify API and UI readiness blockers.
+29. Have the application owner start the service.
+30. Execute API tests.
+31. Execute headless UI tests.
+32. Execute headed UI tests where qualified.
+33. Execute multiple records.
+34. Demonstrate an actual assertion failure.
+35. Inspect expected and actual results.
+36. Rerun failed records.
+37. Demonstrate cancellation.
+38. Demonstrate timeout.
+39. Verify process and fixture cleanup.
+40. Demonstrate weak-test defect escape.
+41. Strengthen the assertion.
+42. Reapprove and republish.
+43. Verify clean pass and defect detection.
+44. Perform an unchanged rescan.
+45. Verify existing approvals remain intact.
+46. Perform mixed source changes.
+47. Verify impact and preservation of unaffected work.
+48. Inspect historical revisions.
+49. Follow complete traceability.
+50. Inspect reports.
+51. Restart VATE and verify recovery.
+52. Stop VATE.
+53. Verify the independent application remains running.
+
+Record actual results for each step.
+
+Do not mark blocked steps as passed.
+
+23. Development approach
+
+Work incrementally.
+
+For each task:
+
+1. Inspect existing implementation.
+2. Reproduce the issue.
+3. Identify root cause.
+4. Implement the smallest complete correction.
+5. Add regression coverage.
+6. Run targeted tests.
+7. Run affected integration tests.
+8. Inspect actual UI behavior where relevant.
+9. Record evidence.
+10. Commit the correction.
+11. Update persistent work state.
+
+Do not repeatedly rewrite entire modules.
+
+Do not spend the whole session planning.
+
+Do not repeatedly ask for confirmation for ordinary code corrections.
+
+Request explicit approval for actions involving external systems, corporate security changes, sensitive data, destructive operations or privileged installations.
+
+If a critical task is externally blocked, record the blocker and continue other independent work.
+
+24. Persistent development state
+
+Maintain RC6_OFFICE_WORK_STATE.md throughout development.
+
+Include:
+
+- Original baseline.
+- Current Git branch.
+- Baseline fingerprint.
+- Completed tasks.
+- In-progress tasks.
+- Remaining tasks.
+- Modified files.
+- Architecture decisions.
+- API and schema changes.
+- Migration changes.
 - Regression identities.
-- Source integrity.
-- Approval bindings.
-- Publication hashes.
-- Dataset bindings.
-- Execution artifacts.
-- Historical revision links.
-- Defect evidence.
+- Actual test results.
+- Known failures.
+- Native Windows evidence.
+- Internal LLM evidence.
+- External blockers.
+- Last recoverable commit.
+- Exact next action.
 
-File consistency verification does not establish security qualification, authorship or human acceptance.
+Update this file after every significant completed task.
 
+If the coding session reaches its context or usage limit, preserve the repository and work state before stopping.
 
----
+A new coding session must be able to continue without reconstructing prior work from conversation history.
 
-18. Mandatory independent end-to-end acceptance
+25. Integration handover requirements
 
-Use an independent application repository.
+Prepare the office implementation for later integration with the paused ChatGPT Work RC6 implementation.
 
-Perform a continuous integrated product workflow rather than disconnected component demonstrations.
+Provide:
 
-Phase A — Installation and configuration
+- Baseline-to-office source diff.
+- Git commit history.
+- Changed file inventory.
+- New file inventory.
+- Removed file inventory.
+- Shared interface changes.
+- API contract changes.
+- Database migration changes.
+- Frontend state changes.
+- New regression identities.
+- Actual regression results.
+- Native Windows qualification evidence.
+- Internal LLM qualification evidence.
+- Known unresolved issues.
+- Integration risks.
+- Recommended merge order.
 
-1. Install RC6.
-2. Start VATE.
-3. Verify clean mode.
-4. Configure global LLM settings.
-5. Create a project.
-6. Register the independent repository.
-7. Leave requirements optional.
+Do not combine office and Work implementations by blindly overwriting files.
 
-Phase B — Discovery
+Do not include proprietary office application source, credentials or sensitive artifacts in the integration handover.
 
-8. Perform source-only Discovery.
-9. Inspect business modules.
-10. Inspect business operations.
-11. Inspect UI registry.
-12. Inspect API registry.
-13. Inspect Unit registry.
-14. Inspect constraints and dependencies.
-15. Perform authorized runtime observation where available.
+26. Required deliverables
 
-Phase C — Scenario Engineering
+Produce:
 
-16. Identify candidate scenarios.
-17. Verify all three testing layers.
-18. Verify positive, negative and boundary classifications.
-19. Verify four testing dimensions.
-20. Inspect evidence support.
-21. Reject an unsupported scenario.
-22. Detect a duplicate scenario.
-23. Inspect conflicting expected behavior.
-24. Confirm an inferred behavior.
-25. Inspect meaningful coverage gaps.
-26. Generate additional targeted scenarios.
-27. Select supported scenarios.
-28. Generate detailed test cases.
+1. Complete updated VATE repository.
+2. Prebuilt production frontend.
+3. Windows setup, startup and shutdown scripts.
+4. Preserved Linux scripts.
+5. Updated README.
+6. Native Windows execution documentation.
+7. Windows verification harness.
+8. Internal LLM configuration guide.
+9. Actual regression results.
+10. End-to-end verification results.
+11. Updated UAT disposition.
+12. Consolidated office issue register.
+13. Native platform qualification matrix.
+14. Defect validation results.
+15. Actual UI screenshots where safe.
+16. RC6_OFFICE_BASELINE.md.
+17. RC6_OFFICE_ISSUES.md.
+18. RC6_OFFICE_WORK_STATE.md.
+19. RC6_OFFICE_STATUS.md.
+20. RC6_OFFICE_INTEGRATION.md.
+21. Source change inventory.
+22. Package SHA-256 checksum.
 
-Phase D — Review and publication
+Prepare two packages where permitted:
 
-29. Inspect actions and expected outcomes.
-30. Edit a test case through the structured editor.
-31. Verify selected case and displayed details match.
-32. Request a contextual AI improvement.
-33. Inspect the proposal.
-34. Accept an appropriate revision.
-35. Reject a case with reason.
-36. Approve and advance.
-37. Perform filtered bulk approval.
-38. Verify ineligible cases are excluded.
-39. Publish deterministic scripts without unrelated runtime URLs.
-40. Inspect publication integrity.
+VATE_V6_RC6_Office_Development.zip
 
-Phase E — Test data and execution
+Complete transferable development repository, tests, documentation and sanitized integration information.
 
-41. Import or enter test data.
-42. Verify common and case-specific data.
-43. Verify parameterized expected outcomes.
-44. Configure relevant Python environments.
-45. Execute Unit tests while the application service is stopped.
-46. Verify API and UI readiness blockers.
-47. Have the application owner start the service.
-48. Execute API tests.
-49. Execute headless UI tests.
-50. Execute headed UI tests where qualified.
-51. Execute multiple records.
-52. Demonstrate an actual assertion failure.
-53. Inspect expected and actual outcomes.
-54. Inspect execution evidence.
-55. Rerun failed records.
-56. Demonstrate cancellation.
-57. Demonstrate timeout.
-58. Verify process and fixture cleanup.
-59. Verify unresolved cleanup is reported accurately.
+VATE_V6_RC6_Office_Lite.zip
 
-Phase F — Quality improvement
+Operational package containing all required application source, production frontend, setup scripts, provider components, dependencies, contracts and documentation.
 
-60. Execute against a clean application.
-61. Execute against a valid feedback defect.
-62. Demonstrate an escaped defect.
-63. Propose a stronger assertion.
-64. Review and approve the revision.
-65. Republish.
-66. Verify clean execution passes.
-67. Verify the strengthened test detects the defect.
-68. Preserve both revisions and their evidence.
+Exclude historical verification artifacts, temporary files, virtual environments, caches, node_modules and sensitive office data.
 
-Phase G — Lifecycle and traceability
+Target a lightweight package below 25 MiB for browser-based GitHub upload.
 
-69. Perform an unchanged rescan.
-70. Verify existing approvals and scripts remain intact.
-71. Add source.
-72. Modify source.
-73. Remove source.
-74. Inspect mixed source impact.
-75. Verify unaffected work is preserved.
-76. Inspect authorization handling.
-77. Review historical revisions.
-78. Follow complete traceability.
-79. Inspect reports.
+Do not remove operational dependencies merely to meet the size target.
 
-Phase H — Recovery and shutdown
+27. Acceptance and readiness
 
-80. Demonstrate controlled interruption.
-81. Restart VATE.
-82. Verify durable history and partial results.
-83. Stop VATE.
-84. Verify the independently managed application remains running.
-
-Run this workflow on qualified Linux.
-
-Run the corresponding native Windows workflow where actual Windows access is available.
-
-Record exact evidence and limitations for every step.
-
-Do not mark a blocked step as passed.
-
-
----
-
-19. Mandatory RC6 acceptance matrix
-
-ID| Acceptance requirement
-RC6-AC01| WP-D baseline verified
-RC6-AC02| All 215 regression identities preserved
-RC6-AC03| Existing functional defects corrected
-RC6-AC04| Internally resolvable partial criteria addressed
-RC6-AC05| Single-user workflow preserved
-RC6-AC06| Global LLM configuration preserved
-RC6-AC07| Requirements remain optional
-RC6-AC08| Source-only Discovery
-RC6-AC09| Business-oriented application understanding
-RC6-AC10| Improved dynamic UI evidence
-RC6-AC11| Meaningful three-layer scenario identification
-RC6-AC12| Improved semantic duplicate detection
-RC6-AC13| Evidence-based validity assessment
-RC6-AC14| Improved oracle validation
-RC6-AC15| Meaningful coverage gap assessment
-RC6-AC16| Detailed structured test generation
-RC6-AC17| Broader evidence-backed source-only generation
-RC6-AC18| Meaningful executable assertions
-RC6-AC19| Structured test case editing
-RC6-AC20| Review selection integrity
-RC6-AC21| Individual and bulk review correctness
-RC6-AC22| Contextual AI proposal workflow
-RC6-AC23| Deterministic publication
-RC6-AC24| Test data and fixture integration
-RC6-AC25| Parameterized expected outcomes
-RC6-AC26| Native Windows provider implementation
-RC6-AC27| Native Windows Unit execution
-RC6-AC28| Native Windows API execution
-RC6-AC29| Native Windows headless UI execution
-RC6-AC30| Actual headed UI execution
-RC6-AC31| Existing Linux execution preserved
-RC6-AC32| Independent Python environments
-RC6-AC33| Source authorization usability
-RC6-AC34| Credential protection
-RC6-AC35| Authorized destination enforcement
-RC6-AC36| Resource containment
-RC6-AC37| Cancellation and timeout
-RC6-AC38| Worker and browser cleanup
-RC6-AC39| Interrupted fixture reconciliation
-RC6-AC40| Multiple records and failed-record rerun
-RC6-AC41| Project isolation
-RC6-AC42| Actual execution progress and results
-RC6-AC43| Mixed incremental source impact
-RC6-AC44| Historical revision compatibility
-RC6-AC45| Job interruption and recovery
-RC6-AC46| Complete traceability navigation
-RC6-AC47| Report consistency
-RC6-AC48| Independent scenario quality evaluation
-RC6-AC49| Meaningful defect evaluation across three layers
-RC6-AC50| Weak-test improvement demonstration
-RC6-AC51| Independent holdout evaluation readiness
-RC6-AC52| Productivity measurement readiness
-RC6-AC53| Large-scale generation and recovery
-RC6-AC54| Enterprise UX visual verification
-RC6-AC55| Windows installation and startup
-RC6-AC56| Linux installation and startup
-RC6-AC57| Upgrade and rollback
-RC6-AC58| Application owner independence
-RC6-AC59| Continuous independent application workflow
-RC6-AC60| Complete issue reconciliation and release package
-
-For every criterion record:
-
-- Implementation status.
-- Verification status.
-- Tested environment.
-- Actual evidence.
-- Remaining limitation.
-- Responsible owner.
-- Required closure action.
-
-Use only the following status classifications:
+Use the following status classifications:
 
 - Verified.
 - Implemented but unqualified.
@@ -2425,323 +1608,48 @@ Use only the following status classifications:
 - Blocked by external dependency.
 - Not implemented.
 
-Do not mark a criterion verified merely because corresponding source code exists.
+For each major capability, record implementation status, verification status, actual environment, evidence, limitation and closure action.
 
-Preserve the original D-AC01 through D-AC40 matrix and map RC6 corrections to it.
+Do not claim complete RC6 release acceptance before integration with the paused development branch.
 
+Provide separate readiness decisions for:
 
----
-
-20. Office UAT boundary
-
-The following should be completed internally wherever technically feasible:
-
-- Missing product implementation.
-- Functional bug fixes.
-- Windows provider candidate.
-- Scenario Engineering improvements.
-- Structured review.
-- Test generation.
-- Compiler integration.
-- Data handling.
-- Execution integration.
-- Traceability.
-- Reporting.
-- Installation and recovery.
-- Verification harnesses.
-
-The following may legitimately require office access:
-
-- Native workstation capability qualification.
-- Corporate execution authorization.
-- Actual internal LLM quality.
-- Corporate repository access.
-- Actual internal application endpoints.
-- Internal trust roots.
-- Enterprise credential-store integration.
-- Authorized test accounts.
-- Artifact retention policy.
-- Independent human evaluation.
-- Actual tester usability acceptance.
-
-Do not transfer incomplete product engineering into the office UAT checklist.
-
-For each external dependency provide:
-
-- Exact missing prerequisite.
-- Why it is required.
-- Responsible owner.
-- Safe verification procedure.
-- Expected outcome.
-- Affected acceptance criteria.
-- Whether design-time functionality remains available.
-- Whether execution remains blocked.
-
-
----
-
-21. Implementation strategy and session efficiency
-
-Use one integrated development branch.
-
-Stage 1 — Baseline and defect triage
-
-- Verify WP-D.
-- Establish the consolidated closure register.
-- Identify internally resolvable partial criteria.
-- Perform Windows feasibility assessment.
-- Establish prioritized implementation tasks.
-
-Stage 2 — Critical execution completion
-
-- Implement feasible native Windows worker components.
-- Preserve Linux execution.
-- Improve headed execution where supported.
-- Complete credential, fixture and resource handling.
-- Verify targeted execution tests.
-
-Stage 3 — Core functional completion
-
-- Improve Discovery.
-- Improve scenario intelligence.
-- Improve detailed generation.
-- Improve assertion quality.
-- Complete test data and expected outcome integration.
-
-Stage 4 — Bug fixes and UX stabilization
-
-- Correct review selection.
-- Complete structured editing.
-- Verify bulk actions.
-- Improve job experience.
-- Complete lifecycle consistency.
-- Complete traceability navigation.
-
-Stage 5 — Independent acceptance
-
-- Run independent application workflows.
-- Run defect validation.
-- Run quality evaluation.
-- Run platform verification.
-- Run complete regression.
-- Inspect actual screenshots.
-- Correct discovered defects.
-
-Stage 6 — Final packaging
-
-- Reconcile all issue registers.
-- Produce final acceptance matrices.
-- Produce office qualification procedures.
-- Verify package integrity.
-- Deliver the complete RC6 repository.
-
-Do not repeatedly produce large planning documents.
-
-Do not repeatedly generate intermediate ZIP files.
-
-Do not spend the entire session on one speculative platform implementation.
-
-Prioritize useful, working, verified functionality.
-
-Maintain recoverable checkpoints throughout.
-
-
----
-
-22. Persistent development state
-
-Maintain "WORK_STATE.md" throughout RC6.
-
-Include:
-
-- Baseline.
-- Current objective.
-- Completed work.
-- Work in progress.
-- Remaining work.
-- Modified modules.
-- Architecture decisions.
-- Issue closure status.
-- Regression identities.
-- Actual test results.
-- Platform evidence.
-- Known failures.
-- External blockers.
-- Next action.
-- Recoverable checkpoint.
-
-If session capacity becomes limited, deliver a recoverable checkpoint.
-
-Do not lose completed work.
-
-Do not falsely claim final completion because the session is ending.
-
-
----
-
-23. Required final deliverables
-
-Provide:
-
-1. Complete integrated repository named "VATE_V6_RC6.zip".
-2. Prebuilt production frontend.
-3. Windows setup, startup and shutdown scripts.
-4. Linux setup, startup and shutdown scripts.
-5. Updated README.
-6. Native Windows provider documentation.
-7. Windows qualification harness.
-8. Execution provider documentation.
-9. Updated architecture documentation.
-10. Scenario Engineering documentation.
-11. API and schema contracts.
-12. AI prompt specifications.
-13. Test data and fixture documentation.
-14. Compiler and assertion mapping documentation.
-15. Actual application screenshots.
-16. Full regression results.
-17. Regression identity preservation matrix.
-18. Independent application workflow evidence.
-19. Defect validation evidence.
-20. Scenario quality evaluation.
-21. Original D-AC01–40 closure matrix.
-22. RC6-AC01–60 acceptance matrix.
-23. UAT-01–20 consolidated disposition.
-24. Original independent findings closure register.
-25. WP-A, WP-B, WP-C and WP-D issue reconciliation.
-26. Platform qualification matrix.
-27. Office UAT guide.
-28. Installation, upgrade and rollback guide.
-29. Updated product walkthrough.
-30. "RC6_Status.md".
-31. "RC6_WORK_STATE.md".
-32. ZIP SHA-256 checksum.
-33. Explicit release readiness assessment.
-
-Provide the complete repository, not isolated patches.
-
-The package must be independently extractable and verifiable.
-
-Do not include actual credentials, private signing keys or unrelated sensitive data.
-
-
----
-
-24. Final engineering exit criteria
-
-RC6 must not be declared complete solely because the regression suite passes.
-
-The final engineering acceptance decision must consider:
-
-1. All 215 previous regression identities retained.
-2. Existing verified functionality preserved.
-3. Critical functional defects resolved.
-4. Internally resolvable partial features completed.
-5. Native Windows execution implementation addressed.
-6. Actual execution verified on supported platforms.
-7. Headed execution addressed.
-8. Scenario intelligence improved.
-9. Meaningful assertion quality demonstrated.
-10. Review and approval integrity verified.
-11. Complete lifecycle consistency demonstrated.
-12. Traceability and reporting verified.
-13. Installation and recovery verified.
-14. Actual defect detection demonstrated.
-15. External dependencies precisely documented.
-16. Complete recoverable repository delivered.
-
-Where an exit criterion cannot be satisfied, provide an explicit engineering blocker and its impact.
-
-Do not silently redefine mandatory requirements as optional.
-
-
----
-
-25. Final readiness rules
-
-Distinguish:
-
-- Engineering implementation complete.
-- Controlled Linux execution qualified.
-- Native Windows execution implemented.
-- Native Windows execution qualified.
-- Headed browser execution qualified.
-- Internal LLM qualified.
-- Corporate authorization obtained.
-- Office UAT ready.
-- Office UAT accepted.
-- Production ready.
-
-Do not use these terms interchangeably.
-
-Do not declare Windows execution support based on capability probes.
-
-Do not declare headed execution based on hidden browser execution.
-
-Do not declare actual model quality based on controlled responses.
-
-Do not declare enterprise UX acceptance solely from automated tests.
-
-Do not declare independent defect detection quality without valid evaluation evidence.
-
-Do not waive mandatory security controls.
-
-Do not claim production readiness while mandatory requirements remain unresolved.
-
-Final release decision
-
-Provide separate GO, CONDITIONAL GO or HOLD decisions for:
-
-- Engineering baseline freeze.
 - Windows installation.
-- Windows execution.
-- Linux execution.
-- Headed browser execution.
-- Office design and review UAT.
-- Corporate application execution.
-- Internal LLM evaluation.
-- Complete office UAT.
-- Production release.
+- Native Windows Unit execution.
+- Native Windows API execution.
+- Native Windows headless UI execution.
+- Headed UI execution.
+- Internal LLM connectivity.
+- Scenario quality.
+- Review and approval.
+- Execution results.
+- Traceability.
+- Office UAT.
+- Integration readiness.
+- Production readiness.
 
-Explain the evidence supporting each decision.
+28. Final instruction
 
+Begin by inspecting the actual supplied repository and office environment.
 
----
+Establish a recoverable baseline.
 
-26. Scope control and final instruction
+Install and start the product.
 
-RC6 is the final planned engineering completion cycle before office UAT.
+Identify and fix actual defects.
 
-Do not propose another broad release cycle merely because additional improvements are possible.
+Prioritize native Windows execution, internal LLM connectivity and meaningful Scenario Engineering.
 
-Do not introduce:
+Complete existing functionality rather than expanding scope.
 
-- New mandatory user roles.
-- Distributed infrastructure.
-- Unnecessary microservices.
-- New frontend frameworks.
-- Unrelated AI agents.
-- Additional browser engines without demonstrated need.
-- Competing test data subsystems.
-- Unrestricted generated-code execution.
-- Unnecessary execution provider complexity.
+Execute real tests.
 
-Reuse and improve the existing product.
+Preserve existing regression coverage.
 
-The priority order is:
+Maintain persistent development state.
 
-1. Correctness.
-2. Functional completeness.
-3. Practical execution.
-4. Scenario and test quality.
-5. Security and reliability.
-6. Enterprise usability.
-7. Verification.
-8. Release readiness.
+Deliver working code and verifiable evidence, not merely a proposed architecture.
 
-The intended outcome is a single stable VATE product that can be installed, understood and used by an ordinary authorized test engineer to perform meaningful AI-assisted Unit, API and UI test engineering.
+The intended outcome is a stable, professionally usable VATE RC6 office development candidate that can be safely integrated with the other RC6 development work when ChatGPT Work becomes available again.
 
-The user should be able to complete the entire supported lifecycle through the Control Center without unnecessary manual intervention.
-
-Complete existing functionality. Fix actual defects. Implement missing critical capabilities. Simplify the user experience. Verify the product end to end. Deliver one final integrated release.
-
-Begin RC6 implementation from the supplied WP-D checkpoint.
+Begin implementation now.
