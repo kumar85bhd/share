@@ -1,32 +1,39 @@
-Read the following files from the repository root:
+Act as the lead product engineer responsible for completing OPBS V2.0 — Observability Performance Benchmark Suite.
 
-- DISC_SCEN_MASTER_PLAN.md
-- DISC_SCEN_WORK_STATE.md
-- DISC_SCEN_ACCEPTANCE.md
-- DISC_SCEN_CHANGELOG.md
-- DISC_SCEN_OFFICE_PROMPTS.md
+Continue development from the existing repository. Do not redesign or rebuild the application from scratch.
 
-Adopt the master plan as the authoritative mandate for the focused VATE RC6 Discovery and Scenario Engineering enhancement.
+First read:
 
-Our primary goals are:
+- AGENTS.md
+- MASTER_BUILD_PROMPT.md
+- README.md
+- docs/SPECIFICATION.md
+- docs/REMAINING_WORK.md
+- docs/VERIFICATION.md
 
-1. Simplify Discovery into technical extraction and structured application understanding.
-2. Eliminate overlapping responsibilities between Discovery and Scenarios.
-3. Simplify Scenario Engineering into a guided generation and review workflow.
-4. Introduce intelligent workflow-oriented test generation, including AI-assisted combination, splitting and parameterization of test cases.
-5. Preserve existing engineering intelligence, approvals, traceability and regression coverage.
-6. Deliver a professional, uncluttered enterprise user experience.
+Treat MASTER_BUILD_PROMPT.md as the development mandate and REMAINING_WORK.md as the implementation backlog.
 
-Inspect the actual current office repository and execute P0 / Milestone M0 only.
+Inspect the existing source code and independently verify the reported implementation status.
 
-Use the bundled demo-app as the primary functional verification application.
+Proceed with actual implementation, Docker execution, automated testing, defect fixing and stabilization. Do not stop after providing an implementation plan.
 
-Establish the current baseline, identify overlapping functionality, assess existing architecture and contracts, identify necessary changes and prepare the milestone implementation plan.
+The four highest-priority engineering requirements are:
 
-Preserve all existing RC6 improvements.
+1. Accurate and independently verifiable system metrics measurement.
+2. Correct calculations and statistically defensible analysis.
+3. Enterprise-level analysis, visualization and reporting.
+4. Correct and equivalent log generation, collection and reconciliation for STDIO/Filebeat and OTEL.
 
-Create a recoverable Git checkpoint and update the persistent planning files.
+Use WSL2/Linux and Docker Compose as the execution environment. Use the dedicated observability stack. Support remote LiteLLM through configurable OpenAI-compatible endpoints.
 
-Do not begin feature implementation yet.
+Complete pending and partially implemented features in dependency order. Preserve existing working functionality and avoid unnecessary scope expansion.
 
-Present the M0 assessment, proposed changes, risks and milestone plan for my review and approval.
+Maintain Git checkpoints, automated regression tests, actual execution evidence and an updated remaining-work document.
+
+If approaching a context or session limit, create docs/CONTINUE.md containing the current state, completed changes, outstanding issues and exact next steps so another session can resume without repeating work.
+
+Do not fabricate benchmark measurements, test results or implementation status.
+
+Continue until the complete application is functional and validated, or an actual external blocker prevents further progress.
+
+The final deliverable must be a single integrated OPBS V2.0 application package with source code, setup documentation, test evidence, known limitations and SHA-256 checksum.
