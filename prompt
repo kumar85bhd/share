@@ -1,150 +1,203 @@
-# VATE — Application Understanding Feasibility Assessment
+# VATE — Discovery Controlled Feasibility Experiment
 
-## Objective
+Your read-only Discovery assessment, reference technical map and minimum improvement plan have been reviewed.
 
-Assess whether the existing VATE Discovery and Agent Engineering capabilities can be enhanced to achieve reliable application-level understanding, requirements traceability and meaningful test scenario identification.
+The findings are accepted as the basis for controlled experimentation, subject to the refinements below.
 
-This is a read-only technical assessment, not an implementation assignment.
+## 1. Accepted findings
 
-## Background
+- Existing deterministic Discovery capabilities should be reused.
+- Existing node/edge checkpoint graph should be reused.
+- Existing relationships are not adequately supplied to the LLM.
+- Inventory-ordered batching fragments related application context.
+- Current prompt and schema constraints encourage code-level restatements.
+- Forced SRC requirement creation is inappropriate.
+- Missing UI-to-API and SPA navigation relationships limit application-level understanding.
 
-The current Discovery output appears to generate candidate requirements that are largely restatements of individual functions and technical implementation details rather than meaningful functional requirements.
+Do not build a new knowledge graph engine or database.
 
-The desired application understanding is a connected representation of the application, similar to a mind map, supporting many-to-many relationships between:
+## 2. Experimental objective
 
-- Requirements
-- Functional capabilities and use cases
-- UI pages, actions and navigation
-- API endpoints
-- Unit functions and classes
-- Business rules and constraints
-- Existing test cases
+Determine independently whether Discovery quality improves through:
 
-Two analysis approaches are required:
+A. Existing connected technical context.
 
-1. Top-down: When requirements are available, map them to related implementation and existing tests across Unit, API and UI layers.
-2. Bottom-up: When requirements are unavailable, establish technical relationships, identify functional capabilities and logical use cases, and recover candidate requirements where justified by evidence.
+B. Improved prompt and output contract.
 
-The hypothesis is that providing connected technical context to the LLM, rather than isolated technical components, may improve functional understanding.
+C. Combination of both.
 
-## Assessment tasks
+D. Additional manually verified technical relationships missing from current Discovery.
 
-### A. Existing deterministic Discovery capabilities
+Do not combine all changes into one experimental condition.
 
-Inspect the latest repository and establish what is already implemented for:
+## 3. Preparation
 
-- Function, class and module extraction.
-- Function calls, imports and dependencies.
-- API endpoint-to-handler mapping.
-- Handler-to-supporting-function mapping.
-- UI pages, elements, events and navigation.
-- UI-to-API relationships.
-- Business rules, validation conditions and branches.
-- Existing test discovery and test-to-implementation mapping.
-- Cross-layer relationships.
-- Evidence references and source locations.
-- Incremental Discovery and revision management.
+Preserve the current repository baseline.
 
-Classify each capability as implemented, partially implemented, missing or unsupported.
+Use the existing authentication demo application and the prepared reference technical map.
 
-Distinguish information that is extracted but not displayed or supplied to the LLM from information that is not extracted at all.
+Prepare a separate functional reference containing:
 
-### B. Existing LLM analysis
-
-Inspect the actual runtime prompts, context preparation, schemas and orchestration used for Discovery and requirement recovery.
-
-Establish:
-
-- What information is supplied to the LLM.
-- Whether related functions, APIs and UI components are supplied together or independently.
-- Whether the LLM receives sufficient cross-file context.
-- Whether prompts or schemas force candidate requirement creation.
-- Whether technical contracts, functional behaviours and requirements are distinguished.
-- How evidence, assumptions and uncertainties are represented.
-- Why current output may contain code-level statements instead of meaningful functional requirements.
-
-Separate verified findings from suspected causes.
-
-### C. Existing sample authentication application
-
-Use the existing login application as the reference application.
-
-Inspect its actual source code and identify:
-
-- UI pages and actions.
-- API endpoints.
-- Supporting Unit functions.
-- Actual technical relationships.
-- Existing tests and their relationships.
+- Functional capabilities.
+- Logical use cases.
 - Business rules and constraints.
-- Unresolved or ambiguous relationships.
+- Critical behaviours.
+- Expected test objectives across Unit, API and UI.
+- Known uncertainties.
+- Existing test coverage and potential gaps.
 
-Prepare a small, manually verified technical relationship map using JSON or Markdown.
+Freeze the reference before inference.
 
-Do not include invented relationships or inferred business intent in the technical-only map.
+Do not supply functional reference answers, manually derived requirement mappings or expected test objectives to the LLM.
 
-This is an experimental reference artifact, not a new production knowledge graph implementation.
+Separate technical relationship input from evaluation references.
 
-### D. Reuse and gap assessment
+## 4. Experimental conditions
 
-Determine whether the desired application understanding can be achieved through:
+Use both configured office models:
 
-1. Prompt improvements alone.
-2. Improved context preparation using existing Discovery data.
-3. Improved relationship extraction.
-4. A lightweight graph representation using existing persistence.
-5. Other changes, only where technically justified.
+- Qwen3.8-27B.
+- gpt-oss-20b.
 
-Recommend the minimum viable improvement.
+O01 — Current isolated facts with current production prompt and schema.
 
-### E. Available models
+O02 — Existing extracted technical relationships with current production prompt and schema.
 
-The office environment has:
+O03 — Current isolated facts with improved functional-analysis prompt and output contract.
 
-- Qwen3.8-27B
-- openai/gpt-oss-20b
+O04 — Existing extracted technical relationships with improved functional-analysis prompt and output contract.
 
-Identify how the existing LLM configuration can support a controlled comparison of these models.
+O05 — Manually completed, source-verified technical relationships with the same improved prompt and output contract as O04.
 
-Do not request additional models or infrastructure.
+O05 should include missing UI-to-API relationships, navigation and relevant session-state relationships where supported by source evidence.
 
-## Deliverables
+Do not include human-authored functional summaries in the technical relationship input.
 
-Create the following three concise files:
+Execute O01–O04 first. Execute O05 if necessary to determine the impact of missing relationships.
 
-1. VATE_DISCOVERY_ASSESSMENT.md
-   - Current implementation assessment.
-   - Actual prompts, schemas and context flow.
-   - Source file and symbol references.
-   - Verified findings and suspected root causes.
-   - Existing capabilities that can be reused.
+Use temporary experimental adapters or a lightweight local harness where necessary. Avoid permanent changes to the production Discovery workflow.
 
-2. VATE_REFERENCE_TECHNICAL_MAP.json
-   - Technical inventory of the existing authentication application.
-   - Evidence-backed relationships.
-   - Existing test mappings.
-   - Unresolved relationships.
+## 5. Improved functional-analysis contract
 
-3. VATE_MINIMUM_IMPROVEMENT_PLAN.md
-   - Identified gaps.
-   - Proposed controlled experiment.
-   - Minimum changes potentially required.
-   - Estimated effort and risks.
-   - Clear recommendation on whether a knowledge graph enhancement is necessary.
+The experimental contract should distinguish:
 
-## Strict constraints
+- Technical facts.
+- Functional capabilities.
+- Logical use cases.
+- Functional behaviours.
+- Business rules and constraints.
+- Evidence references.
+- Inferred intent.
+- Unresolved questions.
+- Candidate requirements, only where justified.
 
-- Do not modify existing VATE application code.
-- Do not create a separate PoC application.
-- Do not redesign the UI.
-- Do not introduce new agents, frameworks, databases or dependencies.
-- Do not perform broad repository refactoring.
-- Do not start implementation.
-- Reuse existing capabilities wherever possible.
-- Do not run expensive or repeated LLM experiments during this assessment.
-- Timebox the assessment to approximately two hours.
-- If the assessment cannot be completed within the timebox, report completed findings and outstanding questions.
-- Do not claim capabilities without supporting code evidence.
-- Exclude credentials, secrets and sensitive corporate information from reports.
+Do not require one SRC requirement per behaviour.
 
-Stop after producing the assessment deliverables. Wait for review and approval before proceeding with experiments or implementation.
+Do not merely rename code-level statements as functional requirements.
+
+Permit meaningful many-to-many relationships between capabilities, behaviours and technical components.
+
+Evidence references must remain verifiable.
+
+Retain human confirmation for inferred requirements.
+
+## 6. Experimental controls
+
+Use the same source snapshot.
+
+Keep source information and inference settings comparable between applicable conditions.
+
+Record actual context size, batch count, LLM request count, latency, token usage where available, retries and truncation.
+
+Where batching must change to support connected context, document that change explicitly.
+
+Record prompt and schema revisions.
+
+Use fresh isolated experimental state or verified equivalent reset conditions.
+
+Do not allow results from earlier experiments to influence later model inputs.
+
+Run the initial experiment without registered requirements.
+
+After identifying promising conditions, repeat the relevant conditions with registered requirements to evaluate top-down mapping.
+
+Distinguish automatic semantic mapping from mapping through explicitly authored Links declarations.
+
+## 7. Evaluation
+
+Compare each condition against the frozen functional reference.
+
+Measure:
+
+- Functional capability precision and recall.
+- Logical use-case coverage.
+- Critical behaviour coverage.
+- Business rule correctness.
+- Code-level restatement rate.
+- Unsupported inference rate.
+- Evidence reference correctness.
+- Requirement abstraction quality.
+- Meaningful test objective coverage.
+- Structured output validity.
+- Human correction effort.
+- Latency and inference consumption.
+
+Report actual counts and denominators.
+
+Do not treat technical facts as invalid merely because they are not functional requirements.
+
+Do not treat a lower restatement rate alone as evidence of better understanding.
+
+Critical invented behaviours, incorrect expected outcomes and fabricated relationships must be highlighted separately.
+
+## 8. Decision criteria
+
+Determine whether the main limitation is:
+
+- Context fragmentation.
+- Prompt and schema design.
+- Missing relationship extraction.
+- Model capability.
+- A combination of these.
+
+If connected context fails under the restrictive production schema, do not conclude that connected context is ineffective.
+
+If the existing graph fails but manually completed technical context succeeds, identify the minimum additional extraction capabilities required.
+
+Do not recommend additional models or infrastructure without evidence.
+
+## 9. Scope constraints
+
+- No production knowledge graph development.
+- No UI redesign.
+- No new agent framework.
+- No new database.
+- No broad repository refactoring.
+- No permanent Discovery changes without approval.
+- Existing test discovery remains a recorded product gap, not part of this experiment's implementation.
+- Preserve existing VATE functionality.
+
+Timebox the experiment to approximately one working day.
+
+If the experiment cannot be completed, report completed conditions and remaining work.
+
+## 10. Screenshot-friendly deliverables
+
+Keep detailed evidence within the office environment.
+
+Display concise results covering:
+
+1. Experimental conditions and completion status.
+2. Model-by-condition comparison.
+3. Functional understanding quality.
+4. Example improvements and remaining failures.
+5. Requirements and test objective quality.
+6. Inference cost and latency.
+7. Recommended minimum production changes.
+8. Remaining product gaps.
+
+Exclude credentials, internal URLs, proprietary source and restricted information from the screenshot-friendly report.
+
+Stop after completing the experiment and presenting the findings.
+
+Wait for explicit approval before permanent production implementation.
