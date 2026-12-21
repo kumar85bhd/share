@@ -1,72 +1,22 @@
-Act as the Principal Product Architect and Engineering Lead for VATE.
+Hi Rachit and Akash,
 
-Read the following three documents available in the repository root in full:
+A quick update on VATE.
 
-1. `VATE_Parallel_Development_Plan.md` — Overall objectives, development coordination, milestones and acceptance requirements.
-2. `VATE_Projects_Workspace_Redesign.md` — Workstream A requirements.
-3. `VATE_Discovery_Information_Architecture.md` — Workstream B requirements.
+The core application and end-to-end workflow are in place. We are currently focusing on strengthening Discovery, application understanding, requirement derivation and scenario identification, along with improving the overall user experience.
 
-### Development approach
+Rachit, with your work on Playwright script generation and integration, and Akash, with your ongoing work on Unit test generation and execution, I thought it would be a good time for us to start looking at how these individual components can come together within VATE.
 
-Execute both workstreams within this same OMP session under your overall supervision.
+Whenever you get a chance, please pick up the latest VATE codebase and explore how your respective implementations could fit into the existing architecture and workflow.
 
-**Workstream A — Projects workspace redesign**
+It would also be helpful to get your perspectives on:
 
-Delegate this activity to a background development agent. Its responsibility is to simplify the Projects workspace and deliver a professional, intuitive enterprise-level user experience as defined in the corresponding document.
+- Integration feasibility and any gaps in the current architecture.
+- Whether the existing inputs, outputs and data contracts meet your needs.
+- Any improvements required to support your respective implementations.
+- Suggestions on improving the overall application and workflow.
 
-**Workstream B — Discovery improvements**
+We need not force-fit our implementations into the current architecture. If there are better approaches based on your findings, we can discuss and incorporate them together.
 
-Handle this as your primary activity directly.
+Since Discovery and Scenario Engineering are still being refined, this would be a good opportunity to ensure that our individual efforts align and that we move towards a stable, integrated product without unnecessary rework.
 
-Focus on:
-
-- Organizing existing extracted information into meaningful application capabilities and use cases.
-- Strengthening relationships between requirements, business rules, Unit, API and UI components.
-- Simplifying human review and confirmation.
-- Improving the Discovery backend and frontend together.
-- Providing optional interactive workflow and relationship visualizations.
-- Preserving evidence integrity, traceability and downstream Scenario compatibility.
-- Addressing relevant findings from the previous pipeline evaluation.
-
-### Coordination responsibilities
-
-You retain overall responsibility for both workstreams.
-
-- Use the latest office repository as the authoritative baseline.
-- Inspect existing functionality before implementing changes.
-- Avoid duplicating improvements already completed.
-- Assign clear file and component ownership to the background agent.
-- Coordinate shared API contracts, UI components, navigation and design standards.
-- Use isolated branches or worktrees where supported to prevent conflicting changes.
-- Integrate and verify both workstreams centrally.
-- Maintain a consistent enterprise UX across Projects and Discovery.
-- Preserve all existing working features and regression tests.
-
-### Implementation strategy
-
-Prioritize reuse, simplicity and incremental delivery.
-
-Do not introduce unnecessary infrastructure, new LLM models, graph databases, excessive inference calls or unrelated architectural changes.
-
-At each milestone, verify correctness, completeness, usability and regression stability before proceeding.
-
-Maintain a persistent work-state document so development can resume efficiently if the session is interrupted.
-
-### Initial assessment
-
-Before starting implementation or delegating code changes, review all three documents against the current repository and return:
-
-1. Your consolidated understanding of the objectives.
-2. Existing functionality that can be reused.
-3. Remaining gaps in both workstreams.
-4. Proposed Discovery information architecture.
-5. Proposed Projects and Discovery UI structure.
-6. Background agent task assignment and ownership boundaries.
-7. Shared dependencies and integration strategy.
-8. Phase-wise implementation plan.
-9. Acceptance criteria and regression strategy.
-10. Any concerns, ambiguities or recommendations for simplifying the scope.
-
-Do not modify code until I approve your consolidated assessment.
-
-The objective is not to produce more functionality indiscriminately, but to make VATE's core application understanding and user experience reliable, intuitive and ready for the next stage of Scenario Engineering.
+Let's share our observations and collectively decide the best integration approach.
