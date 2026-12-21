@@ -1,22 +1,33 @@
-Hi Rachit and Akash,
+The assessment and proposed implementation approach are approved, including the background agent ownership, separate worktrees, integration sequence and recommended scope simplifications.
 
-A quick update on VATE.
+Proceed with implementation of both workstreams, subject to the following refinements:
 
-The core application and end-to-end workflow are in place. We are currently focusing on strengthening Discovery, application understanding, requirement derivation and scenario identification, along with improving the overall user experience.
+1. Reuse the existing graph, functional analysis and persisted evidence. Do not introduce unnecessary infrastructure or rebuild working functionality.
 
-Rachit, with your work on Playwright script generation and integration, and Akash, with your ongoing work on Unit test generation and execution, I thought it would be a good time for us to start looking at how these individual components can come together within VATE.
+2. Capability consolidation must not result in loss of distinct business rules, use cases, conditions, outcomes or source evidence. Use Jaccard similarity as a candidate identification mechanism, not as the sole basis for semantic merging.
 
-Whenever you get a chance, please pick up the latest VATE codebase and explore how your respective implementations could fit into the existing architecture and workflow.
+3. Component reference intersection can identify candidate requirement and workflow relationships. Distinguish candidate relationships from evidence-verified relationships. Do not treat shared implementation references alone as proof of functional equivalence.
 
-It would also be helpful to get your perspectives on:
+4. When handling multiple functional analysis prompt versions, prefer compatible and more complete evidence rather than blindly choosing the newest section. Preserve unique evidence, existing review decisions, provenance and revision history.
 
-- Integration feasibility and any gaps in the current architecture.
-- Whether the existing inputs, outputs and data contracts meet your needs.
-- Any improvements required to support your respective implementations.
-- Suggestions on improving the overall application and workflow.
+5. Address the UI event, route, API request and cross-layer relationship extraction gaps identified during pipeline evaluation. This is a core engineering requirement, not merely a visualization or presentation issue. Include the relevant scanner improvements in B1.
 
-We need not force-fit our implementations into the current architecture. If there are better approaches based on your findings, we can discuss and incorporate them together.
+6. The versioned Discovery read projection must ultimately support the existing Scenario Engineering workflow with reviewed capabilities, requirements, rules, technical mappings and evidence. Validate this handoff before concluding the workstream, while avoiding unnecessary changes to Scenario Engineering itself.
 
-Since Discovery and Scenario Engineering are still being refined, this would be a good opportunity to ensure that our individual efforts align and that we move towards a stable, integrated product without unnecessary rework.
+7. Approve the simplified Projects creation approach, provided the existing stepped form satisfies the documented UX and functional acceptance criteria.
 
-Let's share our observations and collectively decide the best integration approach.
+8. Approve deferring the global application map and unnecessary domain/group hierarchy for the demo application. Retain the selected capability/workflow visualization in B3, subject to successful completion of the core milestones.
+
+9. Follow the milestone-based acceptance strategy. Preserve the existing 247 collected regression test identities and establish actual pass/fail/skip results before implementation. Do not interpret collected test counts as passing results.
+
+10. Maintain a persistent work-state document with milestone status, implementation decisions, actual verification results, outstanding gaps and recovery checkpoints.
+
+11. Keep independent pipeline evaluation separate from development. Supply compatible exports for the evaluator without modifying its frozen references or hardcoding benchmark answers.
+
+12. Commit the three implementation brief documents to an appropriate repository documentation location so that project decisions and acceptance criteria remain available to the team.
+
+Proceed with the Projects background agent and Discovery B1 implementation in parallel.
+
+Continue incrementally through the approved milestones, resolving defects before progressing. Pause only for material architectural decisions, failed acceptance gates, significant scope changes or external blockers.
+
+The objective is a stable, substantially improved and human-reviewable Discovery foundation, together with a professional Projects workspace, ready for subsequent Scenario Engineering refinement.
