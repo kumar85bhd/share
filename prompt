@@ -1,341 +1,72 @@
-# VATE — Pipeline Evaluation
-## Phase 2: Minimum External Adapter and Original Baseline Evaluation
+Act as the Principal Product Architect and Engineering Lead for VATE.
 
-### 1. Authorization
+Read the following three documents available in the repository root in full:
 
-Phase 1 — Toolkit Verification, Baseline Assessment and Integration Readiness — is approved.
+1. `VATE_Parallel_Development_Plan.md` — Overall objectives, development coordination, milestones and acceptance requirements.
+2. `VATE_Projects_Workspace_Redesign.md` — Workstream A requirements.
+3. `VATE_Discovery_Information_Architecture.md` — Workstream B requirements.
 
-Proceed with:
+### Development approach
 
-- Minimum external adapter implementation.
-- Adapter verification.
-- Original VATE baseline evaluation.
-- Baseline evidence preservation.
-- Preparation for subsequent before-and-after comparison.
+Execute both workstreams within this same OMP session under your overall supervision.
 
-This authorization does not permit modifications to the primary VATE application.
+**Workstream A — Projects workspace redesign**
 
-### 2. Resume existing work
+Delegate this activity to a background development agent. Its responsibility is to simplify the Projects workspace and deliver a professional, intuitive enterprise-level user experience as defined in the corresponding document.
 
-Read the completed Phase 1 deliverables:
+**Workstream B — Discovery improvements**
 
-- VATE_PIPELINE_READINESS.md
-- VATE_PIPELINE_FIELD_MAPPING.md
-- VATE_PIPELINE_EVALUATION_PLAN.md
-- VATE_PIPELINE_WORK_STATE.md
+Handle this as your primary activity directly.
 
-Reuse the existing assessment and design. Do not repeat Phase 1 unnecessarily.
+Focus on:
 
-### 3. Baseline and isolation
+- Organizing existing extracted information into meaningful application capabilities and use cases.
+- Strengthening relationships between requirements, business rules, Unit, API and UI components.
+- Simplifying human review and confirmation.
+- Improving the Discovery backend and frontend together.
+- Providing optional interactive workflow and relationship visualizations.
+- Preserving evidence integrity, traceability and downstream Scenario compatibility.
+- Addressing relevant findings from the previous pipeline evaluation.
 
-Use original pre-improvement commit e967d23, resolving and recording its full commit hash.
+### Coordination responsibilities
 
-Create an isolated evaluation snapshot.
+You retain overall responsibility for both workstreams.
 
-A separate OMP session is actively implementing Discovery improvements in the primary VATE repository.
+- Use the latest office repository as the authoritative baseline.
+- Inspect existing functionality before implementing changes.
+- Avoid duplicating improvements already completed.
+- Assign clear file and component ownership to the background agent.
+- Coordinate shared API contracts, UI components, navigation and design standards.
+- Use isolated branches or worktrees where supported to prevent conflicting changes.
+- Integrate and verify both workstreams centrally.
+- Maintain a consistent enterprise UX across Projects and Discovery.
+- Preserve all existing working features and regression tests.
 
-Do not:
+### Implementation strategy
 
-- Modify the active development workspace.
-- Switch branches in that workspace.
-- Reset or revert ongoing work.
-- Interfere with its running processes.
-- Evaluate uncommitted changes as a reproducible baseline.
+Prioritize reuse, simplicity and incremental delivery.
 
-Use separate runtime state, project directories, databases and ports wherever applicable.
+Do not introduce unnecessary infrastructure, new LLM models, graph databases, excessive inference calls or unrelated architectural changes.
 
-Keep both evaluation kits frozen at v1.
+At each milestone, verify correctness, completeness, usability and regression stability before proceeding.
 
-### 4. Implement the minimum external adapter
+Maintain a persistent work-state document so development can resume efficiently if the session is interrupted.
 
-Implement the adapter in the separate evaluation workspace only.
+### Initial assessment
 
-Follow the approved field mapping and Pipeline Evaluation Kit submission contract.
+Before starting implementation or delegating code changes, review all three documents against the current repository and return:
 
-The adapter shall:
+1. Your consolidated understanding of the objectives.
+2. Existing functionality that can be reused.
+3. Remaining gaps in both workstreams.
+4. Proposed Discovery information architecture.
+5. Proposed Projects and Discovery UI structure.
+6. Background agent task assignment and ownership boundaries.
+7. Shared dependencies and integration strategy.
+8. Phase-wise implementation plan.
+9. Acceptance criteria and regression strategy.
+10. Any concerns, ambiguities or recommendations for simplifying the scope.
 
-- Read actual VATE Discovery exports.
-- Transform supported component records into evaluator-compatible records.
-- Preserve actual source paths, symbols and source revisions.
-- Preserve candidate relationship types and directions.
-- Preserve candidate omissions and unresolved relationships.
-- Generate valid partial submissions.
-- Record transformation provenance.
-- Produce a reconciliation report.
+Do not modify code until I approve your consolidated assessment.
 
-The adapter must not become an additional application-understanding engine.
-
-It must not discover missing components, generate missing relationships, improve candidate understanding or use reference answers to repair candidate output.
-
-### 5. Mandatory measurement integrity refinements
-
-#### PE-R01 — Complete candidate accounting
-
-Do not silently discard invalid, ambiguous, unsupported, duplicate or unmappable candidate records.
-
-Record:
-
-- Original candidate record count.
-- Successfully mapped records.
-- Duplicate records.
-- Invalid records.
-- Unsupported records.
-- Unverifiable records.
-- Excluded records and reasons.
-
-Preserve the original records locally.
-
-Where the evaluator contract cannot represent a record, report it separately and explain its effect on metric interpretation.
-
-Do not allow exclusions to artificially inflate precision.
-
-#### PE-R02 — Call-site proof location
-
-Deterministic call-site proof location is authorized.
-
-It may inspect the frozen source only to locate evidence for a relationship already emitted by VATE.
-
-It must not:
-
-- Discover new relationships.
-- Change relationship endpoints.
-- Infer missing calls.
-- Resolve relationships that VATE left unresolved.
-- Reclassify relationship types to improve scores.
-
-Distinguish VATE-native evidence from adapter-located evidence.
-
-Ambiguous or missing proof must remain unverifiable or pending.
-
-#### PE-R03 — Preserve component granularity
-
-Do not promote an identified UI element into a complete React component discovery claim.
-
-Preserve the granularity of the original VATE record.
-
-AST-based line-range completion is permitted for already identified Python symbols, provided it does not introduce new components.
-
-If component granularity is incompatible with the evaluator reference, report the mismatch rather than manufacturing a match.
-
-#### PE-R04 — Evaluation coverage
-
-Separate fixture-level extraction evaluation from task-level retrieval and context evaluation.
-
-The existence of 16 benchmark tasks does not mean all 16 tasks have been evaluated.
-
-Report:
-
-- Fixtures evaluated.
-- Extraction metrics evaluated.
-- Relationship metrics evaluated.
-- Task-level retrieval evaluations completed.
-- Task-level context evaluations completed.
-- Unevaluated stages and reasons.
-
-#### PE-R05 — Existing context diagnostics
-
-If original inventory-based batches can be reconstructed deterministically from the actual Discovery export and original configuration, preserve them as supplementary diagnostic evidence.
-
-Record actual batch ordering, size, included facts, omitted facts and relationships.
-
-Do not simulate a task-specific retrieval stage.
-
-Do not label reconstructed batches as independently captured LLM request payloads.
-
-Do not add production capture instrumentation during this phase.
-
-### 6. Verify the adapter
-
-Create focused positive and negative regression checks covering:
-
-- Correct component mapping.
-- Decorator-inclusive Python line ranges.
-- Duplicate component handling.
-- Invalid source paths.
-- Incorrect source revisions.
-- Relationship direction preservation.
-- Unsupported relationship types.
-- Missing relationship proof.
-- Ambiguous call-site proof.
-- UI component granularity mismatch.
-- Unresolved relationship preservation.
-- Partial submission validation.
-- Deterministic output reproduction.
-- Complete candidate record accounting.
-- Reference leakage prevention.
-
-Demonstrate that the adapter does not introduce components or relationships absent from the candidate export.
-
-A successful evaluator exit code is necessary but not sufficient. Inspect the resulting metrics and diagnostics.
-
-### 7. Execute original baseline evaluation
-
-Use both frozen synthetic benchmark applications:
-
-1. Order and inventory management.
-2. Resource reservation and approval.
-
-For each fixture:
-
-1. Verify frozen source integrity.
-2. Stage candidate-safe public inputs only.
-3. Create an isolated VATE project.
-4. Execute deterministic Discovery using baseline e967d23.
-5. Export actual Discovery results.
-6. Preserve the raw candidate export.
-7. Run the approved external adapter.
-8. Validate the evaluator submission.
-9. Execute Pipeline Evaluation Kit scoring.
-10. Preserve the generated reports and reconciliation evidence.
-
-Do not expose private reference answers or evaluator overlays to VATE or the adapter.
-
-Do not modify fixture source or frozen reference annotations.
-
-Keep source-only and requirements-enabled conditions separate where applicable.
-
-### 8. Required baseline metrics
-
-Report separately for each benchmark application:
-
-- Extracted component counts.
-- Component precision and recall.
-- Technical relationship counts by type.
-- Relationship precision and recall.
-- Missing relationships by type.
-- Cross-layer path completeness.
-- Source attribution correctness.
-- Unsupported and unverifiable records.
-- Adapter exclusions and their impact.
-- Evaluation coverage.
-
-Provide actual numerators and denominators alongside percentages.
-
-Where reference adjudication remains pending, label results as provisional engineering measurements.
-
-Do not produce an arbitrary aggregate pipeline quality score.
-
-### 9. Diagnostic analysis
-
-For each significant missing or incorrect component or relationship, classify the cause where evidence permits:
-
-- Source parsing limitation.
-- Unsupported component type.
-- Missing relationship extraction.
-- Incorrect relationship resolution.
-- Evidence provenance limitation.
-- Adapter compatibility limitation.
-- Reference ambiguity.
-- Unknown.
-
-Distinguish VATE product deficiencies from evaluator or adapter limitations.
-
-Where a stage cannot be measured, report Not Evaluated.
-
-Do not classify unobserved stages as failed or assign them zero scores.
-
-### 10. Preserve the baseline
-
-Record:
-
-- Full VATE commit hash.
-- Both evaluation kit checksums.
-- Benchmark source revisions and integrity digests.
-- Adapter version and checksum.
-- Python and runtime environment.
-- Discovery configuration.
-- Original candidate exports.
-- Transformed submissions.
-- Reconciliation reports.
-- Evaluation reports.
-- Exact reproduction commands.
-
-The baseline must be reproducible after the primary VATE development session completes.
-
-### 11. Prepare subsequent comparison
-
-The primary comparison will be:
-
-A — Original baseline e967d23.
-
-E — Final committed Discovery improvement revision.
-
-Intermediate B/C/D configurations are optional and may be evaluated only if genuinely reproducible commits exist.
-
-Do not reconstruct intermediate implementations artificially.
-
-Use the same adapter, reference versions and evaluation methodology for the eventual comparison.
-
-If adapter enhancements are required to support new candidate record types, version them and re-evaluate the baseline using the same updated adapter before comparing scores.
-
-### 12. Deliverables
-
-Create:
-
-- External adapter source and focused regression tests.
-- VATE_PIPELINE_ADAPTER_VERIFICATION.md
-- VATE_PIPELINE_BASELINE_RESULTS.md
-- VATE_PIPELINE_BASELINE_RESULTS.html
-- VATE_PIPELINE_BASELINE_DIAGNOSTICS.md
-- VATE_PIPELINE_BASELINE_REPRODUCTION.md
-- Updated VATE_PIPELINE_WORK_STATE.md
-
-Retain all detailed evidence within the office evaluation workspace.
-
-### 13. Screenshot-friendly summary
-
-Provide a concise report with these sections:
-
-1. Executive verdict.
-2. Adapter implementation and regression results.
-3. Baseline revision and reproducibility.
-4. Orders application results.
-5. Reservations application results.
-6. Component and relationship accuracy.
-7. Cross-layer completeness.
-8. Major extraction deficiencies.
-9. Adapter exclusions and measurement limitations.
-10. Recommended targeted product improvements.
-11. Readiness for before-and-after comparison.
-
-Include actual counts, denominators and percentages.
-
-Exclude proprietary source, credentials, internal URLs, workstation paths and restricted information.
-
-### 14. Scope restrictions
-
-No authorization is provided for:
-
-- Primary VATE application changes.
-- New RAG infrastructure.
-- New agents.
-- Embedding models.
-- Vector or graph databases.
-- Production request-capture instrumentation.
-- Additional LLM inference.
-- Changes to either frozen evaluation kit.
-- Changes to benchmark fixtures or reference answers.
-- Automatic implementation of identified product improvements.
-
-### 15. Timebox
-
-Target one working day for adapter implementation, verification and original baseline evaluation.
-
-Prioritize a small, reliable and reproducible adapter over extensive infrastructure.
-
-If the work exceeds the timebox, preserve the latest verified checkpoint and report the remaining blockers.
-
-### 16. Mandatory stop condition
-
-Stop after completing the original baseline evaluation and preserving reproducible evidence.
-
-Provide one of the following decisions:
-
-- Baseline evaluation completed and ready for comparison.
-- Baseline evaluation completed with documented measurement limitations.
-- Baseline evaluation partially completed.
-- Baseline evaluation blocked.
-
-Do not proceed with production instrumentation or improved-revision evaluation without separate approval.
-
-Begin implementation immediately within the authorized scope.
+The objective is not to produce more functionality indiscriminately, but to make VATE's core application understanding and user experience reliable, intuitive and ready for the next stage of Scenario Engineering.
