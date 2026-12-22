@@ -1,51 +1,59 @@
-Using the seven completed review documents under docs/reviews/current/, create a single self-contained HTML file named VATE_Consolidated_Review.html.
+Refer to the existing assessment documents under docs/reviews/current/, particularly VATE_Prioritized_Findings.md and VATE_Stabilization_Roadmap.md.
 
-Do not repeat the detailed assessment, perform additional model calls or modify application code.
+The product review is accepted with the following revised direction: preserve the existing architecture, stabilize demonstrated functionality and avoid introducing new features.
 
-The objective is to enable an external product and architecture reviewer to understand the current VATE implementation through a limited number of screenshots.
+**M0 — Establish a recoverable baseline**
 
-Organize the report into six compact, screenshot-friendly sections:
+1. Inspect all 23 uncommitted paths.
+2. Preserve the current implementation and relevant workspace data through an approved local recovery checkpoint.
+3. Exclude credentials, sensitive data and generated runtime artifacts from version control.
+4. Record the current test baseline, including the existing test_endpoint_registry failure.
+5. Do not push changes to any remote repository.
 
-**1. Product health**
-- Current version and development baseline.
-- Stage-by-stage readiness.
-- Regression test results.
-- Actual verified functionality versus unverified functionality.
+**M1 — Correctness and implementation cleanup**
 
-**2. Critical and major findings**
-- All five P0 and seven P1 findings.
-- Root cause, impact, proposed fix and acceptance criteria.
-- Keep each finding concise.
+Address:
+- P0-2: False orphan endpoint identification and duplicated limitations.
+- P0-3: Loss of UI-to-API relationships during cached record reuse.
+- P0-5: Uncommitted development baseline.
+- P1-1: Incorrect Rules & Requirements navigation.
+- P1-2: Stale navigation indices.
+- Existing core regression failure.
+- Related low-risk cleanup directly necessary for these fixes.
 
-**3. Discovery pipeline**
-- High-level flow diagram showing actual implemented tools, agents, inputs, outputs and quality gates.
-- Clearly highlight where the identified defects occur.
-- Include current analysis limits, caching and revision behavior.
+Preserve all working functionality, existing approval gates, immutable history, project isolation and execution restrictions.
 
-**4. Discovery output quality**
-- Actual demo application statistics.
-- One representative end-to-end workflow.
-- Two good derived requirements.
-- Two incorrect, incomplete or duplicate derived outputs, if available.
-- Requirement-to-UI/API/Unit mapping example.
-- Distinguish source facts from AI interpretations.
+**Mandatory acceptance checks**
 
-**5. Agent assessment**
-- All seven agents.
-- Responsibility, inputs, outputs, model usage and validation.
-- Identify which two agents are dead or unused and why.
-- Summarize the journey validation failures.
+- Initial and unchanged cached scans produce equivalent component and relationship sets.
+- Modified and deleted files correctly update affected relationships.
+- Genuine orphan endpoints remain identifiable; false orphan flags are eliminated.
+- Repeated scanning does not accumulate duplicate limitations.
+- Every affected navigation control reaches its intended destination.
+- Existing contract and core regression tests pass without weakening assertions.
+- Perform actual browser verification of affected application screens.
+- Create logical local commits and a recoverable milestone checkpoint.
 
-**6. Stabilization plan**
-- Proposed M1, M2 and M3 scope.
-- Issues addressed by each milestone.
-- Dependencies, regression checks and measurable exit criteria.
-- Items recommended for deferral.
+**Important scope restrictions**
 
-Use landscape-friendly layouts, compact tables, readable typography and meaningful diagrams.
+- Do not begin M2 or M3.
+- Do not redesign Discovery, Projects or Scenarios.
+- Do not introduce agents, models or infrastructure.
+- Do not manually prune persisted project history.
+- Do not remove legacy agent prompts without first preserving their active security and fixture-related responsibilities.
+- Report genuine unresolved issues instead of hiding them.
 
-Target six to eight screenshots for the entire report. Avoid lengthy paragraphs, repeated information and excessive technical detail.
+**Delivery**
 
-Do not expose corporate source code, credentials or internal endpoints.
+Provide one compact HTML milestone report covering:
 
-Stop after generating the consolidated review. No implementation changes.
+1. Baseline and final checkpoint.
+2. Finding-by-finding closure.
+3. Before-and-after regression results.
+4. Discovery cold-scan versus cached-scan comparison.
+5. Remaining issues.
+6. Actual screenshots of affected screens.
+
+Keep the report within four to five screenshot-friendly sections.
+
+Stop after M1 and await review before proceeding to M2.
