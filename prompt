@@ -1,131 +1,276 @@
-Objective
+# VATE — Product Health and Architecture Review
 
-Create a concise, visually professional, end-to-end technical workflow diagram for the current VATE application.
+## Objective
 
-The objective is to help developers, testers, architects and managers understand what happens at each stage of VATE, what technologies and agents support that stage, and what outputs are produced.
+Act as an independent Principal Software Architect, Senior Product Design Manager and QA Engineering Lead.
 
-Step 1 — Inspect the current implementation
+Conduct a comprehensive review of the current VATE repository after the recent incremental development activities.
 
-Review the latest local VATE repository, including:
+The review must establish whether the application is progressing towards a stable, intuitive, evidence-grounded, end-to-end AI test engineering platform.
 
-- Application source code.
-- Backend services and orchestration.
-- Repository scanners and language parsers.
-- Agent definitions, prompts and output contracts.
-- LLM integration and configuration.
-- Evidence retrieval and context preparation.
-- Validation and approval mechanisms.
-- Test generation and execution frameworks.
-- Persistence, traceability and reporting.
+Give particular attention to Discovery and Application Understanding, where most of the recent development has occurred.
 
-Do not rely solely on design documentation. Verify the actual implemented behavior against source code.
+This is a review activity, not an implementation task. Do not make functional changes.
 
-Step 2 — Identify the workflow stages
+## 1. Current baseline
 
-Map the actual implementation to the following logical stages, adjusting terminology where necessary:
+Identify and report:
 
-1. Project Setup
+- Current version, branch and commit.
+- Uncommitted changes.
+- Recent major development activities.
+- Current architecture and technology stack.
+- Automated regression test status.
+- Implemented, partially implemented and pending capabilities.
+- Any obsolete implementations or duplicated functionality introduced during recent changes.
+
+Review the source code and actual runtime behavior rather than relying exclusively on documentation.
+
+## 2. End-to-end functional review
+
+Evaluate the following stages individually:
+
+1. Projects
 2. Source Scanning
-3. Application Understanding and Discovery
-4. Requirement Identification
-5. Scenario Engineering and Review
-6. Test Script Generation
-7. Test Data and Execution
-8. Quality Validation
-9. Traceability and Reporting
+3. Discovery and Application Understanding
+4. Requirements Identification
+5. Scenario Engineering
+6. Scenario Review and Approval
+7. Test Library and Script Generation
+8. Test Data Management
+9. Execution
+10. Quality Lab
+11. Traceability
+12. Reporting
+13. Global Settings
 
-Combine stages where appropriate to keep the diagram simple.
+For each stage, report:
 
-Step 3 — Describe each stage
+- Its intended purpose.
+- Actual implemented functionality.
+- Inputs and outputs.
+- Tools, technologies and agents used.
+- Validation mechanisms.
+- Dependencies on previous stages.
+- Handoff to the next stage.
+- Known defects and limitations.
+- UX and usability concerns.
+- Implementation completeness with supporting evidence.
 
-For every stage, identify:
+## 3. Detailed Discovery review
 
-- Purpose: What problem does this stage solve?
-- Input: What information does it receive?
-- Tools and technologies: What parsers, frameworks, libraries or services are actually used?
-- Agents: Which AI agents are involved, if any?
-- Agent responsibilities: What specific tasks does each agent perform?
-- Validation: How are the outputs checked?
-- Output: What artifact or information is produced?
-- Handoff: How is the output used by the next stage?
+This is the primary focus of the assessment.
 
-Clearly distinguish:
+Determine whether Discovery produces meaningful application understanding or merely accumulates technical information.
 
-- Deterministic software processing.
-- LLM-based reasoning.
-- Human review and approval.
-- Execution and validation.
-- Data persistence.
+Evaluate the complete pipeline:
 
-Do not describe deterministic scanners or validators as AI agents unless they actually use an agent or model.
+Source repository → Technical extraction → Relationship identification → Evidence retrieval → Context preparation → AI analysis → Application understanding → Requirements → Scenario Engineering.
 
-Show where the LLM receives evidence, where structured outputs are validated, and where human approval is required.
+Assess the following:
 
-Step 4 — Special focus on Discovery
+- Accuracy of component extraction.
+- Unit, API and UI identification.
+- Cross-layer technical relationships.
+- UI events and their API/backend connections.
+- Business capabilities and use cases.
+- Business rules.
+- Workflow identification.
+- Requirement derivation.
+- Semantic duplication.
+- Evidence traceability.
+- Missing or ambiguous relationships.
+- Hallucination prevention.
+- Handling of large repositories.
+- Incremental scanning and version management.
 
-Since Discovery is the foundation of VATE, ensure the diagram clearly explains:
+### Requirements-driven approach
 
-- How source code is scanned.
-- Which tools extract functions, API endpoints, UI elements and technical relationships.
-- How evidence and relevant context are retrieved.
-- Which agents understand application capabilities, workflows and business rules.
-- How supplied requirements are mapped to implementation.
-- How requirements are inferred when none are supplied.
-- How derived information is validated and passed to Scenario Engineering.
+When requirements are provided, verify whether VATE can trace:
 
-Clearly distinguish provided requirements from inferred requirements.
+Requirement → Business capability → Workflow → UI/API/Unit implementation.
 
-Step 5 — Visualization
+### Source-driven approach
 
-Create one high-level, left-to-right technical workflow diagram suitable for sharing with the team.
+When requirements are unavailable, verify whether VATE can derive:
 
-Each stage should contain only:
+Technical components → Relationships → Functional workflows → Business capabilities → Candidate requirements.
 
-- Stage name.
-- Primary tools or agents.
-- One-line responsibility.
-- Primary output.
+Clearly distinguish verified source facts, model-generated interpretations, user-provided requirements and unsupported assumptions.
 
-Use consistent visual identification for:
+Do not consider source-code behavior automatically equivalent to an approved business requirement.
 
-- Blue: Deterministic processing.
-- Purple: AI/LLM processing.
-- Amber: Human review.
-- Green: Validated outputs.
-- Grey: External systems or storage.
+## 4. Agent engineering review
 
-Show important handoffs and approval gates. Avoid excessive arrows, low-level class names, raw identifiers and implementation details.
+List every implemented agent.
 
-The diagram must be readable in a single landscape view.
+For each agent, report:
 
-Step 6 — Supporting reference
+- Name.
+- Purpose.
+- Responsibilities.
+- Triggering stage.
+- Input context.
+- Tools available.
+- Prompt structure.
+- Expected output schema.
+- Validation rules.
+- Retry and correction mechanisms.
+- Downstream consumers.
+- Observed weaknesses.
+- Whether its responsibilities overlap with another agent.
 
-Create a supplementary Markdown table containing:
+Identify opportunities to simplify agent orchestration without reducing output quality.
 
-| Stage | Tool or agent | Responsibility | Input | Output | Quality gate | Implementation reference |
+## 5. LLM and retrieval pipeline review
 
-Include actual source file references for verification. Keep this technical information outside the main diagram to avoid clutter.
+Evaluate:
 
-Distinguish implemented, partially implemented and planned capabilities. Do not present planned functionality as operational.
+- How source evidence is selected.
+- How cross-file relationships are supplied to the model.
+- Context relevance and completeness.
+- Token budget management.
+- Redundant context.
+- Missing evidence.
+- Structured output validation.
+- Model configuration and task allocation.
+- Failure handling and recovery.
+- Inference duration and token consumption, where measured.
 
-Deliverables
+Compare the current implementation against findings and acceptance criteria from the existing LLM Qualification Kit and Pipeline Evaluation Kit, where available.
 
-Create the following files under docs/architecture/workflow/:
+Separate retrieval failures from model reasoning failures.
 
-1. VATE_Technical_Workflow.mmd — Editable Mermaid source.
-2. VATE_Technical_Workflow.svg — Scalable diagram.
-3. VATE_Technical_Workflow.png — High-resolution shareable image.
-4. VATE_Stage_and_Agent_Responsibilities.md — Supporting technical reference.
+Do not make unsupported model-quality or performance claims.
 
-Ensure the diagrams render correctly, with no overlapping elements, clipped text or unreadable labels.
+## 6. UX and product usability review
 
-Scope restrictions
+Evaluate the application from the perspective of a first-time developer or tester.
 
-- Documentation and visualization only.
-- Do not modify application behavior.
-- Do not introduce new agents, dependencies or infrastructure.
-- Do not consume LLM inference calls merely to generate sample application outputs.
-- Do not expose credentials, internal endpoints or confidential application data.
-- Base all claims on the latest repository implementation.
+For each workspace, answer:
 
-At completion, provide the generated files and a brief summary of any discrepancies found between the intended architecture and actual implementation.
+- Does the user understand the purpose of this screen?
+- Is the primary action obvious?
+- Is current progress clearly visible?
+- Are outputs presented in a meaningful structure?
+- Is technical information hidden behind appropriate details or expansion controls?
+- Are there unnecessary controls, duplicate information or confusing terminology?
+- Is the next step obvious?
+- Can the user recover from errors?
+- Are technical details accessible without overwhelming the user?
+
+Give particular attention to Projects, Discovery and Scenarios.
+
+Assess whether the interface resembles a mature enterprise application rather than a collection of development tools.
+
+## 7. Actual demo application validation
+
+Use the bundled demo application in a disposable workspace.
+
+Perform an end-to-end walkthrough of the implemented workflow within permitted execution boundaries.
+
+Capture actual results for:
+
+- Number of discovered technical components.
+- Identified technical relationships.
+- Business capabilities.
+- Functional workflows.
+- Business rules.
+- Provided and inferred requirements.
+- Unit scenarios.
+- API scenarios.
+- UI scenarios.
+- Duplicate or invalid scenarios.
+- Approved scenarios.
+- Generated scripts.
+- Execution results, if permitted.
+- Traceability completeness.
+
+Review representative outputs manually rather than treating counts alone as success.
+
+For each major stage, provide at least two representative examples showing the actual output and its supporting evidence.
+
+Reuse existing inference results where available. If new model calls are required, explain why and keep them bounded.
+
+## 8. Architecture and maintainability review
+
+Check for:
+
+- Duplicate services and responsibilities.
+- Legacy code paths.
+- Inconsistent API contracts.
+- Inconsistent data schemas.
+- Unnecessary dependencies.
+- Excessive complexity.
+- Project isolation.
+- Data persistence and recovery.
+- Security and credential handling.
+- Windows and Linux portability.
+- Separation of application understanding, scenario generation and execution.
+
+Identify whether the current architecture can support both the interactive Control Center and future GitHub Actions integration without duplicating the core pipeline.
+
+## 9. Findings classification
+
+Classify findings as:
+
+- P0 — Critical: Incorrect results, data integrity issues or fundamental workflow blockers.
+- P1 — Major: Significant functionality, quality or usability issues.
+- P2 — Improvement: Maintainability, efficiency or UX enhancements.
+- P3 — Optional: Future capabilities and refinements.
+
+For every finding, include:
+
+- Finding ID.
+- Affected stage.
+- Actual observation.
+- Supporting evidence.
+- User impact.
+- Root cause, if established.
+- Recommended correction.
+- Estimated complexity.
+- Dependencies.
+- Acceptance criteria.
+
+Avoid recommending major redesigns unless supported by evidence.
+
+## 10. Consolidated product assessment
+
+Provide a final assessment covering:
+
+- What is working well?
+- What remains fundamentally weak?
+- What has improved through recent changes?
+- Has unnecessary complexity increased?
+- Is Discovery ready to be the foundation for Scenario Engineering?
+- Which completed capabilities can now be frozen?
+- What should be fixed before introducing new features?
+- What can safely be deferred?
+- What should be the next smallest valuable development milestone?
+
+Recommend a prioritized stabilization roadmap with measurable exit criteria.
+
+## Deliverables
+
+Create the following files under docs/reviews/current/:
+
+1. VATE_Product_Health_Summary.md — Concise executive assessment.
+2. VATE_Detailed_Product_Review.md — Stage-by-stage assessment.
+3. VATE_Discovery_Pipeline_Assessment.md — Detailed Discovery review with actual examples.
+4. VATE_Agent_Inventory.md — Agent responsibilities and contracts.
+5. VATE_Prioritized_Findings.md — P0/P1/P2/P3 findings and acceptance criteria.
+6. VATE_Stabilization_Roadmap.md — Recommended next milestones.
+7. VATE_Review_Scorecard.html — Self-contained, readable visual summary suitable for screenshots.
+
+The HTML scorecard must be compact and provide screenshot-friendly sections covering product readiness, Discovery quality, agent responsibilities, critical findings and the recommended next steps.
+
+## Constraints
+
+- Review only. Do not modify application functionality.
+- Do not introduce new requirements during this assessment.
+- Do not overwrite existing implementation or assessment evidence.
+- Use actual results and source references.
+- Explicitly identify anything that could not be verified.
+- Do not expose corporate source code, credentials, internal URLs or sensitive information in shareable outputs.
+
+Conclude with an honest recommendation on whether to stabilize, simplify or proceed to the next development stage.
