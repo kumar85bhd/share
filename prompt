@@ -1,59 +1,105 @@
-Refer to the existing assessment documents under docs/reviews/current/, particularly VATE_Prioritized_Findings.md and VATE_Stabilization_Roadmap.md.
+# VATE — M1 Closure and M2 Discovery Stabilization
 
-The product review is accepted with the following revised direction: preserve the existing architecture, stabilize demonstrated functionality and avoid introducing new features.
+The M0 recovery checkpoint and M1 functional fixes are accepted based on the reported evidence. Proceed with the remaining M1 regression closure, followed by M2.
 
-**M0 — Establish a recoverable baseline**
+Reference the existing documents under docs/reviews/current/, including VATE_M1_Milestone_Report.html, VATE_Prioritized_Findings.md and VATE_Stabilization_Roadmap.md.
 
-1. Inspect all 23 uncommitted paths.
-2. Preserve the current implementation and relevant workspace data through an approved local recovery checkpoint.
-3. Exclude credentials, sensitive data and generated runtime artifacts from version control.
-4. Record the current test baseline, including the existing test_endpoint_registry failure.
-5. Do not push changes to any remote repository.
+Preserve the latest recoverable M1 checkpoint before starting.
 
-**M1 — Correctness and implementation cleanup**
+## Phase A — Complete M1 regression acceptance
 
-Address:
-- P0-2: False orphan endpoint identification and duplicated limitations.
-- P0-3: Loss of UI-to-API relationships during cached record reuse.
-- P0-5: Uncommitted development baseline.
-- P1-1: Incorrect Rules & Requirements navigation.
-- P1-2: Stale navigation indices.
-- Existing core regression failure.
-- Related low-risk cleanup directly necessary for these fixes.
+- Investigate the remaining test_wpb fixture failure.
+- Establish whether the failure represents an obsolete fixture or a genuine application defect.
+- Correct the root cause without weakening meaningful assertions.
+- Run the complete regression suite and record all passed, failed and skipped tests.
+- Preserve a recoverable local checkpoint.
 
-Preserve all working functionality, existing approval gates, immutable history, project isolation and execution restrictions.
+Do not carry an unexplained regression failure into M2.
 
-**Mandatory acceptance checks**
+## Phase B — M2 Discovery correctness
 
-- Initial and unchanged cached scans produce equivalent component and relationship sets.
-- Modified and deleted files correctly update affected relationships.
-- Genuine orphan endpoints remain identifiable; false orphan flags are eliminated.
-- Repeated scanning does not accumulate duplicate limitations.
-- Every affected navigation control reaches its intended destination.
-- Existing contract and core regression tests pass without weakening assertions.
-- Perform actual browser verification of affected application screens.
-- Create logical local commits and a recoverable milestone checkpoint.
+### B1. Remove silent analysis truncation — P0-1
 
-**Important scope restrictions**
+The existing 160-fact limit must not result in an apparently complete understanding of only part of the application.
 
-- Do not begin M2 or M3.
-- Do not redesign Discovery, Projects or Scenarios.
-- Do not introduce agents, models or infrastructure.
-- Do not manually prune persisted project history.
-- Do not remove legacy agent prompts without first preserving their active security and fixture-related responsibilities.
-- Report genuine unresolved issues instead of hiding them.
+- Use bounded, relationship-aware batches.
+- Account for all eligible discovered facts.
+- Preserve evidence references and important cross-batch technical relationships.
+- Provide controlled continuation when analysis cannot complete within the configured budget.
+- Avoid unbounded LLM calls.
+- Report analyzed, pending, skipped and failed facts.
+- Explicitly indicate partial understanding.
+- Do not permit incomplete analysis to be represented as complete.
 
-**Delivery**
+Use the existing fact-packing architecture. Do not introduce a new RAG platform.
 
-Provide one compact HTML milestone report covering:
+### B2. Prevent analysis accumulation — P0-4
 
-1. Baseline and final checkpoint.
-2. Finding-by-finding closure.
-3. Before-and-after regression results.
-4. Discovery cold-scan versus cached-scan comparison.
-5. Remaining issues.
-6. Actual screenshots of affected screens.
+- Distinguish source revision from analysis execution and analysis revision.
+- Ensure repeated analysis of unchanged source does not accumulate duplicate active capabilities, workflows, rules, requirements or gaps.
+- Consolidate equivalent information across batches.
+- Preserve legitimate differences, conflicting behaviors and historical evidence.
+- Retain approvals and their provenance.
+- Mark superseded analysis appropriately.
+- Do not manually delete persisted history.
+- Do not automatically transfer previous approvals to materially changed content.
 
-Keep the report within four to five screenshot-friendly sections.
+### B3. Stale parser detection — P1-3
 
-Stop after M1 and await review before proceeding to M2.
+- Detect outdated parser and discovery schema revisions.
+- Display a concise, actionable notification when rescanning is required.
+- Preserve current project information and approvals.
+- Verify that rescanning restores the expected relationships.
+
+### B4. Activate requirement mappings — P1-4
+
+- Make validated requirement_mappings available to the actual application understanding and traceability projections.
+- Validate all component and evidence references.
+- Distinguish deterministic relationships from AI-proposed semantic mappings.
+- Preserve many-to-many mapping support.
+- Support both provided requirements and source-derived candidate requirements.
+- Never treat source behavior or an AI-generated mapping as automatically approved business intent.
+
+Verify the AUTH-003 password validation example and other representative cross-layer requirements.
+
+### B5. Review and Gaps management — P1-7
+
+- Consolidate repeated gap records.
+- Preserve materially different gaps.
+- Provide a persisted dismiss or resolve action.
+- Retain the review decision and history.
+- Reopen a previously resolved gap only when relevant evidence changes.
+- Keep unresolved, actionable gaps visible by default.
+
+### B6. Minimal supporting UX
+
+Expose only information necessary to communicate:
+
+- Analysis progress.
+- Evidence coverage.
+- Partial or failed analysis.
+- Stale discovery information.
+- Outstanding review decisions.
+
+Do not redesign the Discovery workspace or introduce unnecessary controls.
+
+## Phase C — Mandatory M2 verification
+
+Use both bundled demo applications and controlled synthetic fixtures.
+
+Test the following:
+
+1. Source-driven understanding without requirements.
+2. Requirements-driven understanding.
+3. Unchanged rescans and repeated analysis.
+4. Modified and deleted components.
+5. More than 160 eligible facts.
+6. Cross-batch relationships.
+7. Partial analysis and interrupted inference recovery.
+8. Duplicate consolidation without loss of distinct business behavior.
+9. Requirement mapping correctness.
+10. Historical approval and evidence preservation.
+
+For a deterministic 200-fact fixture, account for all eligible facts, including any explicitly pending or failed items. Verify that no eligible evidence silently disappears.
+
+Use mocked model responses for deterministic regression checks. Use bounded
