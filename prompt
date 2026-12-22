@@ -1,33 +1,131 @@
-The assessment and proposed implementation approach are approved, including the background agent ownership, separate worktrees, integration sequence and recommended scope simplifications.
+Objective
 
-Proceed with implementation of both workstreams, subject to the following refinements:
+Create a concise, visually professional, end-to-end technical workflow diagram for the current VATE application.
 
-1. Reuse the existing graph, functional analysis and persisted evidence. Do not introduce unnecessary infrastructure or rebuild working functionality.
+The objective is to help developers, testers, architects and managers understand what happens at each stage of VATE, what technologies and agents support that stage, and what outputs are produced.
 
-2. Capability consolidation must not result in loss of distinct business rules, use cases, conditions, outcomes or source evidence. Use Jaccard similarity as a candidate identification mechanism, not as the sole basis for semantic merging.
+Step 1 — Inspect the current implementation
 
-3. Component reference intersection can identify candidate requirement and workflow relationships. Distinguish candidate relationships from evidence-verified relationships. Do not treat shared implementation references alone as proof of functional equivalence.
+Review the latest local VATE repository, including:
 
-4. When handling multiple functional analysis prompt versions, prefer compatible and more complete evidence rather than blindly choosing the newest section. Preserve unique evidence, existing review decisions, provenance and revision history.
+- Application source code.
+- Backend services and orchestration.
+- Repository scanners and language parsers.
+- Agent definitions, prompts and output contracts.
+- LLM integration and configuration.
+- Evidence retrieval and context preparation.
+- Validation and approval mechanisms.
+- Test generation and execution frameworks.
+- Persistence, traceability and reporting.
 
-5. Address the UI event, route, API request and cross-layer relationship extraction gaps identified during pipeline evaluation. This is a core engineering requirement, not merely a visualization or presentation issue. Include the relevant scanner improvements in B1.
+Do not rely solely on design documentation. Verify the actual implemented behavior against source code.
 
-6. The versioned Discovery read projection must ultimately support the existing Scenario Engineering workflow with reviewed capabilities, requirements, rules, technical mappings and evidence. Validate this handoff before concluding the workstream, while avoiding unnecessary changes to Scenario Engineering itself.
+Step 2 — Identify the workflow stages
 
-7. Approve the simplified Projects creation approach, provided the existing stepped form satisfies the documented UX and functional acceptance criteria.
+Map the actual implementation to the following logical stages, adjusting terminology where necessary:
 
-8. Approve deferring the global application map and unnecessary domain/group hierarchy for the demo application. Retain the selected capability/workflow visualization in B3, subject to successful completion of the core milestones.
+1. Project Setup
+2. Source Scanning
+3. Application Understanding and Discovery
+4. Requirement Identification
+5. Scenario Engineering and Review
+6. Test Script Generation
+7. Test Data and Execution
+8. Quality Validation
+9. Traceability and Reporting
 
-9. Follow the milestone-based acceptance strategy. Preserve the existing 247 collected regression test identities and establish actual pass/fail/skip results before implementation. Do not interpret collected test counts as passing results.
+Combine stages where appropriate to keep the diagram simple.
 
-10. Maintain a persistent work-state document with milestone status, implementation decisions, actual verification results, outstanding gaps and recovery checkpoints.
+Step 3 — Describe each stage
 
-11. Keep independent pipeline evaluation separate from development. Supply compatible exports for the evaluator without modifying its frozen references or hardcoding benchmark answers.
+For every stage, identify:
 
-12. Commit the three implementation brief documents to an appropriate repository documentation location so that project decisions and acceptance criteria remain available to the team.
+- Purpose: What problem does this stage solve?
+- Input: What information does it receive?
+- Tools and technologies: What parsers, frameworks, libraries or services are actually used?
+- Agents: Which AI agents are involved, if any?
+- Agent responsibilities: What specific tasks does each agent perform?
+- Validation: How are the outputs checked?
+- Output: What artifact or information is produced?
+- Handoff: How is the output used by the next stage?
 
-Proceed with the Projects background agent and Discovery B1 implementation in parallel.
+Clearly distinguish:
 
-Continue incrementally through the approved milestones, resolving defects before progressing. Pause only for material architectural decisions, failed acceptance gates, significant scope changes or external blockers.
+- Deterministic software processing.
+- LLM-based reasoning.
+- Human review and approval.
+- Execution and validation.
+- Data persistence.
 
-The objective is a stable, substantially improved and human-reviewable Discovery foundation, together with a professional Projects workspace, ready for subsequent Scenario Engineering refinement.
+Do not describe deterministic scanners or validators as AI agents unless they actually use an agent or model.
+
+Show where the LLM receives evidence, where structured outputs are validated, and where human approval is required.
+
+Step 4 — Special focus on Discovery
+
+Since Discovery is the foundation of VATE, ensure the diagram clearly explains:
+
+- How source code is scanned.
+- Which tools extract functions, API endpoints, UI elements and technical relationships.
+- How evidence and relevant context are retrieved.
+- Which agents understand application capabilities, workflows and business rules.
+- How supplied requirements are mapped to implementation.
+- How requirements are inferred when none are supplied.
+- How derived information is validated and passed to Scenario Engineering.
+
+Clearly distinguish provided requirements from inferred requirements.
+
+Step 5 — Visualization
+
+Create one high-level, left-to-right technical workflow diagram suitable for sharing with the team.
+
+Each stage should contain only:
+
+- Stage name.
+- Primary tools or agents.
+- One-line responsibility.
+- Primary output.
+
+Use consistent visual identification for:
+
+- Blue: Deterministic processing.
+- Purple: AI/LLM processing.
+- Amber: Human review.
+- Green: Validated outputs.
+- Grey: External systems or storage.
+
+Show important handoffs and approval gates. Avoid excessive arrows, low-level class names, raw identifiers and implementation details.
+
+The diagram must be readable in a single landscape view.
+
+Step 6 — Supporting reference
+
+Create a supplementary Markdown table containing:
+
+| Stage | Tool or agent | Responsibility | Input | Output | Quality gate | Implementation reference |
+
+Include actual source file references for verification. Keep this technical information outside the main diagram to avoid clutter.
+
+Distinguish implemented, partially implemented and planned capabilities. Do not present planned functionality as operational.
+
+Deliverables
+
+Create the following files under docs/architecture/workflow/:
+
+1. VATE_Technical_Workflow.mmd — Editable Mermaid source.
+2. VATE_Technical_Workflow.svg — Scalable diagram.
+3. VATE_Technical_Workflow.png — High-resolution shareable image.
+4. VATE_Stage_and_Agent_Responsibilities.md — Supporting technical reference.
+
+Ensure the diagrams render correctly, with no overlapping elements, clipped text or unreadable labels.
+
+Scope restrictions
+
+- Documentation and visualization only.
+- Do not modify application behavior.
+- Do not introduce new agents, dependencies or infrastructure.
+- Do not consume LLM inference calls merely to generate sample application outputs.
+- Do not expose credentials, internal endpoints or confidential application data.
+- Base all claims on the latest repository implementation.
+
+At completion, provide the generated files and a brief summary of any discrepancies found between the intended architecture and actual implementation.
