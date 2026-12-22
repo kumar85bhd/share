@@ -1,105 +1,546 @@
-# VATE — M1 Closure and M2 Discovery Stabilization
+# VATE — M3 Master Plan and Phase A Implementation Authorization
 
-The M0 recovery checkpoint and M1 functional fixes are accepted based on the reported evidence. Proceed with the remaining M1 regression closure, followed by M2.
+## 1. Objective
 
-Reference the existing documents under docs/reviews/current/, including VATE_M1_Milestone_Report.html, VATE_Prioritized_Findings.md and VATE_Stabilization_Roadmap.md.
+Stabilize the core VATE design-to-automation pipeline so that application source code and optional requirements are transformed into meaningful application understanding, reliable test scenarios and approved automation-ready artifacts.
 
-Preserve the latest recoverable M1 checkpoint before starting.
+Preserve the existing architecture and completed M0, M1 and M2 functionality.
 
-## Phase A — Complete M1 regression acceptance
+The focus is on semantic correctness, usability, maintainability and measurable output quality rather than adding more features.
 
-- Investigate the remaining test_wpb fixture failure.
-- Establish whether the failure represents an obsolete fixture or a genuine application defect.
-- Correct the root cause without weakening meaningful assertions.
-- Run the complete regression suite and record all passed, failed and skipped tests.
-- Preserve a recoverable local checkpoint.
+## 2. Baseline and reference documents
 
-Do not carry an unexplained regression failure into M2.
+Start from the latest M2 checkpoint, tagged m2-closure, commit bb8458b, or its verified successor.
 
-## Phase B — M2 Discovery correctness
+Review:
 
-### B1. Remove silent analysis truncation — P0-1
+- docs/reviews/current/VATE_Prioritized_Findings.md
+- docs/reviews/current/VATE_Stabilization_Roadmap.md
+- docs/reviews/current/VATE_M1_Milestone_Report.html
+- docs/reviews/current/VATE_M2_Milestone_Report.html
 
-The existing 160-fact limit must not result in an apparently complete understanding of only part of the application.
+Inspect the actual current implementation before making changes.
 
-- Use bounded, relationship-aware batches.
-- Account for all eligible discovered facts.
-- Preserve evidence references and important cross-batch technical relationships.
-- Provide controlled continuation when analysis cannot complete within the configured budget.
-- Avoid unbounded LLM calls.
-- Report analyzed, pending, skipped and failed facts.
-- Explicitly indicate partial understanding.
-- Do not permit incomplete analysis to be represented as complete.
+Preserve a recoverable local checkpoint and record the current regression baseline.
 
-Use the existing fact-packing architecture. Do not introduce a new RAG platform.
+## 3. M3 master plan
 
-### B2. Prevent analysis accumulation — P0-4
+M3 consists of four incremental work packages:
 
-- Distinguish source revision from analysis execution and analysis revision.
-- Ensure repeated analysis of unchanged source does not accumulate duplicate active capabilities, workflows, rules, requirements or gaps.
-- Consolidate equivalent information across batches.
-- Preserve legitimate differences, conflicting behaviors and historical evidence.
-- Retain approvals and their provenance.
-- Mark superseded analysis appropriately.
-- Do not manually delete persisted history.
-- Do not automatically transfer previous approvals to materially changed content.
+- M3.0 — M2 acceptance closure.
+- M3.A — Functional Understanding and Requirements Quality.
+- M3.B — Scenario Engineering and Agent Stabilization.
+- M3.C — Automation Handoff and Generator Integration.
 
-### B3. Stale parser detection — P1-3
+The current authorization covers M3.0 and M3.A only.
 
-- Detect outdated parser and discovery schema revisions.
-- Display a concise, actionable notification when rescanning is required.
-- Preserve current project information and approvals.
-- Verify that rescanning restores the expected relationships.
+M3.B and M3.C are included for architectural alignment but must not be implemented until separately authorized.
 
-### B4. Activate requirement mappings — P1-4
+---
 
-- Make validated requirement_mappings available to the actual application understanding and traceability projections.
-- Validate all component and evidence references.
-- Distinguish deterministic relationships from AI-proposed semantic mappings.
-- Preserve many-to-many mapping support.
-- Support both provided requirements and source-derived candidate requirements.
-- Never treat source behavior or an AI-generated mapping as automatically approved business intent.
+# M3.0 — M2 Acceptance Closure
 
-Verify the AUTH-003 password validation example and other representative cross-layer requirements.
+Address the following remaining acceptance concerns:
 
-### B5. Review and Gaps management — P1-7
+1. Correct legacy coverage indicators that display "0 eligible facts — complete" when the actual denominator is unavailable. Display an explicit unknown or unavailable state.
+2. Verify cross-batch relationship preservation and semantic consolidation.
+3. Verify interrupted or failed analysis does not silently replace previously complete application understanding.
+4. Verify continuation and retry without duplicate accumulation.
+5. Preserve historical evidence, approved requirements and review decisions.
+6. Document the identities and environment-dependent reasons for all skipped tests.
+7. Verify both requirements-driven and source-driven modes.
 
-- Consolidate repeated gap records.
-- Preserve materially different gaps.
-- Provide a persisted dismiss or resolve action.
-- Retain the review decision and history.
-- Reopen a previously resolved gap only when relevant evidence changes.
-- Keep unresolved, actionable gaps visible by default.
+Run focused regression tests and establish a recoverable M3.0 checkpoint.
 
-### B6. Minimal supporting UX
+Do not undertake unrelated Discovery changes.
 
-Expose only information necessary to communicate:
+---
 
-- Analysis progress.
-- Evidence coverage.
-- Partial or failed analysis.
-- Stale discovery information.
-- Outstanding review decisions.
+# M3.A — Functional Understanding and Requirements Quality
 
-Do not redesign the Discovery workspace or introduce unnecessary controls.
+## A01 — Standardize the functional information model
 
-## Phase C — Mandatory M2 verification
+Establish explicit definitions and structured contracts for:
 
-Use both bundled demo applications and controlled synthetic fixtures.
+- Capability: What the application can do.
+- Use case: What an actor wants to accomplish.
+- Workflow: How that objective is accomplished.
+- Business rule: A governing condition, constraint or policy.
+- Requirement: An expected, independently verifiable behavior.
+- Acceptance criterion: A measurable condition demonstrating that a requirement is satisfied.
+- Technical evidence: Source implementation supporting an interpretation.
+- Test scenario: A defined verification of expected behavior.
 
-Test the following:
+Relationships must support many-to-many mappings rather than enforcing a rigid hierarchy.
 
-1. Source-driven understanding without requirements.
-2. Requirements-driven understanding.
-3. Unchanged rescans and repeated analysis.
-4. Modified and deleted components.
-5. More than 160 eligible facts.
-6. Cross-batch relationships.
-7. Partial analysis and interrupted inference recovery.
-8. Duplicate consolidation without loss of distinct business behavior.
-9. Requirement mapping correctness.
-10. Historical approval and evidence preservation.
+Reuse existing persisted entities and revision mechanisms wherever possible. Avoid introducing parallel data models.
 
-For a deterministic 200-fact fixture, account for all eligible facts, including any explicitly pending or failed items. Verify that no eligible evidence silently disappears.
+## A02 — Improve capability identification
 
-Use mocked model responses for deterministic regression checks. Use bounded
+Review the Behavior Analyst prompt, output schema and consolidation mechanism.
+
+The current authentication demo identifies eleven peer-level capabilities, including navigation steps, login UI, welcome UI, sign-in and logout functionality.
+
+These are not necessarily equivalent levels of functional abstraction.
+
+Improve classification to distinguish:
+
+- Business capabilities.
+- Supporting capabilities.
+- Operational capabilities.
+- Use cases.
+- Workflow steps.
+- Technical components.
+
+For the authentication demo, potential high-level groupings include authentication and access, session management, user profile and system health.
+
+These are illustrative expectations, not hardcoded classifications.
+
+The system must derive appropriate groupings from actual application evidence.
+
+Every capability should include a meaningful name, purpose, associated use cases, linked rules, supporting evidence, provenance and review state.
+
+## A03 — Improve use-case and workflow identification
+
+Retain a dedicated Use Cases view within Application Understanding.
+
+Each use case should contain, where supported:
+
+- Meaningful name.
+- Actor or initiating system.
+- Objective.
+- Preconditions.
+- Trigger.
+- Main workflow.
+- Alternative and exception flows.
+- Observable outcome.
+- Associated capabilities.
+- Requirements and business-rule relationships.
+- Step-level implementation evidence.
+- Applicable Unit, API and UI layers.
+
+Store each logical use case once. Reference it from associated capabilities instead of duplicating its full content.
+
+Correct invalid semantic consolidation, such as treating "User logs in" and "User logs out" as interchangeable aliases.
+
+Distinct actors, goals, triggers, outcomes or business conditions must not be merged merely because they share technical implementation.
+
+Equivalent wording may be consolidated, with original identifiers, evidence and history preserved.
+
+Do not fabricate missing actors, steps, relationships or expected outcomes.
+
+## A04 — Improve requirements-driven Discovery
+
+When requirements are supplied:
+
+1. Preserve their original identifiers, wording, source and authority.
+2. Understand their intended behavior.
+3. Identify related capabilities and use cases.
+4. Map relevant implementation evidence.
+5. Identify missing, incomplete or contradictory implementation.
+6. Identify additional behavior not covered by supplied requirements.
+
+Before creating an AI-proposed requirement, compare its meaning against the existing register.
+
+Classify the proposal as:
+
+- Equivalent to an existing requirement.
+- Partial overlap.
+- Additional acceptance criterion.
+- Supporting business rule.
+- Implementation detail.
+- Genuinely additional requirement candidate.
+- Uncertain and requiring review.
+
+Do not silently rewrite or replace supplied requirements to match existing source code.
+
+Do not automatically register an AI-generated requirement as approved business intent.
+
+Specifically investigate the observed duplicate proposals concerning sign-in and display-name behavior.
+
+## A05 — Improve source-driven requirement derivation
+
+When requirements are not supplied:
+
+Technical facts → Technical relationships → Functional workflows → Capabilities and use cases → Candidate requirements.
+
+Requirements must express meaningful and independently verifiable behavior.
+
+Distinguish:
+
+- Functional requirements.
+- Business and validation rules.
+- Security requirements.
+- API and UI contracts.
+- Acceptance criteria.
+- Workflow steps.
+- Technical implementation details.
+
+For example:
+
+Weak: "The system must provide a logout action."
+
+Better, where supported by evidence: "Users must be able to terminate their authenticated session."
+
+Weak: "The system must store users in a USERS dictionary."
+
+Better: Retain the dictionary as implementation evidence supporting relevant user-data behavior.
+
+Do not discard technically important information simply because it is not a business requirement. Preserve it in an appropriate classification.
+
+If a specific technical mechanism is explicitly mandated by supplied requirements, retain it as a requirement.
+
+Do not enforce a fixed target count of requirements or capabilities.
+
+## A06 — Improve expected-outcome completeness
+
+Ensure requirements and use cases identify the actual observable behavior, rather than merely the presence of a UI control, route or component.
+
+Specifically evaluate:
+
+- Successful authentication.
+- Incorrect and unknown credentials.
+- Password boundary validation.
+- Display of the authenticated user's correct name.
+- Session termination.
+- Protected resource access.
+- Invalid, missing and expired tokens.
+- Health endpoint behavior.
+
+Distinguish verified implementation facts, inferred behavior and confirmed expected behavior.
+
+Explicitly report missing or uncertain evidence instead of inventing acceptance criteria.
+
+## A07 — Improve semantic consolidation
+
+Review cross-batch and cross-run consolidation for capabilities, workflows, requirements and rules.
+
+The system must distinguish:
+
+- Equivalent behavior.
+- Partial overlap.
+- Parent-child relationships.
+- Alternative flows.
+- Distinct business outcomes.
+- Conflicting requirements.
+
+Preserve M2 analysis-era supersession and immutable history.
+
+Merged and superseded rows should remain accessible in history but must not clutter the default active register.
+
+Do not transfer approvals automatically to materially changed content.
+
+Ensure repeated analysis of unchanged evidence does not accumulate duplicate active records.
+
+## A08 — Improve implementation mapping
+
+Distinguish:
+
+- Direct implementation evidence.
+- Supporting implementation evidence.
+- Related workflow evidence.
+
+These relationships must not automatically count equally toward requirement implementation coverage.
+
+Validate references and retain provenance, including AI-proposed mappings.
+
+Preserve many-to-many associations.
+
+Support source locations and technical details on demand.
+
+Do not treat the existence of a function, endpoint or UI element as proof that the expected behavior is fulfilled.
+
+## A09 — Correct coverage semantics
+
+Replace ambiguous coverage symbols with meaningful states:
+
+- Mapped.
+- Partial.
+- Missing.
+- Not applicable.
+- Unknown.
+
+An API-only health endpoint must not automatically indicate missing UI coverage.
+
+Distinguish:
+
+1. Implementation traceability.
+2. Scenario coverage.
+3. Approved automation coverage.
+4. Execution and verification results.
+
+Do not present implementation mapping as successful test coverage.
+
+Use clear denominators and avoid misleading completeness claims.
+
+## A10 — Simplify Discovery UX
+
+Reorganize Discovery into five logical views:
+
+### Overview
+
+- Scan and analysis status.
+- Application understanding summary.
+- Relevant counts and outstanding decisions.
+- Source changes and downstream impact.
+- Clear primary action and next step.
+
+Move detailed technical information behind expansion controls.
+
+### Application Understanding
+
+Provide two distinctly selectable views:
+
+- Capabilities.
+- Use Cases.
+
+Capabilities view:
+
+- Meaningful capability names and descriptions.
+- Associated use-case and requirement counts.
+- Links to associated use cases.
+- Review status.
+- Supporting evidence on demand.
+
+Use Cases view:
+
+- Searchable and filterable catalogue.
+- Actor, objective, preconditions and outcome.
+- Main and alternative workflows.
+- Compact layer indicators.
+- Linked requirements and rules.
+- Optional workflow visualization.
+- Existing scenario-derivation handoff.
+
+Do not duplicate the entire use-case list beneath the capability view.
+
+### Requirements & Rules
+
+Provide a compact, searchable requirements register.
+
+Support filtering by:
+
+- Provided requirements.
+- AI-proposed requirements.
+- Capability.
+- Review status.
+- Mapping status.
+
+Show requirement identifiers, descriptions and meaningful status information by default.
+
+Expose expected outcomes, detailed evidence, provenance and model confidence on demand.
+
+Separate active proposals from merged and superseded history.
+
+Provide a clear distinction between requirements and business rules.
+
+### Technical Inventory
+
+Consolidate existing technical UI, API and Unit inventory browsers within one logical view, retaining their filters and detailed capabilities.
+
+Preserve source references, technical relationships, UI locators, components and evidence inspection.
+
+Do not remove any working technical functionality.
+
+### Review & Gaps
+
+Preserve existing dismissal, resolution, reopening and evidence-change behavior.
+
+Prioritize actionable issues.
+
+Distinguish missing evidence from non-applicable implementation layers.
+
+Avoid exposing raw internal identifiers, excessive descriptions, redundant controls and repeated warning banners.
+
+### UX principles
+
+- Enterprise-grade information hierarchy.
+- Consistent spacing, typography and alignment.
+- Clear primary actions.
+- Progressive disclosure.
+- Responsive layouts and both existing themes.
+- No unnecessary new top-level navigation.
+- No duplicate review or approval workflows.
+- Preserve the existing common design system.
+
+Do not introduce another frontend framework or unnecessary visualization dependencies.
+
+## A11 — Establish a comparative Discovery benchmark
+
+Use both bundled demo applications in two independent configurations:
+
+- Requirements provided.
+- Requirements not provided.
+
+This produces four benchmark configurations.
+
+For source-driven testing, keep reference requirements outside the model's input context. Use them afterward for comparison.
+
+Establish representative reference expectations from the existing demo specifications and independently reviewed behavior.
+
+Capture a before-and-after comparison covering:
+
+- Requirement recovery.
+- Requirement outcome completeness.
+- Correctly identified additional behaviors.
+- Unsupported interpretations.
+- Duplicate proposals.
+- Incorrect semantic merges.
+- Capability granularity.
+- Use-case and workflow correctness.
+- Direct and supporting evidence mapping.
+- Cross-layer relationship completeness.
+- Applicable versus missing technical evidence.
+- Analysis duration and model calls, where measured.
+
+For the authentication demo, explicitly compare the ten supplied reference requirements against the source-derived output.
+
+Classify each as fully recovered, partially recovered, missed or contradicted.
+
+Do not merely compare exact titles or count generated records.
+
+Use deterministic mocked responses for regression testing and bounded actual model calls for semantic qualification.
+
+Keep reference expectations independent of generator prompts.
+
+Reuse the existing Qualification and Pipeline Evaluation utilities if available and compatible. Do not create another evaluation platform.
+
+Report any unavailable real-model verification as pending.
+
+---
+
+# 4. Future M3.B — Scenario Engineering and Agent Stabilization
+
+Planning context only. Not authorized for implementation now.
+
+The subsequent milestone will:
+
+- Establish one authoritative scenario generation path.
+- Generate meaningful Unit, API and UI scenarios.
+- Support positive, negative, boundary and end-to-end coverage.
+- Support AI-assisted scenario combination, splitting and parameterization.
+- Standardize agent output contracts.
+- Correct journey composition validation failures.
+- Provide source evidence and objectives to the Quality Reviewer.
+- Simplify individual and bulk approval.
+- Preserve rejection reasons, scenario revisions and traceability.
+- Retire unused agents only after migrating relevant security and fixture instructions.
+
+Preserve architectural compatibility with these requirements during M3.A.
+
+# 5. Future M3.C — Automation Handoff and Generator Integration
+
+Planning context only. Not authorized for implementation now.
+
+The subsequent milestone will:
+
+- Generate structured, automation-ready test specifications.
+- Introduce versioned Journey YAML as the approved UI automation handoff artifact.
+- Validate compatibility with the existing Playwright generator.
+- Integrate the existing Unit test generator through a verified interface.
+- Preserve the existing API generation capability.
+- Maintain approved scenario-to-artifact-to-script traceability.
+- Support future headless and GitHub Actions integration without requiring the Control Center.
+
+Reuse existing team implementations rather than developing competing automation generators.
+
+Do not invent generator contracts before inspecting their actual implementations.
+
+---
+
+# 6. Implementation and regression discipline
+
+Follow incremental development gates:
+
+Gate 0:
+- Review baseline.
+- Preserve checkpoint.
+- Confirm scope and implementation approach.
+
+Gate 1:
+- Complete M3.0 closure.
+- Run regression checks.
+
+Gate 2:
+- Define functional contracts and classification rules.
+- Verify backward compatibility.
+
+Gate 3:
+- Improve capability, use-case and requirement processing.
+- Run semantic and deterministic tests.
+
+Gate 4:
+- Implement Discovery UX improvements.
+- Perform actual browser verification.
+
+Gate 5:
+- Run comparative benchmark.
+- Run complete regression suite.
+- Establish final local checkpoint.
+
+At every gate:
+
+- Preserve existing test identities and meaningful assertions.
+- Investigate and correct regressions.
+- Record actual results.
+- Preserve a recoverable checkpoint.
+- Do not make unsupported completion claims.
+
+Do not push changes to a remote repository.
+
+# 7. Acceptance criteria
+
+M3.A is complete only when:
+
+- M2 acceptance concerns are addressed.
+- Existing regression suite has zero unexplained failures.
+- Capability and use-case classifications are meaningfully improved.
+- Provided requirements remain unchanged and authoritative.
+- Source-derived requirements express evidence-backed outcomes.
+- Duplicate proposals and incorrect semantic merges are addressed.
+- Direct and supporting evidence are distinguishable.
+- Coverage accurately communicates applicability and uncertainty.
+- Repeated analysis does not accumulate duplicate active records.
+- Historical information and approvals remain accessible.
+- Discovery UX is compact, consistent and understandable.
+- Both demo applications and both Discovery modes are evaluated.
+- Actual limitations and failed semantic examples are explicitly documented.
+
+Do not claim complete model qualification based solely on mocked responses.
+
+# 8. Scope restrictions
+
+- No new AI agents.
+- No new retrieval architecture.
+- No additional infrastructure.
+- No unrelated language adapters.
+- No broad redesign of other workspaces.
+- No GitHub Actions implementation.
+- No changes to existing execution isolation or security policies.
+- No manual deletion of persisted history.
+- No weakening of approval requirements.
+- No M3.B or M3.C implementation during this authorization.
+
+# 9. Deliverables
+
+Create:
+
+1. VATE_M3A_Work_State.md — concise recoverable development state and checkpoint.
+2. VATE_M3A_Acceptance.md — requirement-by-requirement acceptance matrix.
+3. VATE_M3A_Milestone_Report.html — consolidated, self-contained, screenshot-friendly report.
+
+The HTML report must contain no more than seven compact sections:
+
+1. Baseline and implementation summary.
+2. Findings closure.
+3. Before-and-after capability and use-case examples.
+4. Before-and-after requirements in both Discovery modes.
+5. Comparative semantic benchmark.
+6. Actual Discovery UI screenshots.
+7. Regression results, remaining issues and release recommendation.
+
+Include source references for local verification without exposing sensitive source code, internal endpoints or credentials in the shareable summary.
+
+Provide realistic evidence of improvement rather than lengthy documentation.
+
+Stop after M3.A and await review before proceeding to M3.B.
