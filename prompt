@@ -1,20 +1,393 @@
-Preserve the M3.B and M3.C checkpoints.
+# VATE — M3.B / M3.C Final Review and Targeted Diagnosis
 
-Before proceeding with further product enhancements, investigate the reported 0/10 journey acceptance result.
+## 1. Background
 
-Perform a focused root-cause analysis using the ten failed journey attempts already available.
+The following milestones have been reported as completed:
 
-Classify each rejection as:
-- Missing Discovery evidence or registered control.
-- Missing agent input context.
-- Incorrect generated locator or operation.
-- Contract or vocabulary mismatch.
-- Incorrect validation-gate behaviour.
+- M0 — Recoverable baseline.
+- M1 — Scanner correctness and navigation.
+- M2 — Discovery stabilization.
+- M3.0 — M2 acceptance closure.
+- M3.A — Functional understanding and Discovery information architecture.
+- M3.B — Scenario engineering and agent contract stabilization.
+- M3.C — Journey YAML automation handoff.
 
-Do not relax evidence, registered-control, approval or security gates merely to obtain passing results.
+Current reported checkpoints:
 
-First report the rejection classification, root cause and recommended minimal correction. Reuse existing logs and evidence wherever possible; avoid unnecessary LLM calls, full-suite reruns or unrelated code changes.
+- M3.B: `6596a65cb9`, tag `m3b-closure`.
+- M3.C: `37bca902ea`.
+- M3.B regression: 280 passed, 0 failed, 12 skipped.
+- M3.C focused verification: 10/10 passed.
+- Journey generation: 10/10 envelope-valid, but 0/10 accepted by the registered-controls validation gate.
 
-Also provide the Q0 real-model Discovery qualification results, if previously executed, and a breakdown of the approximately nine-hour development duration if timing records are available.
+Preserve these checkpoints.
 
-Do not initiate implementation until this focused diagnosis is complete.
+## 2. Objective
+
+Perform a focused, evidence-based review to determine whether VATE is ready for complete end-to-end functional validation and Playwright generator integration.
+
+The primary objective is to identify and understand the remaining blockers, not to introduce additional features or initiate another major development cycle.
+
+## 3. Execution constraints
+
+- This is a read-only diagnostic review.
+- Do not modify application code, prompts, schemas or validation policies.
+- Do not modify existing project data or approval records.
+- Do not weaken deterministic validation, evidence, approval or security gates.
+- Reuse existing logs, persisted evidence, test results and milestone reports wherever possible.
+- Do not rerun expensive LLM experiments.
+- Do not initiate another full regression suite.
+- Do not initiate a major architecture or UI review.
+- Target completion within 20–30 minutes.
+- If additional investigation is necessary, report the specific blocker and expected effort.
+- Do not invent missing results or measurement data.
+
+## 4. Review relevant artifacts
+
+Inspect the existing repository and relevant implementation artifacts, including, where available:
+
+- `docs/reviews/current/VATE_M3A_Milestone_Report.html`
+- `docs/reviews/current/VATE_M3B_Milestone_Report.html`
+- `docs/architecture/workflow/VATE_M3C_Journey_YAML_Handoff.md`
+- `vate/journey_yaml.py`
+- `tests/test_journey_yaml.py`
+- `tests/test_v5_candidate.py`
+- `journey_samples/`
+- Existing agent inventory and active prompts.
+- Persisted records from the ten journey generation attempts.
+- Current Git status and milestone commits.
+
+Resolve actual implementation paths from the repository. Do not assume that every document or file exists.
+
+## 5. Priority 0 — Journey generation failure diagnosis
+
+Investigate why all ten journey generation attempts produced valid envelopes but failed acceptance.
+
+For each attempt, classify the rejection into one or more of the following categories:
+
+1. Missing Discovery evidence.
+2. Missing registered UI control.
+3. Incorrect or incomplete agent input context.
+4. Fabricated or incorrectly selected locator.
+5. Unsupported action or operation.
+6. Agent/schema/operation vocabulary mismatch.
+7. Incorrect relationship or objective mapping.
+8. Incorrect validation-gate behaviour.
+9. Other independently established cause.
+
+Produce a consolidated table containing:
+
+- Attempt ID.
+- Model used.
+- Selected objectives.
+- Rejection reason.
+- Root-cause classification.
+- Recommended correction.
+
+Provide at least three representative detailed examples containing:
+
+- Selected objectives.
+- Relevant source evidence.
+- Controls available in the Discovery inventory.
+- Controls actually supplied to the agent.
+- Generated structured operations.
+- Exact validation error.
+- Whether the rejected control exists in the application inventory.
+- Recommended minimal correction.
+
+Distinguish model reasoning failures from insufficient context, scanner limitations, contract mismatches and validation defects.
+
+Do not relax validation simply to obtain successful journey generation.
+
+## 6. Priority 0 — Agent context and evidence sufficiency
+
+Determine how evidence is selected and supplied to the Design Optimizer when composing journeys.
+
+Specifically investigate:
+
+- Whether the Optimizer receives only evidence directly associated with selected objectives.
+- Whether it receives relevant relationship-connected UI, API and Unit evidence.
+- Whether navigation targets and destination-page controls are available.
+- Whether valid controls are excluded by context limits, fact packing or filtering.
+- Whether the Optimizer can distinguish directly supported controls from inferred or unverified controls.
+- Whether the available operation vocabulary matches the registered-control contract.
+
+Assess whether the current context is sufficient to generate complete, evidence-grounded journeys.
+
+If context is insufficient, recommend the smallest appropriate correction using existing data and relationships.
+
+Do not propose new RAG infrastructure, vector databases or additional agents unless an independently demonstrated necessity exists.
+
+## 7. Priority 0 — End-to-end traceability and preservation
+
+Review the functional chain:
+
+Discovery → Capability → Use Case → Requirement / Rule → Objective → Scenario → Approved Test Case → Journey YAML → Playwright Script → Execution Result.
+
+For each transition, establish:
+
+- Actual input.
+- Responsible tool, deterministic service or agent.
+- Produced output.
+- Validation mechanism.
+- Persisted identifier and revision.
+- Evidence and requirement mappings.
+- Human approval requirements.
+
+Specifically verify that journey composition preserves:
+
+- All selected objectives.
+- Required preconditions.
+- Positive, negative and boundary conditions.
+- Expected outcomes.
+- Observable assertions.
+- Relevant business rules.
+- Requirement mappings.
+- Test data and fixture references.
+- Source revision and evidence references.
+- Human approval boundaries.
+
+Identify any information lost, weakened or incorrectly transferred between stages.
+
+## 8. Priority 0 — Journey YAML and Playwright compatibility
+
+Review the implemented Journey YAML serializer against the actual supplied journey samples and existing generator contract, where available.
+
+Assess field-by-field compatibility for:
+
+- Schema version.
+- Journey identity.
+- Goal and entry point.
+- Preconditions.
+- Authentication and environment configuration.
+- Test data and fixture references.
+- Supported actions.
+- Locator types.
+- Wait conditions.
+- Expected outcomes.
+- Navigation assertions.
+- UI success assertions.
+- Backend success assertions.
+- Mutation and destructive-action declarations.
+- Reset and cleanup operations.
+- Provenance.
+- Human approval state.
+- Source and evidence references.
+
+For each field, classify it as:
+
+- Fully supported.
+- Supported through deterministic transformation.
+- Integration-side responsibility.
+- Missing.
+- Unsupported.
+- Requires clarification.
+
+Ensure that:
+
+- Only appropriately approved, current journey cases can be exported.
+- Approval cannot be bypassed through `requires_review: false`.
+- Unsupported locators and operations cannot silently become executable instructions.
+- Secrets are referenced rather than embedded.
+- Preconditions and assertions are not invented.
+- Reset operations remain explicitly authorized and restricted.
+- YAML export does not weaken existing approval or source-version protections.
+
+Distinguish the following separately:
+
+1. YAML serialization correctness.
+2. YAML schema compatibility.
+3. Actual Playwright generator compatibility.
+4. Generated script executability.
+5. Generated script effectiveness.
+
+Do not claim actual generator integration if its implementation or execution evidence is unavailable.
+
+Recommend the minimum UI functionality required for journey preview, validation status and YAML download from an approved scenario or Test Library item.
+
+## 9. Priority 1 — Unit, API and UI generation health
+
+Independently assess the current status of all three test layers.
+
+For each layer, report available evidence for:
+
+- Target identification.
+- Objective generation.
+- Scenario generation.
+- Positive, negative and boundary coverage.
+- Expected outcome generation.
+- Human review and approval.
+- Script generation.
+- Publication.
+- Execution.
+- Result collection.
+- Traceability.
+
+Distinguish:
+
+- Implemented and verified.
+- Implemented but not independently verified.
+- Partially implemented.
+- Blocked.
+- Not implemented.
+- External dependency.
+
+Do not infer complete testing-layer readiness from the regression suite alone.
+
+## 10. Priority 1 — Q0 real-model qualification
+
+Locate the previously requested Q0 real-model qualification results.
+
+The intended benchmark configurations were:
+
+- Authentication application — source-driven.
+- Authentication application — requirements-driven.
+- Task-board application — source-driven.
+- Task-board application — requirements-driven.
+
+Report available actual-model measurements for:
+
+- Capability identification.
+- Use case identification.
+- Requirement discovery precision and recall.
+- Business rule identification.
+- Outcome correctness.
+- Evidence grounding.
+- Duplicate identification.
+- Incorrect semantic consolidation.
+- Cross-layer mapping.
+- Model calls, retries and validation failures.
+
+Ensure that reference requirements were not exposed to the model in source-driven mode, including indirect exposure through scanned repository documents or context.
+
+Clearly distinguish real-model results from mocked benchmark results.
+
+If Q0 was not executed or remains incomplete, report the exact outstanding activities. Do not initiate new expensive model runs during this review.
+
+## 11. Priority 1 — LLM usage and development duration
+
+The previous development activity took approximately nine hours.
+
+Investigate the available timing records to establish, where possible:
+
+- Total elapsed development time.
+- Code implementation time.
+- Source inspection and analysis time.
+- Automated regression duration.
+- Browser verification duration.
+- LLM invocation duration.
+- Model invocation count.
+- Retry and validation failure counts.
+- Input and output token consumption.
+- Repeated or abandoned experiments.
+- Time spent resolving defects or infrastructure issues.
+
+Where available, provide measurements by stage and agent.
+
+Distinguish provider-reported token usage, estimated usage and unavailable usage.
+
+Do not confuse the cumulative duration of parallel model calls with total elapsed time.
+
+Identify opportunities to reduce development and application processing time without compromising correctness.
+
+Do not fabricate timing breakdowns if historical instrumentation is unavailable.
+
+## 12. Priority 1 — Agent inventory and orchestration
+
+Review the current active agent inventory.
+
+For each agent, identify:
+
+- Active or obsolete status.
+- Actual invocation location.
+- Responsibility.
+- Input contract.
+- Output contract.
+- Model selection.
+- Validation and retry mechanisms.
+- Downstream consumers.
+
+Confirm that:
+
+- Duplicate generation paths have genuinely been consolidated.
+- Obsolete Composer/Journey prompts are removed or explicitly justified.
+- Fixture and security instructions from obsolete prompts are preserved in active components.
+- Quality Reviewer receives sufficient objective and evidence context.
+- Per-stage model selection does not introduce conflicting configuration.
+- No new agent has been introduced unnecessarily.
+
+## 13. Priority 1 — Repository and regression integrity
+
+Verify:
+
+- Current Git branch and commit.
+- Working-tree cleanliness.
+- M3.B and M3.C checkpoint integrity.
+- Whether committed frontend source matches the built application bundle.
+- Exact regression test identities and reported outcomes.
+- Reconciliation of the 12 skipped tests.
+- Scope of tests executed after M3.C.
+- Any unresolved regression or build concern.
+- Any untracked critical development artifacts.
+
+The reported 280 passing tests apply to M3.B. M3.C received focused verification only.
+
+Do not represent the combined M3.B/M3.C state as fully regression-qualified unless supporting evidence exists.
+
+Recommend the final combined regression scope for the next implementation milestone.
+
+## 14. Final deliverable
+
+Create one concise, screenshot-friendly report:
+
+`docs/reviews/current/VATE_M3_Final_Diagnostic_Report.html`
+
+Also provide a short Markdown counterpart:
+
+`docs/reviews/current/VATE_M3_Final_Diagnostic_Report.md`
+
+Keep the report focused on actionable findings. Avoid repeating previous milestone documentation.
+
+Include:
+
+1. Executive verdict.
+2. Current implementation status.
+3. Journey rejection root-cause summary.
+4. Three representative failed journey examples.
+5. Evidence and agent context assessment.
+6. Journey YAML interoperability assessment.
+7. Unit, API and UI readiness.
+8. Q0 qualification status.
+9. LLM usage and development duration findings.
+10. Prioritized correction plan.
+11. Remaining external dependencies.
+
+For every actionable finding, provide:
+
+| Field | Description |
+|---|---|
+| ID | Stable finding identifier |
+| Severity | P0 / P1 / P2 / P3 |
+| Finding | Concise description |
+| Evidence | Actual source, log or persisted record |
+| Root cause | Confirmed or suspected, explicitly distinguished |
+| Impact | User or downstream functional impact |
+| Correction | Smallest recommended change |
+| Acceptance criteria | Objective measurable closure condition |
+| Effort | Estimated implementation effort |
+
+## 15. Final recommendation
+
+Recommend one of the following:
+
+- GO for end-to-end controlled validation.
+- GO with specific conditions.
+- HOLD pending targeted corrective work.
+
+Identify whether the remaining work requires an M3.D stabilization milestone.
+
+Separate essential corrections from optional improvements.
+
+Do not implement any corrections during this activity.
+
+Stop after completing the diagnostic report and await review.
