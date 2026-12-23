@@ -1,9 +1,20 @@
-Read AGENTS.md, README.md, MASTER_PROMPT.md and all project documentation.
+Preserve the M3.B and M3.C checkpoints.
 
-Begin WP00 — Environment Discovery and Feasibility — according to prompts/WP00.md.
+Before proceeding with further product enhancements, investigate the reported 0/10 journey acceptance result.
 
-Perform read-only environment assessment and prepare the detailed implementation proposal.
+Perform a focused root-cause analysis using the ten failed journey attempts already available.
 
-Do not install Nexus or Pulp, modify system configurations, or proceed to WP01 without explicit approval.
+Classify each rejection as:
+- Missing Discovery evidence or registered control.
+- Missing agent input context.
+- Incorrect generated locator or operation.
+- Contract or vocabulary mismatch.
+- Incorrect validation-gate behaviour.
 
-Record your findings in the required reports and WORK_STATE.md, then stop for review.
+Do not relax evidence, registered-control, approval or security gates merely to obtain passing results.
+
+First report the rejection classification, root cause and recommended minimal correction. Reuse existing logs and evidence wherever possible; avoid unnecessary LLM calls, full-suite reruns or unrelated code changes.
+
+Also provide the Q0 real-model Discovery qualification results, if previously executed, and a breakdown of the approximately nine-hour development duration if timing records are available.
+
+Do not initiate implementation until this focused diagnosis is complete.
