@@ -1,31 +1,9 @@
-M3.0 and M3.A engineering closure is accepted based on the reported implementation and regression evidence. Preserve the m3a-closure checkpoint.
+Read AGENTS.md, README.md, MASTER_PROMPT.md and all project documentation.
 
-Before initiating M3.B, establish a Q0 real-model functional understanding baseline.
+Begin WP00 — Environment Discovery and Feasibility — according to prompts/WP00.md.
 
-1. Use fresh isolated projects for both demo applications in both source-driven and requirements-driven modes.
-2. Execute Discovery and Application Understanding using the configured real LLM.
-3. Ensure reference requirements are completely excluded from model input in source-driven mode, including indirect exposure through repository scanning or contextual data.
-4. Compare actual capabilities, use cases, business rules, requirements, outcomes and evidence mappings against independently defined reference expectations.
-5. Report correct, missing, incorrect, duplicated and incorrectly consolidated behaviours. Do not rely exclusively on lexical similarity.
-6. Capture model identity, LLM call counts, token usage where available, retries, validation failures and processing duration.
-7. Produce actual screenshots of Capabilities, Use Cases and Requirements & Rules for both Discovery modes using newly analyzed projects.
-8. Reconcile the reported skipped test count with the exact collected test identities and their execution conditions.
+Perform read-only environment assessment and prepare the detailed implementation proposal.
 
-Keep Q0 results separate from deterministic regression results. Do not claim real-model functional quality based on mocked tests.
+Do not install Nexus or Pulp, modify system configurations, or proceed to WP01 without explicit approval.
 
-Use this exercise to establish a measurement baseline, not to initiate another open-ended Discovery redesign.
-
-If no critical functional understanding defects are identified, proceed to M3.B as previously planned:
-
-- Consolidate the generation paths.
-- Strengthen active agent input/output contracts.
-- Improve scenario quality across Unit, API and UI.
-- Correct journey composition validation failures.
-- Preserve human approval, evidence grounding, fixture security and versioning.
-- Ensure compatibility with the upcoming M3.C journey YAML handoff.
-
-Do not implement the Playwright generator integration yet.
-
-Provide a concise, screenshot-friendly milestone report with actual measured results, before/after comparisons, remaining limitations and regression evidence.
-
-Stop after M3.B for review.
+Record your findings in the required reports and WORK_STATE.md, then stop for review.
