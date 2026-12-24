@@ -1,182 +1,318 @@
-# VATE M3.D — Targeted Stabilization and Automation Handoff
+# VATE M3.E — Final Discovery and Scenario Engineering Acceptance
 
-## 1. Background
+## 1. Authorization and objective
 
-The M3 final diagnostic review is accepted.
+M3.D engineering checkpoint is conditionally accepted.
 
-Read and reference:
+The improvement from 0/10 to 7/10 accepted real-model journeys is recognized. The declared M3.D acceptance batch remains HOLD against the original ≥8/10 threshold.
 
-- `docs/reviews/current/VATE_M3_Final_Diagnostic_Report.md`
-- `docs/reviews/current/VATE_M3_Final_Diagnostic_Report.html`
-- `docs/reviews/current/VATE_M3B_Milestone_Report.html`
-- `docs/architecture/workflow/VATE_M3C_Journey_YAML_Handoff.md`
+M3.E shall be the final targeted stabilization and integrated acceptance milestone before freezing Project Setup, Discovery, Application Understanding, Requirements and Rules, Review and Gaps, and Scenario Engineering.
 
-Implement the targeted corrections identified below. Do not initiate another architectural redesign.
+The objective is to deliver a stable, reproducible product baseline that other team members can use while downstream development proceeds.
 
-## 2. Phase A — Recoverable baseline (F-01, F-11)
+This is not another major development cycle.
 
-- Inspect and reconcile the six uncommitted test file changes.
-- Preserve existing regression assertions and verify the intended mock-contract migrations.
-- Correct the committed syntax and collection failures.
-- Inspect and securely preserve Q0 qualification artifacts under an appropriate documentation directory.
-- Exclude credentials, sensitive runtime data and unrelated workspace artifacts.
-- Preserve the original M3.B and M3.C commits and tags. Do not rewrite history or force-move existing tags.
-- Establish a new recoverable `m3d-baseline` checkpoint.
-- Verify test collection from that committed checkpoint against the reported 299 collected identities.
-- Document and investigate any missing or changed test identity.
+Preserve the M3.D checkpoint and all historical measurement evidence.
 
-Do not run repeated full regression suites during implementation.
+## 2. Strict scope
 
-## 3. Phase B — Journey generation correction (F-02, F-03)
+In scope:
 
-Separate the following concepts explicitly:
+- Targeted journey assertion correction.
+- Complete rejection diagnostics.
+- LLM measurement integrity.
+- Fresh-checkout reproducibility.
+- Integrated Discovery and Scenario acceptance.
+- Approved journey YAML handoff.
+- Release packaging and documentation.
+- Engineering test execution efficiency.
 
-1. Selected objectives and mandatory assertions.
-2. Objective evidence and requirement mappings.
-3. Registered, authorized interaction controls.
-4. Permitted operations and destinations.
-5. Test data and fixture references.
+Out of scope:
 
-Implement a single deterministic resolver for bounded journey context.
+- New agents or LLM orchestration architecture.
+- RAG or vector databases.
+- Major UI redesign.
+- Test Library redesign.
+- Execution engine development.
+- Quality Lab development.
+- External Playwright generator implementation.
+- VATE Qualifier integration.
+- Changes to the independent VATE repository.
 
-Use the resolved interaction-control set both in the Optimizer payload and in the journey validation gate.
+Do not weaken existing approval, evidence, security or execution authorization gates.
 
-Controls must belong to the current project, applicable layer and active source snapshot. Select relevant relationship-connected controls where possible. Do not silently truncate required controls or grant unrestricted access to all discovered controls.
+## 3. Phase A — Targeted journey assertion correction
 
-For the authentication fixture, the context must include the necessary username, password, submit and destination-page controls.
+Inspect the active OPTIMIZER prompt, payload, response contract and validation path.
 
-Preserve:
+The M3.D declared measurement batch contains three rejections, all caused by a missing assertion operation.
 
-- Mandatory objective assertions.
-- Requirement and evidence mappings.
-- Existing single-case validation.
-- Supported operation vocabulary.
-- Credential and fixture security.
-- Mutation and destructive-action restrictions.
-- Destination restrictions.
-- Source-version and approval protections.
+Correct the generation contract so that a valid journey contains:
 
-Registered control availability must not imply authorization for every action.
+- An appropriate entry or navigation operation.
+- Evidence-grounded interaction operations.
+- Explicit assertions for applicable selected objective outcomes.
+- Correct use of registered controls.
+- Approved fixture references for sensitive values.
+- Objective-to-assertion traceability.
+- Appropriate ordering of actions and assertions.
 
-Add deterministic positive and negative tests demonstrating legitimate journeys are accepted while fabricated, unrelated, stale, cross-project or unauthorized controls and actions are rejected.
+Do not treat a generic assertion as sufficient when multiple distinct expected outcomes are selected.
 
-Do not introduce new agents, RAG infrastructure or retrieval services.
+Check whether equivalent objectives can legitimately share one assertion without losing traceability.
 
-## 4. Phase C — Measurement and agent contract corrections (F-04, F-05, F-06, F-07)
+Do not fabricate assertion values or unsupported outcomes.
 
-Before running further real-model journey experiments:
+Where expected outcomes cannot be established, produce an explicit unresolved condition rather than inventing an assertion.
 
-- Persist journey-stage model-call records, including model identity, role, call duration, available token usage, attempt number, validation outcome and retry reason.
-- Record successful, failed and retried attempts without double counting.
-- Distinguish provider-reported usage, estimated usage and unavailable usage.
-- Capture equivalent Understand-stage measurements where the existing transport supports them. Document unavailable provider information.
-- Move the approved fixture credential instructions from obsolete JOURNEY prompts into the active Optimizer contract.
-- Preserve deterministic protection against literal credential exposure.
-- Remove obsolete agent definitions only after confirming all relevant instructions and restrictions have been retained.
-- Update `VATE_Agent_Inventory.md`.
-- Persist sanitized rejected journey operations and exact rejection reasons for diagnostic and qualification purposes.
-- Never persist plaintext credentials, resolved secret values or unrestricted sensitive response content.
+Prefer the smallest effective prompt or contract correction.
 
-Verify these corrections using focused tests before initiating real-model calls.
+Preserve the shared journey context resolver introduced in M3.D.
 
-## 5. Phase D — Bounded real-model remeasurement
+Add focused deterministic tests demonstrating:
 
-Repeat the previous journey experiment using the same application, three selected objectives, source snapshot, model and comparable configuration.
+1. Valid journey containing grounded assertions.
+2. Journey with no assertion is rejected.
+3. Journey with unrelated assertions is rejected.
+4. Multiple distinct objectives retain assertion coverage.
+5. Unsupported assertions are rejected.
+6. Existing authorized-control and fixture security gates continue to operate.
 
-Use staged execution:
+## 4. Phase B — Rejection and measurement integrity
 
-1. Perform a single smoke attempt.
-2. If it fails, classify the failure before proceeding.
-3. Once the smoke demonstrates the corrected context and validation mechanism, execute the declared ten-run measurement batch.
+Complete sanitized rejected_journey persistence for the plan-rule rejection path, in addition to the existing control-gate path.
 
-Do not exclude failed runs or silently restart the measured batch.
+Record the failed stage, reason code, relevant sanitized operations, objective references, attempt identity and model-call identity.
 
-Measure:
+Do not persist sensitive values.
 
-- Envelope-valid drafts.
-- Deterministically accepted drafts.
-- Rejection reasons.
-- Objective and assertion preservation.
-- Registered-control validity.
-- Model calls and retries.
-- Input/output tokens where available.
-- Model invocation and total job duration.
+Reconcile the M3.D token accounting discrepancy:
 
-Acceptance target: at least 8 of 10 consecutive measured drafts accepted, without weakening any validation or approval gate.
+- Sum of ten displayed batch rows: 55,219 tokens.
+- Reported aggregate: 65,556 tokens.
 
-Deterministic draft acceptance must not be confused with human approval, script effectiveness or full product qualification.
+Determine the actual cause from persisted records.
 
-If the target is not met, report HOLD or the new limitation. Do not repeatedly retry until a passing result is obtained.
+Separate declared qualification batch calls, smoke calls, debugging calls and invalid harness attempts.
 
-## 6. Phase E — Journey YAML completion (F-08, F-09, F-10)
+Preserve historical evidence. Add a correction or clarification rather than silently rewriting prior measurements.
 
-Using a successfully generated and genuinely human-approved journey:
+Complete understand-stage per-call measurement where supported.
 
-- Verify the actual YAML export.
-- Align per-step mutation declarations with the consumer contract.
-- Preserve fixture, data and result references.
-- Confirm provenance representation with the existing Playwright generator.
-- Verify mapping of expected outcomes and observable assertions.
-- Explicitly document consumer responsibilities for wait conditions, backend assertions, environment prerequisites, reset and cleanup.
-- Do not invent missing values or executable assertions.
+For each active model stage, record:
 
-If the actual generator is available, validate compatibility against it. Otherwise classify integration as pending and provide the required contract differences.
+- Model identifier.
+- Job and attempt identifiers.
+- Stage.
+- Duration.
+- Provider-reported token usage.
+- Estimated usage, if explicitly supported and separately labelled.
+- Schema and semantic validation outcomes.
+- Retry reason.
+- Final disposition.
 
-Add a minimal journey preview, validation status and YAML download action using the existing export endpoint.
+Unavailable usage must remain unavailable, not zero.
 
-Do not redesign the Scenario or Test Library workspaces.
+## 5. Phase C — Reproducible engineering baseline
 
-## 7. Phase F — Final combined verification
+Resolve the three fresh-checkout dependencies identified during M3.D:
 
-Commit the completed changes with the generated frontend bundle where required.
+1. Demo frontend build artifacts.
+2. Windows line-ending conversion affecting sealed digests.
+3. Uncommitted operator model settings.
 
-Run:
+Use deterministic setup, fixtures and explicit line-ending policies where appropriate.
 
-- All new focused regression tests.
-- One complete regression suite from the exact committed release candidate.
-- TypeScript and production build verification.
-- Applicable browser smoke tests.
-- Approved journey export verification.
-- Relevant negative approval, stale-version, credential and mutation tests.
+Never commit real credentials, private gateway settings or developer-specific configuration.
 
-Reconcile the test identities, collected counts, pass/fail counts and skips.
+Provide a documented, repeatable bootstrap and verification procedure for a fresh checkout.
 
-The release commit must be reproducible from a fresh checkout. Working-tree-only results are insufficient.
+Environment-specific live tests must be explicitly distinguished from deterministic regression tests.
 
-If essential gates are satisfied, create the new `m3d-closure` tag.
+Preserve all existing regression test identities.
 
-Do not claim Unit/API/UI execution readiness based only on script generation, mock tests or successful YAML export.
+## 6. Mandatory engineering and test execution efficiency
 
-## 8. Deliverables
+Avoid repeated full-suite execution.
 
-Produce:
+Use the following hierarchy:
 
-- `VATE_M3D_Work_State.md`
-- `VATE_M3D_Acceptance.md`
-- `VATE_M3D_Milestone_Report.html`
+- T0: Syntax, import and compilation checks.
+- T1: Focused deterministic tests.
+- T2: Impacted component and contract tests.
+- T3: Integrated workflow tests.
+- T4: Complete regression once at final release-candidate closure.
+- T5: Browser and real-model acceptance measured separately.
 
-Include:
+Use pytest duration reporting to identify slow tests and fixtures.
 
-- Finding-by-finding closure.
-- Recoverable baseline and final checkpoint.
-- Before/after journey acceptance measurements.
-- Actual LLM usage and processing duration.
-- Rejected journey diagnostics.
-- Actual approved journey YAML example, if available.
-- Generator interoperability status.
-- Final combined regression results.
-- Remaining external dependencies.
+Investigate:
 
-Keep the report concise and screenshot-friendly.
+- Repeated repository initialization.
+- Expensive fixture construction.
+- Fixed-duration sleeps.
+- Unnecessary browser startup.
+- Repeated dependency installation.
+- Unnecessary frontend builds.
+- Unintended network or LLM calls in deterministic tests.
 
-## 9. Completion constraints
+Evaluate safe parallelization only where isolation is established and the required dependency is available.
 
-No new features outside this scope.
+Do not make broad test infrastructure changes unless a measured bottleneck justifies them.
 
-Use focused verification during development and one complete closure regression.
+Use existing validated environments and artifacts wherever safe.
 
-Report progress at phase boundaries, including elapsed time and any blocker. If an external dependency is unavailable, complete independent activities and explicitly mark the affected acceptance gate pending.
+Run frontend checks only when relevant inputs have changed.
 
-Stop after M3.D and await review.
+If a targeted deterministic test exceeds a reasonable duration, identify the cause rather than repeatedly extending timeouts.
 
-The next milestone will be controlled end-to-end execution validation across Unit, API and UI. Do not initiate another broad product development cycle.
+Record actual test durations and distinguish test execution, setup, model waiting and implementation time.
+
+Never delete tests, weaken assertions or suppress failures to achieve speed improvements.
+
+## 7. Phase D — Real-model journey acceptance
+
+Perform a limited smoke verification before the final declared measurement.
+
+After the correction is finalized, commit the candidate and declare one new ten-run measurement batch.
+
+Use the same authentication project, objective scope, model and settings as M3.D wherever possible.
+
+Record any unavoidable variance.
+
+Maintain independent reset and consistent initial state between attempts.
+
+Do not introduce automatic retries merely to improve the qualification result.
+
+Acceptance criteria:
+
+- At least 8/10 accepted journey drafts.
+- No fabricated or unauthorized controls.
+- No plaintext secrets.
+- No approval bypass.
+- Correct objective assertion coverage in accepted journeys.
+- Explicit rejection reasons for every rejected journey.
+- Complete model-call accounting for the declared batch.
+- All validly initiated runs retained in the results denominator.
+
+Report first-attempt acceptance separately from any existing supported repair behavior.
+
+Do not repeat batches until one passes.
+
+If the declared batch fails, report HOLD and stop for review.
+
+## 8. Phase E — Integrated Discovery and Scenario product acceptance
+
+Use the existing authentication and task-board demonstration applications.
+
+Validate four configurations:
+
+1. Authentication with provided requirements.
+2. Authentication without provided requirements.
+3. Task Board with provided requirements.
+4. Task Board without provided requirements.
+
+Reuse valid existing evidence for unchanged behavior where the exact inputs and code revision are established. Identify reused evidence explicitly.
+
+Perform fresh integrated verification of affected behavior.
+
+Use the office-authorized model for real-model checks.
+
+Validate the actual user workflow through:
+
+- Project creation and configuration.
+- Source scan.
+- Application understanding.
+- Capabilities.
+- Independent use-case catalogue.
+- Requirements and rules.
+- Technical inventory.
+- Review and gaps.
+- Objective identification.
+- Unit, API and UI scenario generation.
+- Scenario review and approval.
+- Multi-step journey generation.
+- Approved journey YAML download.
+
+Verify both positive and negative behaviors, and applicable boundary conditions.
+
+Inspect the quality of generated requirements and scenarios, not just job completion.
+
+In source-only mode, keep reference requirements outside the model input.
+
+Provided requirements must retain their original wording, identifiers and authority.
+
+Distinguish implementation evidence coverage from scenario coverage and actual execution coverage.
+
+Report meaningful gaps rather than silently dropping them.
+
+Verify the user-facing workflow through the Control Center, including the YAML download button.
+
+Do not expand into actual generated-script execution or external generator development.
+
+## 9. Phase F — Final acceptance and release freeze
+
+Complete the deterministic regression suite against the exact committed release candidate.
+
+Reconcile every pass, failure, skip and environment-dependent result.
+
+Required release gates:
+
+- Reproducible committed checkpoint.
+- All applicable deterministic regression tests passed.
+- No unexplained regression failures.
+- All prior regression identities retained.
+- Complete eligible-fact accounting.
+- Provided requirement preservation.
+- No fabricated evidence.
+- No false merging of opposed use-case outcomes.
+- Grounded scenario operations.
+- Meaningful objective assertions.
+- Real-model journey batch acceptance of at least 8/10.
+- No approval or security bypass.
+- Stable approved journey export contract.
+
+Report external Playwright consumer compatibility as pending unless independently demonstrated.
+
+Do not claim production readiness or execution qualification.
+
+If all applicable gates pass, freeze the Discovery and Scenario information contracts and create a new closure tag without rewriting earlier tags.
+
+## 10. Required deliverables
+
+Create:
+
+- VATE_M3E_Acceptance.md
+- VATE_M3E_Milestone_Report.html
+- VATE_M3E_Work_State.md
+- VATE_Discovery_Scenario_Handoff.md
+- VATE_M3E_Test_Efficiency.md
+- Versioned release candidate archive and SHA-256 checksum.
+
+The handoff document must explain the supported product workflow, data contracts, scenario structure, approval semantics, journey YAML contract, integration boundaries and known limitations for downstream developers.
+
+Include concise actual screenshots and persisted evidence.
+
+The efficiency report must show:
+
+- Number of full and focused test-suite executions.
+- Test durations.
+- Slowest tests and fixtures.
+- LLM call counts and elapsed time.
+- Measured optimization improvements.
+- Any remaining performance bottlenecks.
+
+Do not invent timing figures or performance improvements.
+
+## 11. Final verdict
+
+Report one of:
+
+- GO — Discovery and Scenario Engineering baseline accepted for downstream development.
+- HOLD — Mandatory acceptance criteria remain unmet.
+
+Clearly identify external dependencies that do not invalidate the limited Discovery and Scenario handoff but prevent broader product qualification.
+
+Stop after M3.E closure and await review.
+
+Do not proceed into M4.
