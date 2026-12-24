@@ -1,31 +1,198 @@
-# VATE Phase 1 Simplification — Task 02: Use Case Consolidation Correctness
+# VATE V6 — Phase 1 Final Functional Simplification
 
-Correct the observed use-case consolidation defects in the existing authentication project.
+## Objective
 
-Actual findings:
+Complete the remaining focused simplification of Requirements and Scenario Engineering to prepare VATE for stable Phase 1 handover.
 
-- Successful Login, User logs in successfully and User Sign In appear as potentially duplicate use cases.
-- Failed Login — Invalid Credentials is presented with Failed Login — Invalid Input as an alias, despite distinct validation outcomes.
-- Retrieve Profile with Valid Token is presented with Retrieve Profile with Expired Token as an alias, despite opposite expected outcomes.
-- User navigates to login page appears as a standalone use case rather than a supporting workflow step.
+Continue from checkpoint `4812e66`, or the latest subsequent verified checkpoint.
 
-Inspect the existing consolidation logic and confirm the root cause using persisted project evidence.
+Previously completed:
 
-Implement the smallest correction that ensures:
+- Task 01: Discovery navigation simplification and single project Overview.
+- Task 02: Use Case consolidation correctness.
 
-1. Equivalent use cases can be consolidated while preserving evidence and traceability.
-2. Different inputs, preconditions, validation conditions and observable outcomes are not incorrectly merged.
-3. Success and failure flows remain independently identifiable and testable.
-4. Technical navigation steps are not automatically promoted into standalone functional use cases.
-5. Existing approved records and distinct evidence are preserved.
-6. Corrections are generic and not hardcoded to the authentication demo.
+Do not reopen completed tasks unless a directly related regression is identified.
 
-Use the existing application understanding model. Do not introduce new agents, persistence models or major UI changes.
+## Operating instructions
 
-Verify with focused deterministic tests reproducing the actual incorrect merges and duplicate examples. Reuse existing project evidence wherever possible.
+Proceed autonomously through Tasks 03, 04 and 05 in sequence.
 
-Do not run fresh real-model analysis, full regression or unrelated tests.
+- Keep implementation changes minimal and focused.
+- Reuse existing components, information models and persisted project evidence.
+- Do not repeat completed investigations.
+- Do not introduce new agents, infrastructure or parallel persistence models.
+- Do not weaken existing security, approval, evidence or validation gates.
+- Do not hardcode behavior for the demonstration applications.
+- Preserve original records, approved artifacts and historical decisions.
+- Commit each completed task separately.
+- If a task is already implemented, verify its checkpoint and continue without repeating it.
 
-Provide a concise before/after comparison using the authentication use cases, test results, files changed and Git checkpoint.
+Target completion within 90–120 minutes. Treat this as a planning budget, not a reason to skip necessary verification.
 
-Commit and stop for review. Do not proceed into Requirements or Scenario generation changes.
+If a major architectural change becomes necessary, stop and report the blocker rather than expanding the scope.
+
+---
+
+## Task 03 — Requirement grouping and reconciliation
+
+Observed problems:
+
+- Authentication: 6 of 16 requirements ungrouped.
+- Task Board: 20 of 23 requirements ungrouped, including provided requirements.
+- Equivalent and overlapping proposals appear as independent requirements.
+- Supporting rules and acceptance criteria lack clear parent relationships.
+
+Correct the existing grouping and reconciliation mechanisms.
+
+Required behavior:
+
+1. Group requirements under relevant capabilities or use cases using established evidence and functional mappings.
+2. Consolidate equivalent AI proposals while preserving identifiers, aliases, evidence and history.
+3. Represent supporting rules, acceptance criteria and partial overlaps appropriately.
+4. Preserve all provided requirements, original wording and authority.
+5. Keep unresolved mappings explicitly unmapped. Do not force incorrect relationships.
+6. Preserve existing approval decisions and downstream traceability.
+7. Keep Requirements as a primary Discovery tab.
+8. Move Behavior Knowledge and technical diagnostics into Advanced Details.
+9. Simplify unnecessary explanatory text and internal terminology.
+
+Verify using existing Authentication and Task Board records and focused deterministic tests.
+
+Commit Task 03 before proceeding.
+
+---
+
+## Task 04 — Eliminate redundant UI scenarios
+
+Observed problem:
+
+VATE generates individual UI control-level scenarios even when meaningful use-case journeys already exercise the same controls and verify the same outcomes.
+
+Inspect the existing objective identification, scenario generation and journey composition mechanisms.
+
+Implement the smallest correction that makes functional verification obligations the basis for UI scenario selection.
+
+Required behavior:
+
+1. Prefer meaningful use-case-driven UI scenarios and journeys.
+2. Do not automatically promote every discovered UI control into a standalone scenario.
+3. Retain standalone control-level scenarios when they verify independently meaningful behavior.
+4. Distinguish interaction coverage from assertion coverage.
+5. Consolidate overlapping scenarios only when their verification scope, conditions and outcomes are equivalent.
+6. Preserve distinct positive, negative, boundary and exception behaviors.
+7. Preserve legitimate Unit, API and UI verification of the same requirement.
+8. Preserve technical evidence even when standalone scenario generation is unnecessary.
+9. Maintain requirement, objective and use-case traceability.
+10. Preserve the existing journey context resolver, registered-control restrictions and fixture security gates.
+11. Require evidence-grounded assertions for applicable expected outcomes.
+
+Do not automatically delete, rewrite or reapprove existing approved cases.
+
+Existing redundant cases may be identified as consolidation candidates, with their history preserved.
+
+Example:
+
+A successful login journey can exercise username, password, submit and welcome controls without requiring separate scenarios merely to repeat those interactions.
+
+However, incorrect credentials, invalid inputs, password masking and other distinct supported behaviors must remain independently verifiable.
+
+Use current objective and scenario records to demonstrate before/after behavior.
+
+Commit Task 04 before proceeding.
+
+---
+
+## Task 05 — Simplify Scenario Generation and Review
+
+Keep the existing Scenarios workspace and simplify its user workflow.
+
+Primary views:
+
+- Generate
+- Review
+- Coverage
+
+Required behavior:
+
+1. Make Unit, API and UI layer selection clear.
+2. Organize scenario generation and review around meaningful functional behavior or use cases wherever reliable mappings exist.
+3. Retain access to technical targets when independent technical testing is required.
+4. Present each scenario using:
+   - Scenario name.
+   - Test layer.
+   - Positive, negative or boundary classification.
+   - Preconditions.
+   - Actions and inputs.
+   - Expected outcomes.
+   - Linked requirements.
+   - Approval status.
+5. Keep evidence, technical assertions, diagnostics and AI review details accessible through expandable details.
+6. Remove duplicate buttons, repeated messages and unnecessary internal terminology.
+7. Preserve bulk approval and existing rejection semantics.
+8. Present fixture and authorization blockers with clear reasons and resolution guidance.
+9. Do not weaken security restrictions to reduce rejected proposals.
+10. Make unresolved AI quality findings clearly visible when reviewing or approving a scenario.
+11. Preserve the existing approval, publication and journey YAML download workflows.
+
+Avoid a major frontend redesign. Focus on reducing user confusion and review effort.
+
+Do not modify Test Library, Execution, Quality Lab or Reports.
+
+Commit Task 05.
+
+---
+
+## Verification strategy
+
+Development and verification efficiency is mandatory.
+
+- Use focused deterministic tests for each task.
+- Reuse existing project evidence.
+- Do not initiate new Discovery, Understand or real-model generation jobs.
+- Do not run the complete regression suite after each task.
+- Perform one final frontend build after all relevant frontend changes.
+- Perform a focused browser check against the existing local application where available and authorized.
+- Avoid dependency installation, environment recreation and unrelated testing.
+- Investigate unexpectedly slow tests rather than repeatedly increasing timeouts.
+- Preserve all existing regression identities and assertions.
+
+Do not perform final full regression or real-model qualification during this activity. Those will be authorized separately.
+
+---
+
+## Final deliverables
+
+Create one concise, self-contained HTML report:
+
+`VATE_Phase1_Functional_Simplification_Report.html`
+
+Include:
+
+1. Task 03–05 completion status.
+2. Requirement grouping before and after.
+3. Representative requirement reconciliation examples.
+4. UI scenario redundancy before and after.
+5. Distinct verification obligations preserved.
+6. Updated Scenario Generation and Review screenshots.
+7. Focused test results.
+8. Actual elapsed time per task.
+9. Files changed and Git checkpoints.
+10. Remaining defects, limitations and external dependencies.
+
+Clearly distinguish controlled verification from actual real-model validation.
+
+Do not claim the complete product or Phase 1 is qualified.
+
+## Final stop condition
+
+Stop after Tasks 03–05 are completed and committed, or when a material blocker prevents safe continuation.
+
+Report one of:
+
+- READY FOR FINAL ACCEPTANCE
+- PARTIALLY COMPLETED — REVIEW REQUIRED
+- BLOCKED — REVIEW REQUIRED
+
+Do not proceed into another milestone or start downstream module development.
+
+Await product owner review.
