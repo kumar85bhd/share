@@ -1,13 +1,289 @@
-Approve WP01 as a partial local infrastructure checkpoint, subject to the following conditions:
+VATE V6 — Independent Discovery and Scenario Engineering Diagnostic
 
-1. Retain the existing project-owned WP01 lab containers, networks and volumes for subsequent experiments.
-2. Continue using the current WSL environment for initial Nexus and Pulp functional validation.
-3. Keep AT15 marked BLOCKED. Do not claim full Docker daemon or network isolation has been established.
-4. Defer dedicated VM-based isolation qualification until the basic functionality of both repository platforms has been demonstrated.
-5. Preserve all existing unrelated containers, applications, networks, volumes and host configurations.
-6. Before committing, verify that passwords, private keys, certificates containing private keys, tokens, environment secrets and sensitive logs are excluded from Git.
-7. Commit the reviewed WP01 project files locally and update WORK_STATE.md and DECISION_LOG.md.
-8. Prepare the WP02 Nexus installation plan, including exact commands, software versions, expected resource consumption, ports, storage requirements and rollback procedure.
-9. Stop and request approval before executing WP02.
+1. Objective
 
-Do not modify the existing Docker daemon, host firewall or unrelated workloads.
+Act as a Principal Software Architect, Senior Test Engineering Specialist and Product Design Reviewer.
+
+Conduct a focused, evidence-based diagnostic of the current VATE office implementation, concentrating on functional understanding, requirement reconciliation, scenario engineering and product scalability.
+
+The product owner is observing:
+
+- Redundant and overlapping requirements.
+- Technical elements being promoted into functional capabilities.
+- Individual UI control-level scenarios despite the availability of meaningful use-case journeys.
+- Excessive review items even for small demonstration applications.
+- Difficulty distinguishing necessary scenarios from redundant ones.
+- Potential scalability problems for real enterprise applications.
+- Long development and verification cycles.
+
+Determine the actual causes and recommend the smallest effective corrections.
+
+2. Strict authorization boundaries
+
+This is a READ-ONLY diagnostic activity.
+
+- Do not modify application source code.
+- Do not modify tests, prompts or contracts.
+- Do not modify project databases or approval decisions.
+- Do not initiate new Discovery, Understand, Designer or Optimizer jobs.
+- Do not make application-level LLM calls.
+- Do not run full regression suites.
+- Do not install dependencies or rebuild frontend assets.
+- Do not start or restart application services.
+- Do not commit, tag, push or alter Git history.
+- Do not interfere with any ongoing development activity.
+- Only create the requested diagnostic report files.
+
+Use committed source and existing persisted project evidence. Where another activity is changing the repository or project records, use a consistent read-only snapshot or explicitly mark the affected evidence unavailable.
+
+Target completion within 30–45 minutes. Avoid broad repository exploration and repeated investigations.
+
+3. Establish current baseline
+
+Record:
+
+- Current Git branch and commit.
+- Working-tree status.
+- Latest completed milestone.
+- M3.E status, if available.
+- Application version.
+- Relevant active agent and information-model contracts.
+- Available demonstration projects and their analysis modes.
+
+Distinguish committed behavior from uncommitted changes.
+
+Do not assume previous milestone reports accurately represent the current implementation.
+
+4. Diagnostic A — Application Understanding
+
+Inspect the current capability and use-case generation mechanisms.
+
+Determine:
+
+- How technical inventory becomes functional understanding.
+- How business, supporting and operational capabilities are differentiated.
+- Whether technical components are incorrectly promoted into capabilities.
+- Whether equivalent use cases are consolidated.
+- Whether distinct outcomes remain separate.
+- Whether use cases have stable identities.
+- Whether main, alternate and exception flows remain meaningful.
+- Whether reviewed decisions survive re-analysis.
+
+Use actual examples from the existing authentication and task-board project records.
+
+Present actual output versus recommended functional organization.
+
+5. Diagnostic B — Requirements and Rules
+
+Review existing projects representing both:
+
+- Requirements-driven discovery.
+- Source-driven discovery without supplied requirements.
+
+For actual requirement records, identify:
+
+- Equivalent requirements.
+- Partial overlaps.
+- Supporting business rules.
+- Acceptance criteria.
+- Implementation details.
+- Additional meaningful requirements.
+- Contradictions.
+- Uncertain classifications.
+
+Investigate whether the existing requirement reconciliation mechanism actually prevents unnecessary candidates from appearing in the ordinary human review queue.
+
+Determine whether supplied requirements remain authoritative and unchanged.
+
+Examine whether consolidated mappings and reviewed decisions persist across rescans.
+
+Provide representative actual requirement IDs, descriptions, evidence references and recommended dispositions.
+
+Do not propose deleting authoritative requirements.
+
+6. Diagnostic C — Scenario Engineering
+
+Trace the active pipeline from:
+
+Technical inventory → Application understanding → Requirements → Objectives → Scenarios → Approved cases → Journey.
+
+Identify where redundant scenarios are introduced.
+
+Specifically investigate:
+
+- Whether objectives are generated independently for individual UI controls.
+- Whether scenario generation uses technical inventory rather than functional verification obligations.
+- Whether use-case-derived journeys and control-level scenarios are independently generated.
+- Whether scenario consolidation takes place before or after human review.
+- Whether existing review decisions affect further scenario generation.
+- Whether duplicate agent or generation paths remain active.
+- Whether scenario identity remains stable across regeneration.
+
+For Unit, API and UI, distinguish:
+
+1. Meaningful functional scenarios.
+2. Legitimate independent technical verification.
+3. Redundant scenarios.
+4. Partially overlapping scenarios.
+5. Scenarios with insufficient assertions.
+6. Missing verification obligations.
+
+Do not classify legitimate cross-layer verification as duplication merely because it addresses the same requirement.
+
+7. Diagnostic D — UI Journey Coverage
+
+Select an existing authentication use case and its associated scenarios.
+
+Compare:
+
+- The complete use-case-derived journey.
+- Individual UI control-level scenarios.
+- Actual UI operations.
+- Assertions and expected outcomes.
+- Requirement and objective mappings.
+- Unique verification obligations.
+
+Identify which standalone UI scenarios add meaningful verification and which merely repeat interactions already exercised by journeys.
+
+Distinguish interaction coverage from assertion coverage.
+
+Present an illustrative consolidated scenario catalogue based on actual evidence.
+
+Preserve independent control-specific tests where accessibility, validation, rendering, keyboard interaction or other supported behavior requires separate verification.
+
+8. Diagnostic E — Human Review and Usability
+
+Inspect the current frontend implementation and available screenshots or existing recorded UI evidence.
+
+Assess:
+
+- Capability and Use Case presentation.
+- Requirements and Rules presentation.
+- Scenario grouping and navigation.
+- Review queue organization.
+- Requirement and scenario redundancy visible to users.
+- Approval and rejection workflow.
+- Technical evidence visibility.
+- Information hierarchy.
+- Review workload for larger applications.
+
+Recommend focused usability corrections rather than a complete frontend redesign.
+
+If live browser verification is unsafe due to ongoing work, do not perform it. Mark the assessment as source-based.
+
+9. Diagnostic F — Scalability
+
+Evaluate how the current generation and review mechanisms would behave on an application with an illustrative inventory of:
+
+- 50 screens.
+- 800 UI controls.
+- 150 API endpoints.
+- 1,200 unit functions.
+- 100 functional requirements.
+
+This is a theoretical architecture assessment, not a measured benchmark.
+
+Identify potential growth in:
+
+- Capabilities.
+- Use cases.
+- Requirement proposals.
+- Objectives.
+- Scenarios.
+- Human review workload.
+- LLM calls.
+- Token consumption.
+
+Determine whether analysis and consolidation mechanisms are bounded, incremental and module-aware.
+
+Identify risks of repeated generation across batches and rescans.
+
+Do not fabricate performance measurements.
+
+10. Diagnostic G — Engineering and Product Efficiency
+
+Use only available logs, telemetry and milestone evidence.
+
+Identify:
+
+- Repeated expensive model calls.
+- Repeated source and repository analysis.
+- Unnecessary regeneration.
+- Available model-call durations.
+- Token usage and retries.
+- Slow regression tests and fixtures.
+- Repeated full regression execution.
+- Opportunities for deterministic processing instead of LLM calls.
+- Opportunities for reviewed decision and analysis reuse.
+
+Separate coding-agent development time from VATE application processing time.
+
+Do not initiate a separate benchmark.
+
+11. Recommended correction plan
+
+Classify every finding as:
+
+- P0 — Must fix before Discovery and Scenario handover.
+- P1 — Important but can be addressed after baseline freeze.
+- P2 — Future product improvement.
+
+For every P0 finding, provide:
+
+- Actual evidence.
+- Confirmed root cause or explicitly stated hypothesis.
+- File and function references.
+- Smallest recommended correction.
+- Existing components that can be reused.
+- Potential regression impact.
+- Focused acceptance criteria.
+- Estimated implementation effort.
+
+Prefer improving the existing Objective model, reconciliation and scenario selection mechanisms over introducing new agents or parallel information models.
+
+Do not recommend major architectural expansion unless the evidence establishes that it is unavoidable.
+
+12. Deliverables
+
+Create two reports outside application runtime and project data directories:
+
+1. VATE_Discovery_Scenario_Diagnostic_Report.html
+2. VATE_Discovery_Scenario_Diagnostic_Report.md
+
+The HTML report must be self-contained, professionally formatted and suitable for sharing through screenshots.
+
+Use readable tables, concise text, status indicators and diagrams where useful.
+
+Required report sections:
+
+1. Executive summary and readiness verdict.
+2. Current baseline.
+3. Capability and use-case findings.
+4. Requirement reconciliation findings.
+5. Scenario generation findings.
+6. UI journey versus standalone scenario comparison.
+7. Actual versus recommended consolidated outputs.
+8. Review and usability findings.
+9. Enterprise scalability assessment.
+10. Development and LLM efficiency observations.
+11. Prioritized findings register.
+12. Minimal correction roadmap.
+13. Proposed final acceptance criteria.
+
+For actual requirement and scenario comparisons, use side-by-side tables.
+
+Clearly distinguish measured evidence, source-based findings, hypotheses and illustrative recommendations.
+
+Avoid generic advice without a connection to the actual implementation.
+
+13. Final disposition
+
+Conclude with one recommendation:
+
+- GO — Current Discovery and Scenario baseline is suitable for handover.
+- CONDITIONAL GO — Specific limited corrections or operational restrictions are required.
+- HOLD — Material functional correctness or usability problems prevent stable handover.
+
+Do not implement any corrections.
+
+Stop after generating the reports and await the product owner's review.
