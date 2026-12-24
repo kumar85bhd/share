@@ -1,49 +1,23 @@
-# VATE — Phase 1 Simplification: Task 01
+Phase 1 Simplification — Task 01 Amendment
 
-## Objective
+Simplify Discovery further using checkpoint 946d44c.
 
-Simplify the Discovery user interface by removing unnecessary user-facing navigation and review stages.
+1. Remove the redundant Overview sub-tab inside Discovery. The existing project-level Overview shall be the single project dashboard.
 
-## Required changes
+2. Set Application Understanding as the default Discovery view.
 
-1. Retain Overview and Application Understanding as the primary Discovery views.
-2. Remove Requirements & Rules and Review & Gaps as separate tabs from the normal user workflow.
-3. Move Technical Inventory into an optional Advanced Details view.
-4. Preserve all existing backend functionality, requirement processing, technical inventory, evidence, mappings and gap records.
-5. Show actionable blocking issues only where they affect the user's ability to proceed.
-6. Provide a clear next action from Discovery to Scenario Generation.
+3. Restore Requirements as a primary Discovery tab. Rename the visible Requirements & Rules label to Requirements without changing internal classifications or backend contracts.
 
-## Constraints
+4. Retain Technical Inventory, Review & Gaps, analysis diagnostics and optional application observation under Advanced Details.
 
-- Do not redesign the entire application.
-- Do not change discovery algorithms or LLM prompts.
-- Do not change scenario generation logic.
-- Do not introduce new agents, database models or APIs unless strictly necessary.
-- Preserve existing project data and approved artifacts.
-- Reuse existing UI components.
-- Avoid unrelated refactoring.
+5. Preserve unique and actionable information from the removed Discovery Overview. Integrate essential summaries into the existing project Overview without duplicating information. Keep detailed source changes and downstream impact accessible when relevant.
 
-## Verification
+6. Preserve Rescan Source, Understand Application and Continue to Scenario Generation actions, including existing validation and approval gates.
 
-Perform only focused verification:
+Do not redesign the entire project Overview.
 
-- Confirm Discovery loads successfully.
-- Confirm the simplified navigation works.
-- Confirm technical information remains accessible through Advanced Details.
-- Confirm navigation to Scenario Generation works.
-- Run affected component or route tests and the frontend build.
+Do not change backend behavior, persistence, agents, prompts or scenario generation.
 
-Do not run the complete regression suite or new LLM generation jobs for this task.
+Perform one frontend build and a focused navigation verification. No full regression or new LLM jobs.
 
-## Deliverable
-
-Provide a short completion summary containing:
-
-- Changes made.
-- Files modified.
-- Focused verification results.
-- Screenshots of the revised Discovery page.
-- Outstanding issues, if any.
-- Git checkpoint.
-
-Stop after completing this task. Do not proceed with other improvements.
+Commit the changes and stop. Provide screenshots and a concise completion summary.
