@@ -1,11 +1,290 @@
-Focus the Nexus POC on three essential business capabilities:
+# Central Artifact Hub — Nexus CE Functional POC Completion
 
-1. **Caching:** Demonstrate first-time downloads, subsequent retrieval from Nexus using clean clients, and installation of fully cached workloads when upstream connectivity is unavailable.
+## 1. Objective
 
-2. **Version management:** Demonstrate retrieval and caching of two different available versions of the same package. Verify that a newly requested version can be cached while the previous version remains available. Explain metadata refresh and on-demand update behavior.
+Complete the existing Nexus Community Edition functional POC and prepare a working environment for my hands-on validation tomorrow morning.
 
-3. **Package governance:** Demonstrate allowed and restricted packages across Docker, npm and Python. Validate version-specific restrictions and rejection of previously cached packages after a policy change. Report unsupported native Nexus CE capabilities honestly.
+Focus exclusively on Nexus and establish the following core business capabilities:
 
-Use small, benign test artifacts and reuse existing evidence. Do not modify unrelated infrastructure, deploy Pulp or conduct extensive performance testing.
+- Automatic downloading and caching.
+- Installation using cached artifacts without internet access.
+- Retrieval and caching of newly requested package versions.
+- Package and version-level allowance and restriction.
+- One-time configuration of application servers.
 
-Provide a concise demonstration guide so I can personally reproduce these operations and verify the results through the Nexus dashboard.
+Do not deploy Pulp or expand the project scope.
+
+## 2. Existing Baseline
+
+Reuse the existing Nexus deployment, project-owned containers, networks, persistent storage and test evidence.
+
+Current progress:
+
+- Nexus dashboard is accessible from Windows.
+- Docker, npm and PyPI proxy repositories are configured.
+- Python and npm download and caching tests have passed.
+- Docker Registry API download and caching have been demonstrated.
+- Actual docker pull remains blocked.
+- Windows browser certificate validation remains unresolved.
+- Baseline telemetry and default secret encryption key advisories remain unresolved.
+
+Preserve existing test evidence and cached artifacts.
+
+## 3. Dashboard Access
+
+- Ensure the existing Nexus dashboard remains accessible from Windows.
+- Resolve HTTPS hostname and certificate compatibility through project-owned configuration wherever possible.
+- Provide the exact working dashboard URL.
+- Provide secure instructions for retrieving administrator credentials locally.
+- Verify that cached Docker images, npm packages and Python packages are visible in Browse.
+- Explain where repository configuration, access controls, routing rules and storage information can be found.
+- Obtain approval before modifying Windows trust stores, hosts files or other host configurations.
+
+## 4. Docker Functional Completion
+
+Complete actual Docker client validation using small images.
+
+- Check available storage and memory before proceeding.
+- Use the already cached hello-world image first.
+- Use busybox as a second small image if required.
+- Avoid large image downloads.
+- Demonstrate actual docker pull through Nexus.
+- Verify that the downloaded image is visible in Nexus.
+- Demonstrate retrieval from Nexus using a clean client or independent daemon.
+- Distinguish Nexus cache reuse from Docker client-side cache reuse.
+
+Do not treat Registry API calls as equivalent to successful Docker daemon execution.
+
+Do not restart or reconfigure the shared Docker daemon without explicit approval.
+
+## 5. Package Downloading and Caching
+
+Demonstrate the following for Docker, npm and Python:
+
+### Cache miss
+
+- Request a package or image not already stored in Nexus.
+- Verify that Nexus retrieves it from an approved external repository.
+- Verify that it is stored persistently.
+- Verify successful installation or image retrieval.
+
+### Cache hit
+
+- Request the same package and version from another clean client.
+- Verify that the artifact is served from Nexus.
+- Verify using repository and outbound network evidence that no duplicate artifact download occurs.
+- Distinguish artifact transfers from metadata refresh requests.
+
+### Upstream outage
+
+- Temporarily simulate unavailable upstream connectivity using an approved project-scoped mechanism.
+- Verify that fully cached workloads can still be installed.
+- Verify that an uncached package fails in a controlled manner.
+- Restore connectivity and confirm normal operation.
+
+Do not modify the host firewall or disrupt unrelated applications.
+
+Reuse previously successful npm and Python evidence rather than repeating unnecessary experiments.
+
+## 6. Package Version Management
+
+Demonstrate version management across all three ecosystems using small, benign artifacts.
+
+- Cache an existing package version.
+- Request another available version that is not yet cached.
+- Verify that Nexus automatically downloads and stores the requested version.
+- Verify that both versions remain available, subject to configured retention and policies.
+- Explain metadata refresh, cache expiration and new-version discovery.
+- Explain the difference between on-demand downloading and scheduled prefetching.
+- Confirm that installing a pinned older version does not unintentionally upgrade it.
+
+Do not automatically download every available version or configure unnecessary scheduled synchronization.
+
+## 7. Package Governance
+
+Evaluate and demonstrate native Nexus CE controls.
+
+### Required policy tests
+
+- Allow an approved Python package.
+- Reject a restricted Python package.
+- Allow an approved npm package.
+- Reject a restricted npm package.
+- Allow an approved Docker image.
+- Reject a restricted Docker image.
+- Allow one package version and reject another.
+- Restrict a previously cached package and attempt a new download from a clean client.
+- Remove the restriction and verify that authorized access is restored.
+
+Evaluate both allowlist and blocklist approaches wherever supported.
+
+Use benign packages that are known to exist so that rejection can be attributed to policy rather than an unavailable package.
+
+Clearly distinguish:
+
+- External source restrictions.
+- Package-name restrictions.
+- Version or image-tag/digest restrictions.
+- Restrictions on new upstream downloads.
+- Restrictions on previously cached artifacts.
+- User and repository access controls.
+
+Do not assume that routing rules provide complete security enforcement for already cached artifacts.
+
+If Nexus CE cannot support a required control, report the limitation explicitly. Do not develop custom policy software, use paid features or conceal the limitation.
+
+## 8. Application Server Configuration
+
+Prepare a simple, reusable client configuration procedure and scripts for Docker, npm and Python.
+
+For each ecosystem, provide:
+
+- Exact Nexus repository endpoint.
+- One-time client configuration.
+- Authentication requirements.
+- Certificate trust requirements.
+- Standard installation or download commands.
+- Connectivity verification.
+- Evidence that requests reached Nexus.
+- Configuration rollback.
+
+The intended user experience is that, after approved one-time configuration, developers continue using normal pip install, npm install, npm ci and docker pull commands for supported sources.
+
+Validate Docker Hub mirror compatibility separately from explicit Nexus registry image references.
+
+Preserve existing client configurations, credentials, registry settings and workloads.
+
+Demonstrate that restricted application clients cannot bypass Nexus for external package downloads where the existing lab permits this.
+
+Keep full Docker daemon and network isolation marked BLOCKED if it cannot be demonstrated without additional infrastructure.
+
+## 9. Office Deployment Preparation
+
+Prepare a concise, beginner-friendly procedure covering:
+
+- How Nexus was installed.
+- Required software and container images.
+- Exact software versions and image digests.
+- Configuration and deployment scripts.
+- Starting, stopping and restarting the Nexus stack.
+- Persistent storage locations.
+- Repository endpoints.
+- Estimated infrastructure and storage requirements.
+- Required corporate DNS, HTTPS certificates and external repository connectivity.
+- How to reproduce the setup on a corporate Linux Repo Server.
+- How to configure additional application servers.
+
+Do not build large offline image archives at this stage.
+
+Do not perform office deployment or corporate configuration changes.
+
+## 10. Outstanding Health Advisories
+
+Retain and explain the existing Nexus health findings:
+
+- Baseline Telemetry not acknowledged.
+- Default Secret Encryption Key.
+
+Explain their implications for local POC and corporate deployment.
+
+Do not acknowledge telemetry, authorize additional external communication or change encryption configuration without explicit approval.
+
+Do not incorrectly mark AT01 as passed.
+
+## 11. Core Functional Acceptance Criteria
+
+| ID | Acceptance criterion |
+|---|---|
+| F01 | Nexus dashboard is accessible and cached artifacts are visible |
+| F02 | Docker, npm and Python support on-demand artifact retrieval |
+| F03 | Subsequent requests reuse centrally cached artifacts |
+| F04 | Client-side caches are excluded from cache-hit evidence |
+| F05 | Fully cached workloads install during upstream outage |
+| F06 | Uncached artifacts fail safely during upstream outage |
+| F07 | Newly requested versions are downloaded and cached |
+| F08 | Previously cached versions remain available as intended |
+| F09 | Approved packages install successfully |
+| F10 | Restricted packages are rejected |
+| F11 | Version-specific restrictions are demonstrated |
+| F12 | Previously cached package revocation is validated |
+| F13 | Actual Docker pull through Nexus is demonstrated |
+| F14 | Application server configuration is repeatable and reversible |
+| F15 | Direct external repository bypass is prevented or explicitly reported as blocked |
+| F16 | Persistent storage and existing workloads are preserved |
+| F17 | Manual reproduction steps are documented |
+
+Map these functional criteria to the existing acceptance inventory without replacing or weakening it.
+
+Use actual PASS, FAIL, BLOCKED, UNSUPPORTED or NOT_RUN results.
+
+Do not claim full acceptance if mandatory capabilities remain unresolved.
+
+## 12. Safety and Scope Constraints
+
+- Reuse the existing Nexus installation.
+- Do not deploy Pulp.
+- Do not introduce additional infrastructure.
+- Do not download large container images.
+- Do not modify unrelated Docker resources or existing applications.
+- Do not modify host firewall, DNS, system certificates or Docker daemon configuration without approval.
+- Do not restart shared services without approval.
+- Do not disable TLS validation.
+- Do not expose credentials, tokens or private keys.
+- Respect existing authorization limits and expiry.
+- If a task requires additional approval, record it as blocked and continue other independent authorized activities.
+- Do not conduct extensive performance experiments, stress testing or full enterprise qualification.
+- Do not repeat previously passed tests unnecessarily.
+- Do not develop custom applications or dashboards.
+- Do not push to GitHub.
+
+## 13. Morning Deliverables
+
+Prepare the following concise documents:
+
+### NEXUS_QUICK_START.md
+
+Beginner-friendly instructions for starting Nexus, securely accessing the dashboard and browsing cached artifacts.
+
+### NEXUS_CLIENT_SETUP.md
+
+Practical Docker, npm and Python client configuration, example commands, verification and rollback.
+
+### NEXUS_ADMIN_GUIDE.md
+
+Instructions for managing repositories, reviewing cached versions, configuring package restrictions and monitoring storage.
+
+### NEXUS_STATUS.html
+
+A concise, professional visual report containing:
+
+- Executive summary and current verdict.
+- Architecture and request flow diagram.
+- Working dashboard URL.
+- Configured repositories and endpoints.
+- Docker, npm and Python results.
+- Cache-miss and cache-hit evidence.
+- Upstream outage results.
+- Package version-management results.
+- Package allowance and restriction results.
+- Storage and memory consumption.
+- Acceptance criteria with actual status.
+- Remaining blockers and decisions.
+- Manual demonstration steps.
+
+Keep the report short and practical. Include screenshots where available, but no confidential information or credentials.
+
+### Engineering checkpoint
+
+- Update WORK_STATE.md and DECISION_LOG.md.
+- Preserve previous evidence and record new evidence.
+- Create a local Git checkpoint after checking for secrets.
+
+Keep the Nexus instance and cached artifacts available for morning review only if the existing authorization permits unattended operation. Otherwise, stop safely, preserve persistent data and provide restart instructions.
+
+## 14. Completion Rule
+
+The objective is to enable me to personally use and demonstrate Nexus tomorrow morning.
+
+Complete as much as possible within the authorized environment. Do not force acceptance by weakening controls or misrepresenting evidence.
+
+Stop after completing the defined scope. Do not start another work package.
