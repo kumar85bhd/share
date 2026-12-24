@@ -1,85 +1,31 @@
-# Central Artifact Hub — Complete Nexus CE Functional POC
+# VATE Phase 1 Simplification — Task 02: Use Case Consolidation Correctness
 
-## Objective
+Correct the observed use-case consolidation defects in the existing authentication project.
 
-Complete the existing Nexus CE setup for Docker, npm and Python, and demonstrate how I can personally use the Nexus dashboard and connect application servers to it.
+Actual findings:
 
-Focus exclusively on Nexus. Put Pulp and comparative evaluation on hold.
+- Successful Login, User logs in successfully and User Sign In appear as potentially duplicate use cases.
+- Failed Login — Invalid Credentials is presented with Failed Login — Invalid Input as an alias, despite distinct validation outcomes.
+- Retrieve Profile with Valid Token is presented with Retrieve Profile with Expired Token as an alias, despite opposite expected outcomes.
+- User navigates to login page appears as a standalone use case rather than a supporting workflow step.
 
-## 1. Nexus Dashboard
+Inspect the existing consolidation logic and confirm the root cause using persisted project evidence.
 
-- Provide the exact Nexus dashboard URL accessible from my Windows browser.
-- Explain how to securely retrieve the existing administrator credentials locally.
-- Guide me through the dashboard, repository configuration and Browse section.
-- Show where previously downloaded npm and Python packages are stored.
-- Explain where repository storage consumption can be monitored.
+Implement the smallest correction that ensures:
 
-## 2. Docker Image Download and Caching
+1. Equivalent use cases can be consolidated while preserving evidence and traceability.
+2. Different inputs, preconditions, validation conditions and observable outcomes are not incorrectly merged.
+3. Success and failure flows remain independently identifiable and testable.
+4. Technical navigation steps are not automatically promoted into standalone functional use cases.
+5. Existing approved records and distinct evidence are preserved.
+6. Corrections are generic and not hardcoded to the authentication demo.
 
-Resolve the existing Docker functional testing blocker.
+Use the existing application understanding model. Do not introduce new agents, persistence models or major UI changes.
 
-- Check available disk space before proceeding.
-- Use only small Docker images such as hello-world and busybox.
-- Avoid downloading large Docker images.
-- Demonstrate the first image download through Nexus.
-- Verify that the image is cached in Nexus and visible through the dashboard.
-- Demonstrate subsequent retrieval from the Nexus cache using an independent clean client or daemon.
-- Distinguish basic Docker functionality from full network isolation.
+Verify with focused deterministic tests reproducing the actual incorrect merges and duplicate examples. Reuse existing project evidence wherever possible.
 
-## 3. Application Server Connectivity
+Do not run fresh real-model analysis, full regression or unrelated tests.
 
-Using the existing Nexus deployment, provide simple, working instructions for connecting another application server.
+Provide a concise before/after comparison using the authentication use cases, test results, files changed and Git checkpoint.
 
-For each ecosystem, provide:
-
-- Exact repository endpoint.
-- Required one-time client configuration.
-- Authentication and certificate requirements.
-- A simple installation or download command.
-- How to verify that the request reached Nexus.
-
-Cover all three ecosystems:
-
-- Docker — docker pull.
-- Node.js — npm install.
-- Python — pip install.
-
-Reuse previous successful npm and Python test evidence where applicable. Do not repeat unnecessary experiments.
-
-## 4. Nexus Health Advisories
-
-Retain the existing AT01 findings:
-
-- Baseline Telemetry not acknowledged.
-- Default Secret Encryption Key.
-
-Briefly explain their impact on local POC and future corporate deployment.
-
-Do not acknowledge telemetry, introduce additional external access or change encryption configuration without approval.
-
-## Constraints
-
-- Reuse the existing Nexus installation and project-owned lab resources.
-- Do not deploy Pulp.
-- Do not introduce additional infrastructure.
-- Do not download large container images.
-- Do not modify existing unrelated containers, networks or volumes.
-- Do not change host Docker configuration, firewall or certificate trust without explicit approval.
-- Do not perform broad regression or comparative performance testing.
-- Keep unresolved security and network isolation tests accurately marked.
-
-## Expected Outcome
-
-I should be able to:
-
-1. Open and navigate the Nexus dashboard.
-2. View cached Docker images, npm packages and Python packages.
-3. Understand how Nexus receives, downloads, caches and serves artifacts.
-4. Configure another application server to consume packages through Nexus.
-5. Perform simple installation and download operations myself.
-
-Provide a concise completion report with actual results, dashboard URL, client configuration commands, screenshots where possible, storage consumption and remaining blockers.
-
-Update WORK_STATE.md and preserve the existing evidence.
-
-Stop after completing this focused task. Do not proceed to Pulp, advanced package governance or further work packages.
+Commit and stop for review. Do not proceed into Requirements or Scenario generation changes.
