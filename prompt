@@ -1,24 +1,127 @@
-Check npm connectivity:
-curl -I --max-time 15 https://registry.npmjs.org/
+# VATE — Application Knowledge Reuse and AI Efficiency Diagnostic
 
+## Objective
 
-Check Python/PyPI connectivity:
-curl -I --max-time 15 https://pypi.org/simple/
-curl -I --max-time 15 https://files.pythonhosted.org/
+Investigate whether VATE fully reuses its persisted Application Understanding when generating requirements, objectives, scenarios and journeys.
 
+The desired product architecture is inspired by coding assistant initialization:
 
-Check Docker Hub connectivity:
-curl -I --max-time 15 https://registry-1.docker.io/v2/
-curl -I --max-time 15 https://auth.docker.io/
+**Understand once → Persist knowledge → Reuse relevant context → Generate scenarios → Human sign-off.**
 
-env | cut -d= -f1 | grep -i proxy
+Determine how this can be achieved using existing VATE components without introducing unnecessary architectural complexity.
 
-2. Check server capacity
-On the shortlisted server:
-hostname
-cat /etc/os-release
-free -h
-df -h
-nproc
-docker --version
-docker compose version
+## 1. Inspect the current implementation
+
+Trace the active processing paths for:
+
+- Application Understanding.
+- Requirement derivation and reconciliation.
+- Objective identification.
+- Unit and API scenario generation.
+- UI scenario and journey generation.
+- Scenario quality review.
+
+For each stage, identify:
+
+- Existing input information.
+- Persisted application knowledge reused.
+- Relevant knowledge not supplied.
+- Information repeatedly derived.
+- Whether processing is per technical element, objective, use case or batch.
+- Human confirmation requirements.
+- Source file and function references.
+
+## 2. Identify efficiency opportunities
+
+Determine whether the existing application knowledge can support:
+
+- Requirement and use-case reconciliation during existing analysis calls.
+- LLM-assisted semantic objective consolidation.
+- Use-case-driven UI journey generation.
+- Reduction of redundant standalone control-level scenarios.
+- Reuse of previously established mappings and reviewed decisions.
+- Selective context assembly instead of repeated broad context submission.
+- Incremental processing of changed source information.
+- Reduction of mandatory intermediate human confirmations.
+
+Distinguish operations that require LLM reasoning from operations that can be performed deterministically.
+
+Use existing telemetry to identify LLM call counts, token usage, latency and retries wherever available.
+
+## 3. Recommended architecture
+
+Propose the smallest effective correction supporting:
+
+1. Persistent, versioned application knowledge.
+2. Relevant knowledge reuse across existing agents.
+3. Automatic consolidation of equivalent proposals with preservation of evidence and distinct outcomes.
+4. Scenario generation based on meaningful verification obligations.
+5. Human intervention primarily for genuine uncertainties, authorization requirements and final scenario approval.
+
+Assess whether the existing Behavior Analyst, Designer, Detailer, Optimizer and Reviewer can fulfill these responsibilities without additional agents or mandatory LLM stages.
+
+Preserve Unit, API and UI coverage, authoritative requirements, evidence integrity, security restrictions and final approval gates.
+
+## 4. Report
+
+Create one concise, self-contained HTML report:
+
+`VATE_Application_Knowledge_Reuse_Diagnostic.html`
+
+Include:
+
+### A. Current versus proposed processing
+
+A simple architecture diagram showing the existing pipeline and recommended simplified pipeline.
+
+### B. Knowledge reuse matrix
+
+Stage | Current inputs | Available knowledge not reused | Recommended correction | Source references
+
+### C. LLM efficiency
+
+Stage | Existing model calls and latency | Repeated processing | Optimization opportunity
+
+Use actual recorded data where available. Mark unavailable measurements explicitly.
+
+### D. Human intervention
+
+Current mandatory confirmation points versus recommended human checkpoints.
+
+### E. Recommended changes
+
+For each proposed change, provide:
+
+- Confirmed problem.
+- Existing component to reuse.
+- Smallest effective correction.
+- Expected benefit.
+- Estimated implementation effort.
+- Verification approach.
+
+Separate essential Phase 1 corrections from future enhancements.
+
+### F. Final recommendation
+
+State whether the desired approach can be achieved through targeted changes to the existing architecture or requires a fundamental redesign.
+
+## 5. Strict limits
+
+- Read-only investigation.
+- Record current branch and commit before analysis.
+- No application source changes.
+- No database changes.
+- No new LLM generation jobs.
+- No regression or browser testing.
+- No dependency installation.
+- No frontend builds.
+- No new agents, RAG, vector database or infrastructure proposals unless an unavoidable technical requirement is established.
+- Reuse existing Authentication and Task Board records.
+- Avoid repeating previous diagnostic investigations.
+- Do not fabricate performance measurements.
+
+Target 15–20 minutes. If some findings remain unresolved, report them explicitly instead of extending the investigation indefinitely.
+
+Generate the HTML report and provide a short completion summary with actual elapsed time.
+
+Stop and await review. Do not implement corrections.
