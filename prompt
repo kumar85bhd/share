@@ -1,201 +1,144 @@
-# OPBS — Controlled Performance Benchmark and Comparative Analysis
+# VATE Phase 1 — Package A: Application Knowledge Reuse
 
-Use the existing OPBS application to execute a controlled benchmark study and establish more concrete evidence of the application-level and overall system-level impact of native OTEL logging compared with STDIO + Filebeat.
+## Objective
 
-Do not redesign the application, introduce new architecture or unnecessarily expand the scope.
+Implement targeted knowledge reuse corrections identified in:
 
-## 1. Experiment objectives
+`docs/reviews/current/VATE_Application_Knowledge_Reuse_Diagnostic.html`
 
-Establish:
+Diagnostic baseline: `f84a1d3`.
 
-- Additional application CPU and memory consumption introduced by native OTEL.
-- Overall system resource consumption, including logging infrastructure.
-- How logging overhead changes with increasing application workload.
-- Impact on response latency and achievable throughput.
-- Whether all generated logs are reliably delivered.
-- Whether any application or infrastructure component experiences overload.
+Continue from the latest verified checkpoint. Inspect subsequent changes before editing.
 
-## 2. Pre-execution checks
+The existing architecture already supports persistent, versioned and incremental application understanding. Correct downstream knowledge consumption rather than introducing a new architecture.
 
-Before starting:
+## 1. Understand — reuse previously identified knowledge
 
-- Verify the existing measurement and calculation mechanisms.
-- Check host CPU, memory, disk activity and co-tenant interference.
-- Verify Docker, Filebeat, OTEL Collector and Elasticsearch readiness.
-- Investigate the previously observed OTEL log delivery failures.
-- Verify equivalent logical log generation across logging-enabled modes.
-- Establish metric-specific A/A measurement noise.
-- Record effective resource limits and logging pipeline configurations.
+Update the existing Behavior Analyst payload assembly in `discovery.py`.
 
-Use the existing environment. If complete isolation is unavailable, record the limitation and monitor interference throughout execution.
+- Provide a bounded summary of already-known capabilities and use cases from relevant previous analysis batches.
+- Encourage extending existing functional entities instead of creating equivalent proposals.
+- Preserve distinct conditions, outcomes and evidence.
+- Retain existing batch accounting, continuation, revision and consolidation safeguards.
 
-Make only narrowly scoped corrections necessary to ensure reliable benchmark execution.
+Do not add LLM calls or change the batch size without demonstrated necessity.
 
-## 3. Execute the benchmark
+## 2. Journey — reuse existing use-case context
 
-Use the following configurations:
+Update `journey()` in `objectives.py`.
 
-| Parameter | Value |
-|---|---|
-| M0 | No logging |
-| M1 | STDIO only |
-| M2 | STDIO + Filebeat |
-| M3 | Native OTEL |
-| Workload | Existing deterministic mock |
-| Offered request rates | 5, 25, 50, 100 RPS |
-| Records per request | 50 |
-| Payload size | Same across all logging-enabled modes |
-| Mock latency and jitter | Identical across comparable runs |
-| Warm-up | 60 seconds |
-| Measurement | 300 seconds |
-| Repetitions | 5 per mode per load level initially |
-| Metric sampling | 1 second |
-| Execution order | Randomized blocks |
-| Log integrity verification | Enabled |
+Reuse the use-case metadata already available through `grouped_journey_selection()` and `scenario_plan()`.
 
-This represents 80 planned benchmark runs, approximately eight hours of warm-up and measurement, excluding startup, calibration and pipeline draining.
+Include relevant:
 
-Execute sequentially using fresh target containers and equivalent resource allocations.
+- Actor.
+- Objective.
+- Preconditions.
+- Expected outcomes.
+- Main and alternative flow information.
+- Linked requirements and constraints.
+- Action ordering.
+- Assertion obligations.
 
-Start with the lowest workload and progressively increase the offered rate.
+Keep the payload bounded and evidence-grounded.
 
-Stop load escalation if resource safety limits are reached. If the load generator or infrastructure becomes the bottleneck, identify it explicitly rather than incorrectly attributing the limitation to the application.
+Preserve the existing journey control resolver, approved fixture references and validation gates.
 
-Retain all invalid runs and their reasons.
+Do not ask the model to rediscover information already present in the application understanding.
 
-Increase repetitions only when justified by measurement variability and a predefined statistical sampling plan.
+## 3. Journey preflight
 
-## 4. Collect and analyze measurements
+Before making an Optimizer call, validate that the selected context contains sufficient supported controls, expected outcomes and assertion obligations.
 
-### Application-level measurements
+Avoid calls where the input is demonstrably insufficient or invalid.
 
-- Average and peak CPU utilization.
-- Average CPU cores consumed.
-- CPU-seconds per 1,000 successful requests.
-- Average and peak working-set memory.
-- P50, P95 and P99 response latency.
-- Offered and achieved throughput.
-- Request errors and timeouts.
-- CPU throttling and memory pressure.
+Keep post-generation validation mandatory.
 
-### Infrastructure-level measurements
+Do not claim that preflight can prevent all model-output failures. Do not automatically insert unsupported assertions or weaken validation to improve acceptance rates.
 
-Measure separately wherever supported:
+Record actionable preflight rejection reasons separately from model-output rejections.
 
-- Docker daemon.
-- Filebeat.
-- OTEL Collector.
-- Elasticsearch.
-- EDOT and benchmark support processes.
+## 4. Requirement mapping — reuse existing projection
 
-Calculate combined attributable application and logging infrastructure CPU consumption using consistent measurement windows and normalization denominators.
+Improve `_requirement_for()` and relevant downstream mapping in `objectives.py`.
 
-Include pipeline draining costs where appropriate. Avoid double counting. Clearly identify any resource consumption that cannot be attributed.
+- Resolve requirements using existing projection rule mappings and verified evidence associations.
+- Retain exact-text matching as a fallback.
+- Support legitimate many-to-many relationships.
+- Preserve supplied requirement IDs, authority and wording.
+- Preserve the distinction between deterministic and AI-proposed mappings.
+- Never fabricate mappings or silently promote proposed requirements to authoritative requirements.
 
-### Logging integrity
+Ensure the resolved requirement context is available to generated cases and relevant downstream stages.
 
-Capture:
+## 5. Assisted detail and quality review
 
-- Expected logical records.
-- Actual generated records.
-- Unique delivered records.
-- Missing and duplicate records.
-- Export failures and retries.
-- Queue or backlog growth.
-- Pipeline drain duration.
-- Actual serialized log volume, where measurable.
+Enrich the existing `suggest()` and `review_case()` payloads where applicable with a compact summary of:
 
-Investigate any missing records. Do not silently exclude delivery failures from the reliability assessment.
+- Relevant use case.
+- Verification objective.
+- Linked requirements.
+- Expected outcomes.
+- Supporting evidence.
 
-## 5. Required comparisons
+Do not change the existing deterministic detail path into an LLM-dependent path.
 
-At every workload level, compare:
+Do not introduce new quality-review calls.
 
-- M0 vs M1: Basic STDIO logging overhead.
-- M1 vs M2: Additional application impact of Filebeat.
-- M0 vs M3: Native OTEL overhead.
-- M2 vs M3: Primary Filebeat versus native OTEL comparison.
+The quality reviewer must distinguish insufficient supplied evidence from confirmed incorrect application behavior.
 
-Report absolute values, absolute differences, percentage differences, confidence intervals and valid repetition counts.
+## 6. Constraints
 
-Distinguish statistically supported findings from inconclusive observations.
+- No new agents.
+- No additional mandatory LLM stages.
+- No RAG, embeddings, vector database or new persistence architecture.
+- No major frontend changes.
+- No changes to final approval or publication policies.
+- No automatic confirmation of objectives during Package A.
+- No scenario consolidation redesign during Package A.
+- Preserve Unit, API and UI functionality.
+- Preserve existing approval decisions, historical evidence and source revisions.
+- Avoid reopening completed milestones.
 
-Do not interpret an unresolved difference as proof of zero overhead.
+Package B will separately address intelligent objective consolidation, redundant scenarios, human review simplification and readable requirement IDs.
 
-## 6. Generate comparative plots
+## 7. Focused verification
 
-Use actual persisted benchmark evidence to generate the following plots:
+Use existing persisted Authentication and Task Board evidence and controlled model responses.
 
-1. Application CPU consumption vs offered RPS.
-2. Application memory consumption vs offered RPS.
-3. Total attributable system CPU consumption vs offered RPS.
-4. Component-wise CPU consumption using stacked bars.
-5. P95 and P99 response latency vs offered RPS.
-6. Offered vs achieved throughput.
-7. Log delivery completeness vs offered RPS.
-8. CPU overhead percentage of OTEL compared with Filebeat.
-9. Application CPU and memory time-series comparison.
-10. Error rate, throttling and backlog vs offered RPS.
+Verify:
 
-Use consistent colours for each logging mode across all charts.
+1. Previous capability and use-case summaries are available in subsequent analysis payloads.
+2. Journey payloads contain relevant existing use-case context.
+3. Clearly insufficient or invalid input contexts are rejected before model invocation.
+4. Missing or ungrounded generated assertions remain rejected after invocation.
+5. Existing valid requirement mappings are reused downstream.
+6. Provided requirement authority and identifiers remain unchanged.
+7. Quality reviewer receives applicable requirement and use-case context.
+8. Existing authorization, fixture and registered-control restrictions remain intact.
 
-Include actual units, legends, workload settings and uncertainty where applicable.
+Use focused deterministic tests only.
 
-Highlight overload only when supported by measurable evidence such as throughput degradation, latency increase, throttling, errors or sustained backlog.
+No fresh Understand jobs, ten-run journey batches, full regression, dependency installation or unnecessary frontend builds.
 
-Do not use fabricated or illustrative values in the final reports.
+Measure payload sizes where relevant. Do not claim actual token or latency savings without real-model measurements.
 
-Reuse existing application visualization capabilities. Make minimal additions only if necessary to present these results.
+## 8. Completion
 
-## 7. Answer the following engineering questions
+Target 60–90 minutes as a planning budget. If a material architectural blocker appears, stop rather than expanding the task.
 
-Based strictly on the collected evidence:
+Provide a concise completion summary containing:
 
-1. Does Filebeat introduce measurable additional CPU or memory consumption inside the application?
-2. How much additional application CPU and memory does native OTEL consume?
-3. Does OTEL increase or decrease overall attributable system resource consumption?
-4. Does the overhead increase with workload?
-5. Does OTEL affect response latency or achievable throughput?
-6. At what tested workload, if any, does each logging configuration experience saturation?
-7. Does either logging mechanism experience delivery failures?
-8. Which components contribute most to the observed overhead?
-9. Are the results reproducible and statistically defensible?
-10. What remains inconclusive or requires further experimentation?
+- Changes implemented.
+- Before/after context supplied to each affected agent.
+- Existing components reused.
+- Focused test results and durations.
+- Additional LLM calls introduced — expected zero mandatory calls.
+- Remaining limitations.
+- Actual elapsed time.
+- Files changed.
+- Git checkpoint.
 
-The objective is to quantify the operational impact of OTEL adoption, not recommend against OTEL adoption.
+Commit the completed Package A changes and stop for review.
 
-## 8. Final deliverables
-
-Create a consolidated results directory containing:
-
-- EXECUTIVE_SUMMARY.md
-- BENCHMARK_CONFIGURATION.md
-- DETAILED_RESULTS.md
-- APPLICATION_OVERHEAD_ANALYSIS.md
-- INFRASTRUCTURE_OVERHEAD_ANALYSIS.md
-- LOGGING_INTEGRITY_REPORT.md
-- STATISTICAL_CONFIDENCE_REPORT.md
-- LIMITATIONS_AND_NEXT_STEPS.md
-- Comparative plots in PNG format.
-- Raw benchmark evidence and calculated results in JSON/CSV format.
-- Generated application reports, where supported.
-
-Provide a consolidated comparison table for every workload level.
-
-Ensure all displayed and reported values are independently reproducible from stored evidence.
-
-## 9. Execution instructions
-
-Proceed autonomously without waiting for routine approvals.
-
-This is primarily a benchmark execution and analysis activity, not a new application development project.
-
-Do not stop after producing a plan. Execute the experiments, collect evidence, investigate anomalies and generate the final reports.
-
-Persist progress so that interrupted execution can be recovered without unnecessarily repeating completed experiments.
-
-If an external blocker prevents execution, document the exact blocker and preserve all available results.
-
-Do not fabricate data, conceal failed runs or make production capacity claims from synthetic reference-stack experiments.
-
-At completion, provide a concise summary of findings, confidence levels, identified issues and recommended next steps.
+Do not proceed to Package B or final qualification.
