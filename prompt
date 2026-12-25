@@ -1,127 +1,144 @@
-# VATE — Application Knowledge Reuse and AI Efficiency Diagnostic
+# VATE Phase 1 — Package A: Application Knowledge Reuse
 
 ## Objective
 
-Investigate whether VATE fully reuses its persisted Application Understanding when generating requirements, objectives, scenarios and journeys.
+Implement targeted knowledge reuse corrections identified in:
 
-The desired product architecture is inspired by coding assistant initialization:
+`docs/reviews/current/VATE_Application_Knowledge_Reuse_Diagnostic.html`
 
-**Understand once → Persist knowledge → Reuse relevant context → Generate scenarios → Human sign-off.**
+Diagnostic baseline: `f84a1d3`.
 
-Determine how this can be achieved using existing VATE components without introducing unnecessary architectural complexity.
+Continue from the latest verified checkpoint. Inspect subsequent changes before editing.
 
-## 1. Inspect the current implementation
+The existing architecture already supports persistent, versioned and incremental application understanding. Correct downstream knowledge consumption rather than introducing a new architecture.
 
-Trace the active processing paths for:
+## 1. Understand — reuse previously identified knowledge
 
-- Application Understanding.
-- Requirement derivation and reconciliation.
-- Objective identification.
-- Unit and API scenario generation.
-- UI scenario and journey generation.
-- Scenario quality review.
+Update the existing Behavior Analyst payload assembly in `discovery.py`.
 
-For each stage, identify:
+- Provide a bounded summary of already-known capabilities and use cases from relevant previous analysis batches.
+- Encourage extending existing functional entities instead of creating equivalent proposals.
+- Preserve distinct conditions, outcomes and evidence.
+- Retain existing batch accounting, continuation, revision and consolidation safeguards.
 
-- Existing input information.
-- Persisted application knowledge reused.
-- Relevant knowledge not supplied.
-- Information repeatedly derived.
-- Whether processing is per technical element, objective, use case or batch.
-- Human confirmation requirements.
-- Source file and function references.
+Do not add LLM calls or change the batch size without demonstrated necessity.
 
-## 2. Identify efficiency opportunities
+## 2. Journey — reuse existing use-case context
 
-Determine whether the existing application knowledge can support:
+Update `journey()` in `objectives.py`.
 
-- Requirement and use-case reconciliation during existing analysis calls.
-- LLM-assisted semantic objective consolidation.
-- Use-case-driven UI journey generation.
-- Reduction of redundant standalone control-level scenarios.
-- Reuse of previously established mappings and reviewed decisions.
-- Selective context assembly instead of repeated broad context submission.
-- Incremental processing of changed source information.
-- Reduction of mandatory intermediate human confirmations.
+Reuse the use-case metadata already available through `grouped_journey_selection()` and `scenario_plan()`.
 
-Distinguish operations that require LLM reasoning from operations that can be performed deterministically.
+Include relevant:
 
-Use existing telemetry to identify LLM call counts, token usage, latency and retries wherever available.
+- Actor.
+- Objective.
+- Preconditions.
+- Expected outcomes.
+- Main and alternative flow information.
+- Linked requirements and constraints.
+- Action ordering.
+- Assertion obligations.
 
-## 3. Recommended architecture
+Keep the payload bounded and evidence-grounded.
 
-Propose the smallest effective correction supporting:
+Preserve the existing journey control resolver, approved fixture references and validation gates.
 
-1. Persistent, versioned application knowledge.
-2. Relevant knowledge reuse across existing agents.
-3. Automatic consolidation of equivalent proposals with preservation of evidence and distinct outcomes.
-4. Scenario generation based on meaningful verification obligations.
-5. Human intervention primarily for genuine uncertainties, authorization requirements and final scenario approval.
+Do not ask the model to rediscover information already present in the application understanding.
 
-Assess whether the existing Behavior Analyst, Designer, Detailer, Optimizer and Reviewer can fulfill these responsibilities without additional agents or mandatory LLM stages.
+## 3. Journey preflight
 
-Preserve Unit, API and UI coverage, authoritative requirements, evidence integrity, security restrictions and final approval gates.
+Before making an Optimizer call, validate that the selected context contains sufficient supported controls, expected outcomes and assertion obligations.
 
-## 4. Report
+Avoid calls where the input is demonstrably insufficient or invalid.
 
-Create one concise, self-contained HTML report:
+Keep post-generation validation mandatory.
 
-`VATE_Application_Knowledge_Reuse_Diagnostic.html`
+Do not claim that preflight can prevent all model-output failures. Do not automatically insert unsupported assertions or weaken validation to improve acceptance rates.
 
-Include:
+Record actionable preflight rejection reasons separately from model-output rejections.
 
-### A. Current versus proposed processing
+## 4. Requirement mapping — reuse existing projection
 
-A simple architecture diagram showing the existing pipeline and recommended simplified pipeline.
+Improve `_requirement_for()` and relevant downstream mapping in `objectives.py`.
 
-### B. Knowledge reuse matrix
+- Resolve requirements using existing projection rule mappings and verified evidence associations.
+- Retain exact-text matching as a fallback.
+- Support legitimate many-to-many relationships.
+- Preserve supplied requirement IDs, authority and wording.
+- Preserve the distinction between deterministic and AI-proposed mappings.
+- Never fabricate mappings or silently promote proposed requirements to authoritative requirements.
 
-Stage | Current inputs | Available knowledge not reused | Recommended correction | Source references
+Ensure the resolved requirement context is available to generated cases and relevant downstream stages.
 
-### C. LLM efficiency
+## 5. Assisted detail and quality review
 
-Stage | Existing model calls and latency | Repeated processing | Optimization opportunity
+Enrich the existing `suggest()` and `review_case()` payloads where applicable with a compact summary of:
 
-Use actual recorded data where available. Mark unavailable measurements explicitly.
+- Relevant use case.
+- Verification objective.
+- Linked requirements.
+- Expected outcomes.
+- Supporting evidence.
 
-### D. Human intervention
+Do not change the existing deterministic detail path into an LLM-dependent path.
 
-Current mandatory confirmation points versus recommended human checkpoints.
+Do not introduce new quality-review calls.
 
-### E. Recommended changes
+The quality reviewer must distinguish insufficient supplied evidence from confirmed incorrect application behavior.
 
-For each proposed change, provide:
+## 6. Constraints
 
-- Confirmed problem.
-- Existing component to reuse.
-- Smallest effective correction.
-- Expected benefit.
-- Estimated implementation effort.
-- Verification approach.
+- No new agents.
+- No additional mandatory LLM stages.
+- No RAG, embeddings, vector database or new persistence architecture.
+- No major frontend changes.
+- No changes to final approval or publication policies.
+- No automatic confirmation of objectives during Package A.
+- No scenario consolidation redesign during Package A.
+- Preserve Unit, API and UI functionality.
+- Preserve existing approval decisions, historical evidence and source revisions.
+- Avoid reopening completed milestones.
 
-Separate essential Phase 1 corrections from future enhancements.
+Package B will separately address intelligent objective consolidation, redundant scenarios, human review simplification and readable requirement IDs.
 
-### F. Final recommendation
+## 7. Focused verification
 
-State whether the desired approach can be achieved through targeted changes to the existing architecture or requires a fundamental redesign.
+Use existing persisted Authentication and Task Board evidence and controlled model responses.
 
-## 5. Strict limits
+Verify:
 
-- Read-only investigation.
-- Record current branch and commit before analysis.
-- No application source changes.
-- No database changes.
-- No new LLM generation jobs.
-- No regression or browser testing.
-- No dependency installation.
-- No frontend builds.
-- No new agents, RAG, vector database or infrastructure proposals unless an unavoidable technical requirement is established.
-- Reuse existing Authentication and Task Board records.
-- Avoid repeating previous diagnostic investigations.
-- Do not fabricate performance measurements.
+1. Previous capability and use-case summaries are available in subsequent analysis payloads.
+2. Journey payloads contain relevant existing use-case context.
+3. Clearly insufficient or invalid input contexts are rejected before model invocation.
+4. Missing or ungrounded generated assertions remain rejected after invocation.
+5. Existing valid requirement mappings are reused downstream.
+6. Provided requirement authority and identifiers remain unchanged.
+7. Quality reviewer receives applicable requirement and use-case context.
+8. Existing authorization, fixture and registered-control restrictions remain intact.
 
-Target 15–20 minutes. If some findings remain unresolved, report them explicitly instead of extending the investigation indefinitely.
+Use focused deterministic tests only.
 
-Generate the HTML report and provide a short completion summary with actual elapsed time.
+No fresh Understand jobs, ten-run journey batches, full regression, dependency installation or unnecessary frontend builds.
 
-Stop and await review. Do not implement corrections.
+Measure payload sizes where relevant. Do not claim actual token or latency savings without real-model measurements.
+
+## 8. Completion
+
+Target 60–90 minutes as a planning budget. If a material architectural blocker appears, stop rather than expanding the task.
+
+Provide a concise completion summary containing:
+
+- Changes implemented.
+- Before/after context supplied to each affected agent.
+- Existing components reused.
+- Focused test results and durations.
+- Additional LLM calls introduced — expected zero mandatory calls.
+- Remaining limitations.
+- Actual elapsed time.
+- Files changed.
+- Git checkpoint.
+
+Commit the completed Package A changes and stop for review.
+
+Do not proceed to Package B or final qualification.
