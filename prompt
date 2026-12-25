@@ -1,144 +1,153 @@
-# VATE Phase 1 — Package A: Application Knowledge Reuse
+# VATE Phase 1 — Package A Functional Validation
 
 ## Objective
 
-Implement targeted knowledge reuse corrections identified in:
+Validate that Package A delivers the intended application knowledge reuse improvements using the actual office LLM and existing demonstration applications.
 
-`docs/reviews/current/VATE_Application_Knowledge_Reuse_Diagnostic.html`
+Package A checkpoint: `690865d`.
 
-Diagnostic baseline: `f84a1d3`.
+The 76 passing focused regression tests establish engineering verification. This activity must establish functional behavior through actual application outputs.
 
-Continue from the latest verified checkpoint. Inspect subsequent changes before editing.
+Do not implement corrections during this activity.
 
-The existing architecture already supports persistent, versioned and incremental application understanding. Correct downstream knowledge consumption rather than introducing a new architecture.
+## 1. Establish baseline
 
-## 1. Understand — reuse previously identified knowledge
+Record the running application commit, model configuration and relevant source revisions.
 
-Update the existing Behavior Analyst payload assembly in `discovery.py`.
+Reuse existing historical measurement evidence, including:
 
-- Provide a bounded summary of already-known capabilities and use cases from relevant previous analysis batches.
-- Encourage extending existing functional entities instead of creating equivalent proposals.
-- Preserve distinct conditions, outcomes and evidence.
-- Retain existing batch accounting, continuation, revision and consolidation safeguards.
+- Authentication Understand: 18 calls, 158,337 tokens.
+- M3.E journey measurement: 7/10 accepted, average 5,332 tokens per call.
 
-Do not add LLM calls or change the batch size without demonstrated necessity.
+Use these for comparison only where workloads and model settings are equivalent.
 
-## 2. Journey — reuse existing use-case context
+Preserve existing projects, approvals and historical measurements. Use isolated validation projects or safe copies.
 
-Update `journey()` in `objectives.py`.
+## 2. Functional validation experiments
 
-Reuse the use-case metadata already available through `grouped_journey_selection()` and `scenario_plan()`.
+### A1 — Application Understanding
 
-Include relevant:
+Use the Authentication demo application.
 
-- Actor.
-- Objective.
-- Preconditions.
-- Expected outcomes.
-- Main and alternative flow information.
-- Linked requirements and constraints.
-- Action ordering.
-- Assertion obligations.
+Perform one fresh Understand activity with the authorized office model.
 
-Keep the payload bounded and evidence-grounded.
+Verify that:
 
-Preserve the existing journey control resolver, approved fixture references and validation gates.
+- Subsequent analysis batches receive previously established capabilities and use-case context.
+- Equivalent functional entities are consolidated without losing evidence.
+- Successful and unsuccessful outcomes remain distinct.
+- Requirements are meaningfully associated with application behavior.
+- Eligible facts are fully accounted for.
 
-Do not ask the model to rediscover information already present in the application understanding.
+Record actual capabilities, use cases, requirements, duplicates, model calls, tokens and elapsed time.
 
-## 3. Journey preflight
+### A2 — Authentication UI journey
 
-Before making an Optimizer call, validate that the selected context contains sufficient supported controls, expected outcomes and assertion obligations.
+Generate one complete successful sign-in journey using the existing functional use case.
 
-Avoid calls where the input is demonstrably insufficient or invalid.
+Verify that:
 
-Keep post-generation validation mandatory.
+- The Optimizer receives persisted use-case knowledge.
+- Relevant controls and linked requirements are supplied.
+- Actions are correctly ordered.
+- The generated journey verifies meaningful expected outcomes, rather than only navigation or visibility.
+- Assertions are grounded in available evidence.
+- Approved fixture references and registered-control restrictions remain enforced.
+- Requirement and objective traceability are preserved.
 
-Do not claim that preflight can prevent all model-output failures. Do not automatically insert unsupported assertions or weaken validation to improve acceptance rates.
+Record the actual generated journey and its validation disposition.
 
-Record actionable preflight rejection reasons separately from model-output rejections.
+### A3 — Task Board UI journey
 
-## 4. Requirement mapping — reuse existing projection
+Reuse existing Task Board application understanding.
 
-Improve `_requirement_for()` and relevant downstream mapping in `objectives.py`.
+Select one representative functional use case and generate one complete journey.
 
-- Resolve requirements using existing projection rule mappings and verified evidence associations.
-- Retain exact-text matching as a fallback.
-- Support legitimate many-to-many relationships.
-- Preserve supplied requirement IDs, authority and wording.
-- Preserve the distinction between deterministic and AI-proposed mappings.
-- Never fabricate mappings or silently promote proposed requirements to authoritative requirements.
+Prefer a non-mutating flow to avoid creating additional fixture or authorization dependencies.
 
-Ensure the resolved requirement context is available to generated cases and relevant downstream stages.
+Verify the same knowledge reuse, assertion and traceability conditions as A2.
 
-## 5. Assisted detail and quality review
+Do not bypass security gates if prerequisites are unavailable.
 
-Enrich the existing `suggest()` and `review_case()` payloads where applicable with a compact summary of:
+### A4 — Quality review
 
-- Relevant use case.
-- Verification objective.
-- Linked requirements.
-- Expected outcomes.
-- Supporting evidence.
+Run the existing quality reviewer against one generated journey.
 
-Do not change the existing deterministic detail path into an LLM-dependent path.
+Verify that the reviewer receives the linked requirements, use-case context, expected outcomes and supporting evidence.
 
-Do not introduce new quality-review calls.
+Inspect whether the resulting findings are relevant, actionable and able to distinguish insufficient evidence from incorrect behavior.
 
-The quality reviewer must distinguish insufficient supplied evidence from confirmed incorrect application behavior.
+### A5 — Preflight validation
 
-## 6. Constraints
+Using an isolated demo context, submit one demonstrably insufficient journey request.
 
-- No new agents.
-- No additional mandatory LLM stages.
-- No RAG, embeddings, vector database or new persistence architecture.
-- No major frontend changes.
-- No changes to final approval or publication policies.
-- No automatic confirmation of objectives during Package A.
-- No scenario consolidation redesign during Package A.
-- Preserve Unit, API and UI functionality.
-- Preserve existing approval decisions, historical evidence and source revisions.
-- Avoid reopening completed milestones.
+Verify that:
 
-Package B will separately address intelligent objective consolidation, redundant scenarios, human review simplification and readable requirement IDs.
+- The request is rejected before invoking the LLM.
+- An actionable reason is recorded.
+- `model_called: false` is recorded.
+- No model tokens are consumed for the rejected generation request.
+- No invalid case or approval record is created.
 
-## 7. Focused verification
+## 3. Measurement
 
-Use existing persisted Authentication and Task Board evidence and controlled model responses.
+For every real-model experiment, record:
 
-Verify:
+- Model identifier and configuration.
+- Model calls and retries.
+- Provider-reported tokens.
+- Stage elapsed time.
+- Validation outcome.
+- Rejection reasons.
+- Relevant context supplied to the model.
+- Actual generated output.
 
-1. Previous capability and use-case summaries are available in subsequent analysis payloads.
-2. Journey payloads contain relevant existing use-case context.
-3. Clearly insufficient or invalid input contexts are rejected before model invocation.
-4. Missing or ungrounded generated assertions remain rejected after invocation.
-5. Existing valid requirement mappings are reused downstream.
-6. Provided requirement authority and identifiers remain unchanged.
-7. Quality reviewer receives applicable requirement and use-case context.
-8. Existing authorization, fixture and registered-control restrictions remain intact.
+Distinguish genuinely improved results from observations that are not directly comparable with historical baselines.
 
-Use focused deterministic tests only.
+Do not claim statistical reliability or consistent performance improvement from this small sample.
 
-No fresh Understand jobs, ten-run journey batches, full regression, dependency installation or unnecessary frontend builds.
+## 4. Deliverable
 
-Measure payload sizes where relevant. Do not claim actual token or latency savings without real-model measurements.
+Create one concise HTML report:
 
-## 8. Completion
+`VATE_Package_A_Functional_Validation.html`
 
-Target 60–90 minutes as a planning budget. If a material architectural blocker appears, stop rather than expanding the task.
+Include:
 
-Provide a concise completion summary containing:
+1. Baseline and model configuration.
+2. A1–A5 results with PASS / FAIL / BLOCKED.
+3. Actual capability, use-case and requirement output.
+4. Generated Authentication and Task Board journeys.
+5. Evidence of knowledge reuse.
+6. Requirement traceability and assertion assessment.
+7. LLM call, token and duration measurements.
+8. Before/after comparison where valid.
+9. Representative application screenshots.
+10. Outstanding defects and recommendation for Package B.
 
-- Changes implemented.
-- Before/after context supplied to each affected agent.
-- Existing components reused.
-- Focused test results and durations.
-- Additional LLM calls introduced — expected zero mandatory calls.
-- Remaining limitations.
-- Actual elapsed time.
-- Files changed.
-- Git checkpoint.
+## 5. Execution limits
 
-Commit the completed Package A changes and stop for review.
+- No source code changes.
+- No full regression suite.
+- No frontend rebuild unless strictly necessary to run the committed candidate.
+- No new infrastructure or dependencies.
+- No changes to existing approved project records.
+- No repeated model runs until a successful result appears.
+- No ten-run qualification batch at this stage.
+- Report gateway or environment failures explicitly.
 
-Do not proceed to Package B or final qualification.
+Target 20–40 minutes, subject to office model availability.
+
+Stop after the planned experiments. Do not expand the investigation or implement corrections.
+
+## 6. Final verdict
+
+Report one of:
+
+- PASS — Package A knowledge reuse demonstrated; proceed to Package B.
+- HOLD — Functional deficiencies require targeted correction.
+- BLOCKED — Office model or environment prevented meaningful validation.
+
+A PASS applies only to this limited Package A functional validation, not overall product qualification.
+
+Await review before starting Package B.
