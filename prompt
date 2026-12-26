@@ -1,70 +1,31 @@
-# OPBS — Server-Side Benchmark Validation
+# OPBS — Server Deployment Preparation
 
-Preserve the existing application checkpoint f10f9dc and all previous laptop benchmark evidence.
+Preserve checkpoint f10f9dc and all existing benchmark results.
 
-The objective is to determine whether the previously observed request drops, latency degradation, log delivery failures and native OTEL application overhead are influenced by the laptop/WSL environment or by the application and logging implementation.
+The current local system cannot connect to the office server. Do not attempt remote connectivity, SSH or server deployment.
 
-Do not redesign the application or introduce new features.
+Prepare a self-contained, portable OPBS deployment package for subsequent execution on a Linux server.
 
-1. Deploy the existing OPBS application on the available Linux server.
-2. Verify server resources, Docker configuration, available disk space, existing workloads and resource contention. Do not disrupt other applications.
-3. Repeat the previous 80-run benchmark with identical configuration:
-   - M0, M1, M2 and M3.
-   - 5, 25, 50 and 100 requests/second.
-   - 50 records/request.
-   - 60-second warm-up.
-   - 300-second measurement.
-   - Five repetitions per condition.
-   - Same application CPU and memory limits.
-   - Same mock workload, payload and logging configurations.
-   - Randomized execution blocks.
-4. Capture all existing application, infrastructure and logging integrity metrics.
-5. Specifically capture mode-wise:
-   - Scheduled requests.
-   - Dispatched requests.
-   - Dropped arrivals.
-   - Successful requests.
-   - Failed requests and timeouts.
-   - Generated, delivered and missing logs.
-   - CPU throttling.
-   - Load generator utilization.
-   - Host resource contention.
-   - Collector and Elasticsearch export failures.
+Include:
 
-Distinguish request arrivals that were never dispatched from requests that failed after dispatch.
+- Complete current application source code.
+- Docker Compose configurations and pinned dependencies.
+- Linux setup and startup scripts.
+- Existing laptop benchmark results, raw evidence and comparative plots.
+- Saved configuration for reproducing the completed 80-run experiment.
+- Server resource and environment readiness checks.
+- Instructions for offline deployment, including required Docker images and dependencies.
+- A single SERVER_BENCHMARK_PROMPT.md for OMP or OpenCode to execute the identical experiment on the server and compare results against the laptop baseline.
+- Known limitations and pending issues.
 
-Investigate the actual bottleneck using collected evidence. Do not assume that the target application, load generator or logging infrastructure is responsible without verification.
+Ensure existing results remain accessible after deployment.
 
-Compare the server results against the previous laptop results.
+Do not change the benchmark methodology, application functionality or measurement calculations.
 
-Generate comparative tables and plots for:
+Verify package completeness and portability as far as possible locally.
 
-- Application CPU-seconds per 1,000 successful requests.
-- Application memory.
-- Total attributable system CPU.
-- P95 and P99 latency.
-- Offered versus achieved throughput.
-- Request drops and failures.
-- Log delivery completeness.
-- Valid versus invalid repetitions.
+Create OPBS_Server_Validation_Pack.zip with a SHA256 checksum.
 
-Compare logging modes within each environment first. Clearly identify hardware and environment differences before making cross-environment comparisons.
+Clearly document anything that requires internet access, corporate authorization or server-side verification.
 
-Independently recompute all calculations from persisted raw evidence.
-
-Preserve all failed attempts, invalid runs and their reasons.
-
-At completion, answer:
-
-1. Did moving to the server reduce request drops?
-2. Did moving to the server eliminate or reduce log delivery failures?
-3. Does native OTEL still introduce significant application CPU and memory overhead?
-4. Does OTEL experience performance degradation earlier than Filebeat?
-5. What is the actual bottleneck at higher workloads?
-6. Which findings are conclusive and which remain inconclusive?
-
-Proceed autonomously after verifying environment readiness and authorization. Stop workload escalation if it threatens shared server stability.
-
-Do not make production capacity claims based solely on this reference application.
-
-Deliver a consolidated report, comparative plots and raw evidence. Do not stop after generating a plan.
+Do not claim server validation has been completed.
