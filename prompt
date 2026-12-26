@@ -1,24 +1,260 @@
-The root-cause analysis is sufficient. Stop further
-investigation and proceed directly with implementation.
+Continue VATE V6 development from checkpoint a808c54
+(Package A.1).
 
-1. Implement the six identified corrections using the
-   exact code locations already established.
-2. Preserve all existing security, evidence-grounding
-   and final approval gates.
-3. Add or update only the relevant deterministic tests.
-4. Run the focused tests, not the full regression suite.
-5. Perform the single planned Authentication journey
-   revalidation using existing persisted understanding.
-   Do not repeat Understand or recreate the project.
-6. Commit the changes and provide a concise summary of
-   results, remaining issues and actual measurements.
+Package A and A.1 are accepted engineering checkpoints.
+Do not repeat their investigation or validation.
 
-No additional architecture studies, comprehensive HTML
-reports, screenshots or unrelated refactoring.
+PRIMARY OBJECTIVE
 
-Target completion: next 30–45 minutes.
-If a correction requires substantial redesign, report
-it separately rather than expanding the scope.
+Transform the existing workflow into an intelligent,
+efficient test engineering process where AI performs
+routine analysis, consolidation, generation and quality
+correction, and humans handle genuine exceptions and
+final sign-off.
 
-Continue without intermediate approvals.
-Stop before Package B.
+Implement the following six outcomes.
+
+B1. INTELLIGENT SEMANTIC CONSOLIDATION
+
+Use persisted application understanding and existing
+LLM capabilities to consolidate semantically equivalent
+requirements, rules, use cases and verification objectives.
+
+- Identify equivalent behavior expressed differently.
+- Associate supporting rules with relevant requirements.
+- Consolidate complementary objectives into meaningful
+  test scenarios.
+- Preserve distinct positive, negative, boundary and
+  alternative behaviors.
+- Preserve original evidence, identifiers, provenance
+  and requirement relationships.
+- Never silently delete source records or merge
+  contradictory behaviors.
+- AI-proposed requirements must remain distinguishable
+  from authoritative supplied requirements.
+
+Use deterministic candidate grouping followed by bounded
+LLM reasoning where semantic judgment is necessary.
+Prefer existing model calls over additional calls.
+
+B2. MEANINGFUL SCENARIO GENERATION
+
+Generate scenarios based on application behavior and
+verification intent, not merely discovered technical
+elements.
+
+For example:
+- Enter Username
+- Enter Password
+- Activate Sign in
+
+These normally belong within a login journey rather
+than three independently reviewed test objectives.
+
+Retain independent interaction tests when they verify
+distinct, evidence-supported behavior.
+
+Ensure balanced Unit, API and UI coverage.
+
+Consolidating UI objectives must not eliminate independent
+Unit or API verification obligations.
+
+Generate both individual tests and meaningful end-to-end
+journeys where appropriate.
+
+B3. MINIMAL HUMAN INTERVENTION
+
+Remove routine intermediate confirmation requirements
+for sufficiently grounded objectives.
+
+AI should automatically:
+- Resolve equivalent objectives.
+- Group related behavior.
+- Associate supporting evidence.
+- Generate eligible scenario and test-case drafts.
+- Resolve routine generation decisions.
+
+Human intervention should be required only for:
+- Conflicting evidence.
+- Unknown or ambiguous expected behavior.
+- Unresolved critical quality findings.
+- Decisions requiring explicit authorization.
+- Final scenario/test-case sign-off.
+
+Do not confuse AI-resolved status with human approval.
+
+Preserve existing security, evidence, credential, fixture,
+publication and execution authorization gates.
+
+B4. AUTOMATED QUALITY IMPROVEMENT
+
+Use the existing Optimizer and Reviewer effectively.
+
+Generated tests must verify meaningful expected behavior,
+not merely navigation or generic element visibility.
+
+Address the known examples:
+- Authentication: verify the expected authenticated
+  state and display name when supported by evidence.
+- Task Board: verify that the newly created task actually
+  appears, not merely that the task-list container exists.
+
+Distinguish UI verification from independent API and
+Unit obligations.
+
+For actionable, evidence-supported reviewer findings,
+allow at most one targeted automatic correction per
+affected journey or case.
+
+Revalidate corrected operations and assertions using
+existing deterministic validators.
+
+Do not invent missing expectations or weaken assertion
+grounding to obtain acceptance.
+
+If a correction cannot be validated, surface the specific
+unresolved finding for human review.
+
+Do not silently approve or publish corrected cases.
+
+B5. LLM EFFICIENCY
+
+Reuse the existing knowledge projection, use-case
+metadata, requirement relationships and evidence.
+
+- Avoid repeated application understanding.
+- Use compact, relevant context.
+- Group related objectives before model invocation.
+- Avoid individual LLM calls for routine deterministic
+  operations.
+- Correct avoidable Reviewer schema/response-length
+  failures identified during Package A.1.
+- Avoid repeated reasoning about already-known behavior.
+- Prevent invalid requests before LLM invocation.
+- Bound retries and automatic corrections.
+
+No new mandatory LLM stages, agents, RAG systems,
+vector databases or infrastructure.
+
+Persist actual model calls, attempts, tokens, durations
+and final dispositions using existing telemetry.
+
+Do not claim efficiency improvements without comparable
+measurements.
+
+B6. SIMPLIFIED USER EXPERIENCE
+
+Keep the existing application structure and design system.
+
+Make the scenario workflow understandable:
+
+Application Understanding
+    -> Generate Scenarios and Test Cases
+    -> Review and Sign Off
+    -> Publish Approved Tests
+
+Show meaningful scenario groups rather than excessive
+technical interaction objectives.
+
+Provide clearly distinguishable states for:
+- Ready for review.
+- Requires human input.
+- Quality issue unresolved.
+- Approved.
+- Covered by another scenario.
+
+Support bulk final approval of eligible cases.
+
+Keep detailed technical evidence accessible without
+making it the primary review experience.
+
+Restore stable, readable requirement display identifiers
+while preserving underlying identities and provided IDs.
+
+Ensure stale persisted projections do not cause outdated
+use cases or incorrect aliases to remain visible.
+
+IMPLEMENTATION CONSTRAINTS
+
+- Reuse existing components and contracts.
+- No fundamental redesign.
+- No unrelated refactoring.
+- No unnecessary initial investigation report.
+- Start implementation once the relevant code paths
+  are understood.
+- Preserve existing approved records and history.
+- Do not add mandatory human approval checkpoints.
+- Do not change unrelated execution architecture.
+- Maintain backward compatibility where applicable.
+
+VALIDATION
+
+Use existing Authentication and Task Board applications.
+
+Reuse persisted understanding wherever possible.
+
+Run focused deterministic tests covering:
+1. Semantic equivalence and distinct behavior preservation.
+2. Supporting-rule and requirement association.
+3. Interaction-to-journey consolidation.
+4. Automatic progression without routine confirmation.
+5. Meaningful assertions and bounded quality correction.
+6. Unit, API and UI coverage preservation.
+7. Approval, evidence and security invariants.
+8. Stable identifiers and projection refresh.
+
+Perform a limited integrated live-model validation:
+- One Authentication journey.
+- One Task Board journey.
+- Demonstrate generation across Unit, API and UI.
+- Demonstrate final review without mandatory intermediate
+  objective confirmations.
+
+Capture actual generated cases, assertions, model calls,
+tokens, retries, elapsed time and human interventions.
+
+No repeat-until-success experiments.
+
+Run one frontend build and focused UI verification if
+frontend code is changed.
+
+Do not run the complete regression suite yet.
+
+ACCEPTANCE CRITERIA
+
+Package B is complete when:
+
+1. Persisted understanding is reused without unnecessary
+   re-analysis.
+2. Equivalent objectives are consolidated with provenance.
+3. Distinct verification obligations remain preserved.
+4. Routine objective confirmation is no longer mandatory.
+5. Generated Authentication and Task Board journeys
+   verify meaningful functional outcomes.
+6. Automatically corrected cases pass existing validators,
+   or unresolved findings are explicitly surfaced.
+7. Unit, API and UI test generation remains functional.
+8. Human final approval remains mandatory.
+9. Model processing is bounded and measurable.
+10. Focused regression tests pass.
+
+DELIVERABLE
+
+Commit the implementation and provide a concise summary:
+- B1-B6 implementation and acceptance status.
+- Actual before/after workflow differences.
+- Example consolidated scenarios and generated cases.
+- Number of required human interventions.
+- LLM usage and timing measurements.
+- Tests passed/failed.
+- Remaining issues and Git checkpoint.
+
+Do not create a comprehensive HTML report.
+Do not proceed into unrelated development.
+
+Provide brief progress updates after each major outcome.
+
+Continue without intermediate approvals unless genuinely
+blocked by a decision requiring human authorization.
+
+Stop at the Package B checkpoint for review.
