@@ -1,31 +1,24 @@
-# OPBS — Server Deployment Preparation
+The root-cause analysis is sufficient. Stop further
+investigation and proceed directly with implementation.
 
-Preserve checkpoint f10f9dc and all existing benchmark results.
+1. Implement the six identified corrections using the
+   exact code locations already established.
+2. Preserve all existing security, evidence-grounding
+   and final approval gates.
+3. Add or update only the relevant deterministic tests.
+4. Run the focused tests, not the full regression suite.
+5. Perform the single planned Authentication journey
+   revalidation using existing persisted understanding.
+   Do not repeat Understand or recreate the project.
+6. Commit the changes and provide a concise summary of
+   results, remaining issues and actual measurements.
 
-The current local system cannot connect to the office server. Do not attempt remote connectivity, SSH or server deployment.
+No additional architecture studies, comprehensive HTML
+reports, screenshots or unrelated refactoring.
 
-Prepare a self-contained, portable OPBS deployment package for subsequent execution on a Linux server.
+Target completion: next 30–45 minutes.
+If a correction requires substantial redesign, report
+it separately rather than expanding the scope.
 
-Include:
-
-- Complete current application source code.
-- Docker Compose configurations and pinned dependencies.
-- Linux setup and startup scripts.
-- Existing laptop benchmark results, raw evidence and comparative plots.
-- Saved configuration for reproducing the completed 80-run experiment.
-- Server resource and environment readiness checks.
-- Instructions for offline deployment, including required Docker images and dependencies.
-- A single SERVER_BENCHMARK_PROMPT.md for OMP or OpenCode to execute the identical experiment on the server and compare results against the laptop baseline.
-- Known limitations and pending issues.
-
-Ensure existing results remain accessible after deployment.
-
-Do not change the benchmark methodology, application functionality or measurement calculations.
-
-Verify package completeness and portability as far as possible locally.
-
-Create OPBS_Server_Validation_Pack.zip with a SHA256 checksum.
-
-Clearly document anything that requires internet access, corporate authorization or server-side verification.
-
-Do not claim server validation has been completed.
+Continue without intermediate approvals.
+Stop before Package B.
