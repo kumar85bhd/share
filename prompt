@@ -1,45 +1,278 @@
-Create a reusable Linux client onboarding and functional validation package for the existing Central Artifact Hub Nexus deployment on Server 59 (107.116.208.59).
+# Central Artifact Hub — WP03: Pulp Local Deployment and Functional POC
 
-The client server may or may not have internet access. Our immediate objective is to establish that Docker, npm and Python installations use Nexus, regardless of the client's own internet connectivity.
+## 1. Background
 
-Reuse all existing implementation, configuration scripts, endpoints and verified public CA certificate.
+The Central Artifact Hub project evaluates Nexus Repository Community Edition and Pulp as centralized artifact repository solutions for Docker, npm and Python/PyPI.
 
-Provide a single entry-point script with four modes: check, setup, validate and rollback.
+Current status:
+- Nexus local WSL2 functional POC completed with documented limitations.
+- Nexus deployed on office Server 59.
+- Nexus office client onboarding and functional validation are progressing independently.
+- Pulp evaluation was previously deferred and is now approved to resume locally.
 
-**Check and setup:**
-- Check Server 59 connectivity on the required ports, TLS trust and client prerequisites.
-- Detect existing Docker, npm and pip configurations, including alternative registries and indexes.
-- Back up existing configurations.
-- Apply approved, persistent Nexus client configurations so normal installation commands use Nexus wherever supported.
-- Handle Docker Hub mirror configuration and explicit Nexus image references separately. Identify any daemon restart or system-level approval required.
-- Provide idempotent setup and exact configuration rollback.
+The objective is to establish a stable, working Pulp deployment and reach a functional POC checkpoint comparable to Nexus before considering office deployment.
 
-**Functional validation across Docker, npm and Python:**
-- Install an existing cached artifact.
-- Install a new, previously uncached artifact.
-- Install a newer version of an existing artifact.
-- Install an older version of the same artifact.
-- Repeat using clean client caches.
-- Validate packages with transitive dependencies and Docker image layers.
-- Validate allowed and restricted packages and versions against preconfigured Nexus policies.
-- Verify the actual download source, including dependencies, and identify any direct upstream access or fallback.
-- Demonstrate normal installation commands after configuration.
+Review the existing repository, WP03 plan, WORK_STATE.md, DECISION_LOG.md, acceptance inventory and previous evidence. Reuse existing implementation wherever possible.
 
-Use small packages and lightweight Docker images. Coordinate cached/uncached test selections with Server 59 inventory and correlate client results with Nexus access logs, upstream request evidence and cached components. Do not mistake client-side caching for Nexus caching.
+## 2. Controlled shutdown of local Nexus
 
-**Deliverables:**
-- One portable client setup and validation ZIP.
-- Simple README with exact execution commands.
-- Automatically generated HTML report, CSV results and sanitized logs.
-- Clear PASS, FAIL, BLOCKED and NOT_RUN results with evidence.
-- Concise instructions for collecting the corresponding Server 59 evidence.
+Before deploying Pulp, release local resources consumed by Nexus.
 
-Do not assume the client has internet access or attempt to download prerequisite tools automatically from public repositories. Report missing prerequisites clearly.
+- Confirm that the target environment is the local laptop/WSL2, not office Server 59.
+- Identify project-owned Nexus containers, networks, volumes and deployment configuration.
+- Record current CPU, RAM, disk usage and container status.
+- Gracefully stop local Nexus containers.
+- Preserve Nexus database, persistent volumes, cached artifacts, certificates, configurations, deployment scripts and test evidence.
+- Retain Docker images for future restart unless disk space requires a separately approved cleanup.
+- Document exact restart and recovery commands.
+- Measure available resources after shutdown.
 
-Persistent configuration changes, system certificate trust changes and Docker daemon restarts must be explicitly approved. Do not disable TLS verification, remove existing Docker images, expose credentials or disrupt existing workloads.
+Do not delete Nexus persistent data or execute global Docker system prune, volume prune or image prune.
 
-Network-level internet bypass prevention and actual upstream outage qualification can be deferred until the appropriate secured environment is available.
+Do not stop or modify OPBS, ELK or any unrelated workloads.
 
-Do not redeploy Nexus, start Pulp, introduce new infrastructure or perform exhaustive acceptance testing.
+Do not access, stop, modify or redeploy Nexus on office Server 59. Its client validation activity must continue independently.
 
-Prepare and lightly verify the package locally. I will manually transfer it to the client server, execute the scripts and share the generated report.
+## 3. Pulp deployment and stabilization
+
+Deploy Pulp within the existing local WSL2 environment.
+
+- Review the existing WP03 implementation before making changes.
+- Verify compatible versions of Pulp core, container, npm and Python plugins against official documentation.
+- Use supported installation methods and native capabilities.
+- Pin compatible component versions.
+- Use dedicated project-owned containers, networks, ports and persistent volumes.
+- Configure necessary database, workers, content services and supporting components.
+- Configure secure repository access and TLS.
+- Establish administrative access.
+- Identify and enable the available native administrative web interface, if supported.
+- Verify application health and plugin availability.
+- Resolve installation, dependency, startup, compatibility and configuration issues.
+- Verify service restart and persistent data retention.
+
+Keep the deployment lightweight and suitable for the available local resources.
+
+Do not develop a custom administrative dashboard.
+
+## 4. Repository configuration
+
+Establish repositories or distributions for:
+
+1. Docker Hub/container images.
+2. npm packages.
+3. Python/PyPI packages.
+
+For each ecosystem:
+
+- Configure upstream connectivity.
+- Establish on-demand retrieval and persistent caching where natively supported.
+- Provide the correct client access endpoint.
+- Establish package inventory visibility through native UI, API or CLI.
+- Identify available package filtering, version restrictions and access-control mechanisms.
+
+Explicitly distinguish:
+
+- Transparent pull-through caching.
+- On-demand content synchronization.
+- Pre-synchronized repositories.
+- Hosted repositories.
+
+Do not treat these mechanisms as equivalent.
+
+Do not synchronize entire public repositories or download large collections of packages.
+
+Pulp container and npm pull-through caching maturity must be verified for the selected plugin versions. Clearly document technology-preview and unsupported functionality.
+
+## 5. Focused functional validation
+
+Perform the following practical validations using the same principles as the Nexus local POC.
+
+| ID | Validation |
+|---|---|
+| P01 | Stable deployment and health checks |
+| P02 | Administrative access and repository inventory visibility |
+| P03 | Docker, npm and PyPI upstream connectivity |
+| P04 | Actual first-time artifact retrieval through Pulp |
+| P05 | Subsequent retrieval from the central cache |
+| P06 | Cache reuse from clean independent clients |
+| P07 | Retrieval of a previously uncached package or image |
+| P08 | Retrieval and caching of a newer version |
+| P09 | Retrieval of an older version of the same artifact |
+| P10 | Package dependencies and Docker image layer retrieval |
+| P11 | Allowed and restricted package validation |
+| P12 | Version-specific restriction validation |
+| P13 | Previously cached artifact restriction or revocation |
+| P14 | Repeatable client configuration and rollback |
+| P15 | Restart and cached data persistence |
+| P16 | Storage and memory utilization |
+| P17 | Actual download source verification |
+
+Validate the applicable scenarios across all three ecosystems.
+
+Use actual commands such as npm install, pip install and docker pull rather than relying only on HTTP metadata or manifest responses.
+
+Use small packages and lightweight Docker images such as hello-world or BusyBox where suitable.
+
+For cache validation:
+
+- Confirm whether the artifact was already present in Pulp.
+- Record relevant upstream requests.
+- Use fresh client caches or independent client environments.
+- Distinguish local client-cache hits from Pulp repository-cache hits.
+- Verify artifact versions, checksums and image digests where applicable.
+- Confirm that transitive dependencies are also retrieved through Pulp.
+
+Where safely possible, demonstrate simulated upstream unavailability. Do not classify a simulated outage as actual network-level outage qualification.
+
+## 6. Package governance
+
+Establish what Pulp supports natively regarding:
+
+- Package allowlists.
+- Package blocklists.
+- Version-specific restrictions.
+- Docker image and tag restrictions.
+- User and repository permissions.
+- Restricting previously cached artifacts.
+- Retaining older approved versions.
+
+Demonstrate supported capabilities with small positive and negative tests.
+
+Document unsupported functionality, technology-preview limitations and configuration complexity.
+
+Do not implement custom governance services or security workarounds merely to obtain passing results.
+
+## 7. Client configuration readiness
+
+Prepare reusable client configuration scripts and instructions similar to the Nexus approach.
+
+Support four operations:
+
+- check
+- setup
+- validate
+- rollback
+
+Cover:
+
+- npm registry configuration.
+- Python/pip index configuration.
+- Docker registry configuration.
+- Certificate trust.
+- Existing configuration backup and restoration.
+- Actual package and image installation.
+- Sanitized result collection.
+
+Distinguish explicit Docker registry references from transparent Docker Hub mirror configuration.
+
+Do not perform actual office client deployment during this work package.
+
+## 8. Resource management and safety
+
+The development environment is a shared office laptop with limited RAM and existing Docker workloads.
+
+- Check available CPU, RAM, disk space and ports before deployment.
+- Record resource consumption during and after Pulp startup.
+- Avoid unnecessary parallel services and oversized downloads.
+- Prevent resource exhaustion.
+- Preserve unrelated workloads.
+- Do not modify shared Docker daemon settings without approval.
+- Do not alter host firewall, DNS, hosts files or global certificate trust without approval.
+- Never disable TLS verification.
+- Do not expose credentials, private keys or tokens in configuration packages, reports or logs.
+- If isolation or resource limitations prevent a test, report it as BLOCKED.
+
+Do not deactivate or bypass corporate security controls.
+
+## 9. Testing and reporting discipline
+
+Keep development and testing focused.
+
+- Resolve the specific installation or functional issue first.
+- Execute only relevant focused tests after each correction.
+- Avoid repeatedly executing the complete acceptance suite.
+- Reuse existing acceptance criteria and evidence collection mechanisms.
+- Preserve previous Nexus test results.
+- Update existing Pulp acceptance records only when supported by actual evidence.
+
+Use the following result classifications:
+
+- PASS — demonstrated with valid evidence.
+- FAIL — executed but did not meet the expected outcome.
+- BLOCKED — environmental or authorization limitation.
+- UNSUPPORTED — capability not provided by the evaluated native implementation.
+- NOT_RUN — not executed.
+
+Do not artificially inflate acceptance results.
+
+## 10. Deliverables
+
+Provide:
+
+1. Working, reproducible local Pulp deployment.
+2. Pulp deployment and shutdown/restart scripts.
+3. PULP_QUICK_START.md.
+4. PULP_CLIENT_SETUP.md.
+5. PULP_ADMIN_GUIDE.md.
+6. PULP_STATUS.html.
+7. Sanitized functional test evidence.
+8. Updated acceptance results and evidence index.
+9. Updated WORK_STATE.md and DECISION_LOG.md.
+10. Local Nexus recovery instructions.
+11. Concise resource utilization report.
+12. Office deployment readiness assessment.
+
+The HTML status report should contain:
+
+- Pulp architecture and connected components.
+- Installed versions and plugin maturity.
+- Administrative access URL.
+- Docker, npm and Python repository endpoints.
+- Functional result comparison across ecosystems.
+- Cache-hit and cache-miss evidence.
+- Package governance results.
+- CPU, RAM and storage usage.
+- Known limitations and unresolved issues.
+- Exact manual demonstration steps.
+
+## 11. Nexus versus Pulp comparison
+
+Prepare a preliminary evidence-based comparison using the existing Nexus local POC results and the new Pulp local POC results.
+
+Compare:
+
+- Installation complexity.
+- Administrative interface.
+- Docker, npm and Python support.
+- Transparent on-demand caching.
+- New and old version management.
+- Package and version restrictions.
+- Cached artifact revocation.
+- Client configuration complexity.
+- Resource usage.
+- Operational maintenance.
+- Functional maturity and limitations.
+
+Clearly separate observed results from documented capabilities and unverified expectations.
+
+Do not make a final product selection yet.
+
+## 12. Completion and stop point
+
+Complete the local Pulp setup, resolve practical deployment and configuration issues, and establish the focused functional POC.
+
+Defer the following:
+
+- Actual office Pulp deployment.
+- Office client-server validation.
+- Full enterprise security qualification.
+- Network-level isolation and direct internet bypass prevention.
+- Production scalability and load testing.
+- Complete 48-case acceptance execution.
+- Additional repository ecosystems beyond Docker, npm and Python.
+
+Save the work in the existing repository and maintain a recoverable local checkpoint. Do not push changes remotely without approval.
+
+Stop at the stable local Pulp functional POC checkpoint and present the consolidated status report for review.
+
+The objective is a practical, reproducible alternative to Nexus, not an exhaustive enterprise qualification on the laptop.
