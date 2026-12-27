@@ -1,32 +1,45 @@
-OMP independently produced its expected behavior inventory:
+Perform a focused, independent assessment of the current
+Authentication UAT project: omp-uat-e1-auth-req.
 
-docs/reviews/current/uat-inventories-omp.md
+Baseline: Package B, commit 638e54f.
 
-Compare it with your frozen expected behavior inventory.
-
-Produce one consolidated, source-grounded coverage
-baseline for Authentication and Task Board.
-
-Preserve genuinely distinct verification obligations.
-Remove semantic duplicates and reconcile differences
-in granularity.
-
-Pay particular attention to Unit coverage, token
-validation, UI functional behavior and boundary cases.
-
-Each obligation must have a unique ID, applicable layer,
-expected outcome and source evidence reference.
-
-Preserve both original inventories for independent
-review.
-
-Save the consolidated inventory under
+Compare the persisted UAT results against the frozen
+coverage baseline:
 docs/reviews/current/uat-expected-inventory.md
 
-Do not modify application code, projects or requirements.
-Do not initiate LLM generation jobs or regression tests.
+Investigate:
 
-Target: 5–10 minutes.
+1. Application understanding and requirement consolidation.
+2. Objective identification, duplicates and remaining
+   manual confirmations.
+3. Unit, API and UI coverage against expected obligations.
+4. Why journey generation produced only one test case.
+5. Why the generated case checks "Welcome" instead of
+   the required authenticated user's display name.
+6. Why automatic quality correction was unsuccessful.
+7. Why an approved case fails publication with
+   "Approval no longer valid".
+8. Whether unresolved major quality findings can be
+   approved and published.
+9. Actual LLM calls, tokens, retries and elapsed time.
+10. Status, count and layer-filtering inconsistencies.
 
-Provide only the reconciled counts, important differences
-and any unresolved disagreements.
+Distinguish confirmed defects from suspected issues and
+functionality not yet tested.
+
+Provide:
+- Finding and severity.
+- Expected versus actual behavior.
+- Evidence and exact root cause, where established.
+- Smallest effective correction.
+- Coverage scorecard.
+
+Use existing persisted records and relevant source code.
+
+Do not modify code or project records.
+Do not repeat generation or application understanding.
+Do not run full regression tests.
+Do not create elaborate reports.
+
+Target: 15–20 minutes.
+Stop after providing the assessment.
