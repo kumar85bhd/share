@@ -1,294 +1,32 @@
-Act as an independent Test Architect and QA Lead for
-VATE V6.
+OMP independently produced its expected behavior inventory:
 
-Baseline: Package B checkpoint 638e54f.
+docs/reviews/current/uat-inventories-omp.md
 
-OBJECTIVE
+Compare it with your frozen expected behavior inventory.
 
-Validate whether VATE is now functioning as an intelligent,
-efficient and user-friendly test engineering platform
-across Unit, API and UI testing.
+Produce one consolidated, source-grounded coverage
+baseline for Authentication and Task Board.
 
-The user will independently perform manual UAT through
-the Control Center and provide usability feedback.
+Preserve genuinely distinct verification obligations.
+Remove semantic duplicates and reconcile differences
+in granularity.
 
-Your responsibility is technical validation, independent
-coverage assessment and measurement integrity.
+Pay particular attention to Unit coverage, token
+validation, UI functional behavior and boundary cases.
 
-This is a validation exercise, not an implementation task.
+Each obligation must have a unique ID, applicable layer,
+expected outcome and source evidence reference.
 
-1. PREPARE THE UAT ENVIRONMENT
+Preserve both original inventories for independent
+review.
 
-- Verify the repository checkpoint and running application
-  version match 638e54f.
-- Ensure the latest backend and frontend are being served.
-- Verify existing LLM configuration and connectivity.
-- Provide the Control Center URL and concise instructions
-  for starting user validation.
-- Preserve existing projects, approved cases and history.
-- Use isolated validation projects.
-- Do not automatically trigger scenario generation.
+Save the consolidated inventory under
+docs/reviews/current/uat-expected-inventory.md
 
-2. ESTABLISH INDEPENDENT EXPECTED COVERAGE
+Do not modify application code, projects or requirements.
+Do not initiate LLM generation jobs or regression tests.
 
-Review the application source code and supplied requirements
-independently of VATE's generated outputs.
+Target: 5–10 minutes.
 
-Applications:
-- Authentication demo.
-- Task Board demo.
-
-For each application, establish an expected behavior inventory:
-
-- Capability.
-- Use case.
-- Business rule.
-- Verification objective.
-- Applicable test layer: Unit, API or UI.
-- Positive, negative, boundary or alternative behavior.
-- Expected functional outcome.
-- Requirement reference, where available.
-- Source evidence.
-
-Do not derive this inventory from VATE's existing generated
-scenarios or application understanding.
-
-Freeze this inventory before evaluating generated results.
-
-Avoid artificial test obligations where a layer is not
-applicable.
-
-3. VALIDATION EXPERIMENTS
-
-E1: Authentication — requirements-driven discovery.
-
-Use a fresh isolated project with available requirements.
-
-E2: Task Board — code-driven discovery.
-
-Use a fresh isolated project without supplied requirements.
-
-Verify that optional requirements do not prevent meaningful
-test generation.
-
-The user will initiate the normal workflow through the UI.
-
-Do not independently duplicate the user's LLM generation jobs.
-Monitor and assess their persisted results.
-
-4. APPLICATION UNDERSTANDING ASSESSMENT
-
-Evaluate whether VATE correctly identifies:
-
-- Application capabilities.
-- Meaningful use cases.
-- Business rules.
-- Positive, negative and alternative flows.
-- Unit, API and UI verification targets.
-- Relevant requirement relationships.
-
-Identify:
-- Missing behavior.
-- Duplicate or semantically equivalent behavior.
-- Incorrectly merged behavior.
-- Unsupported or invented behavior.
-- Incorrect requirement mappings.
-- Unnecessary technical interactions presented as use cases.
-
-Distinguish semantic merge candidates from actual
-consolidation decisions.
-
-5. SCENARIO AND TEST CASE ASSESSMENT
-
-Compare generated scenarios and cases against the independent
-expected behavior inventory.
-
-Evaluate each layer separately: Unit, API and UI.
-
-Check:
-- Scenario completeness.
-- Semantic uniqueness.
-- Meaningful objectives.
-- Correct actions and test data.
-- Functional expected outcomes.
-- Assertion correctness.
-- Requirement and evidence traceability.
-- Positive, negative and boundary coverage.
-
-Specifically verify that:
-
-Authentication:
-- Successful login verifies authenticated state.
-- Display-name expectations are grounded in authorized
-  evidence or test data.
-- Invalid credentials verify the correct failure behavior.
-- Invalid and expired tokens are independently verified.
-
-Task Board:
-- Creating a task verifies that the newly submitted task
-  actually appears.
-- Generic container visibility or static button text is
-  not accepted as proof of task creation.
-- Independent API and Unit obligations are preserved.
-
-Do not consider a test correct merely because it passed
-schema validation or was accepted as a draft.
-
-6. HUMAN INTERVENTION ASSESSMENT
-
-Record the actual workflow and number of user decisions.
-
-Distinguish:
-- Routine intermediate confirmations.
-- Genuine ambiguity or evidence exceptions.
-- Credential, fixture and security authorization.
-- Final approval.
-
-Verify that sufficiently grounded scenarios can progress
-without intermediate human confirmation.
-
-Check that unresolved critical quality findings cannot
-be silently treated as ready for publication.
-
-Verify that no case is automatically approved or published.
-
-7. LLM EFFICIENCY ASSESSMENT
-
-Collect actual persisted telemetry for:
-
-- Application understanding.
-- Semantic consolidation.
-- Scenario generation.
-- Test case and journey generation.
-- Quality review.
-- Automatic correction.
-
-Record:
-- Number of physical LLM calls.
-- Tokens consumed.
-- Attempts and retries.
-- Model duration.
-- End-to-end job duration.
-- Accepted and rejected outputs.
-- Successful and unsuccessful automatic corrections.
-
-Check for unnecessary repeated application understanding,
-redundant calls, avoidable retries and oversized context.
-
-Distinguish model time from overall workflow time.
-
-Do not claim efficiency improvements from non-equivalent
-historical experiments.
-
-8. COVERAGE SCORECARD
-
-Provide separate results for Unit, API and UI:
-
-- Expected verification obligations.
-- Correctly identified obligations.
-- Obligations represented by generated cases.
-- Obligations verified by meaningful assertions.
-- Missing obligations.
-- Duplicate cases.
-- Unsupported cases.
-- Cases with unresolved quality issues.
-- Correct requirement mappings.
-
-Calculate:
-
-Discovery coverage =
-Correctly identified expected obligations /
-Total applicable expected obligations.
-
-Effective test coverage =
-Expected obligations with at least one meaningful,
-correctly grounded generated test /
-Total applicable expected obligations.
-
-Assertion correctness =
-Correct assertions / Total evaluated assertions.
-
-Traceability accuracy =
-Correct mappings / Total evaluated mappings.
-
-Report numerators and denominators.
-
-Do not count duplicate cases as additional coverage.
-Do not count weak assertions as functional coverage.
-Do not describe generated tests as execution-verified
-unless they were actually executed.
-
-Use PASS, FAIL, PENDING and NOT APPLICABLE explicitly.
-
-9. INCREMENTAL KNOWLEDGE REUSE
-
-After E1 and E2, perform a limited unchanged-source check:
-
-- Verify whether previously persisted understanding
-  can be reused.
-- Check that unchanged application facts are not
-  unnecessarily sent for LLM re-analysis.
-- Verify previously generated cases and approvals are
-  not unintentionally invalidated.
-
-Do not perform a full fresh Understand run merely to
-demonstrate reuse.
-
-10. DELIVERABLES
-
-Produce a concise consolidated UAT assessment containing:
-
-A. Environment and baseline.
-B. Independent expected behavior inventories.
-C. Expected versus actual coverage matrix.
-D. Unit, API and UI quality scorecard.
-E. Representative correct and incorrect generated cases.
-F. Human intervention count.
-G. LLM efficiency measurements.
-H. Consolidated defects with severity and evidence.
-I. Final acceptance recommendation.
-
-For each defect include:
-- Defect ID.
-- Severity.
-- Expected behavior.
-- Actual behavior.
-- Reproduction steps.
-- Evidence reference.
-- Recommended correction.
-
-Prioritize product-impacting defects over cosmetic or
-internal implementation concerns.
-
-CONSTRAINTS
-
-- Do not modify source code.
-- Do not change existing approved records.
-- Do not perform duplicate generation jobs.
-- Do not run repeat-until-success experiments.
-- Do not initiate a full regression suite.
-- Do not install new dependencies or infrastructure.
-- Do not generate large screenshot collections.
-- Do not create unnecessarily elaborate HTML reports.
-- Do not begin remediation.
-
-WORKING APPROACH
-
-First complete environment preparation and the independent
-expected behavior inventories.
-
-Target: 20–30 minutes for this initial preparation.
-
-Then provide:
-1. Control Center URL.
-2. Validation project details.
-3. Expected behavior inventory summary.
-4. Exact steps for the user's manual UAT.
-
-Pause for the user to perform validation through the UI.
-
-After the user completes each experiment, assess the
-persisted outputs without repeating generation.
-
-Provide concise progress updates and report any genuine
-blockers immediately.
+Provide only the reconciled counts, important differences
+and any unresolved disagreements.
