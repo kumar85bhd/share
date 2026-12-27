@@ -1,333 +1,45 @@
-VATE V6 — Package C
-Final Functional and UX Consolidation
+Create a reusable Linux client onboarding and functional validation package for the existing Central Artifact Hub Nexus deployment on Server 59 (107.116.208.59).
 
-Baseline: 638e54f (Package B).
+The client server may or may not have internet access. Our immediate objective is to establish that Docker, npm and Python installations use Nexus, regardless of the client's own internet connectivity.
 
-Package A, A.1 and B remain recoverable engineering
-checkpoints. Final functional acceptance is pending.
+Reuse all existing implementation, configuration scripts, endpoints and verified public CA certificate.
 
-Use the following existing evidence:
+Provide a single entry-point script with four modes: check, setup, validate and rollback.
 
-- docs/reviews/current/uat-expected-inventory.md
-- docs/reviews/current/uat-e1-assessment-omp.md
-- Existing OpenCode Authentication UAT assessment
-- Persisted project: omp-uat-e1-auth-req
+**Check and setup:**
+- Check Server 59 connectivity on the required ports, TLS trust and client prerequisites.
+- Detect existing Docker, npm and pip configurations, including alternative registries and indexes.
+- Back up existing configurations.
+- Apply approved, persistent Nexus client configurations so normal installation commands use Nexus wherever supported.
+- Handle Docker Hub mirror configuration and explicit Nexus image references separately. Identify any daemon restart or system-level approval required.
+- Provide idempotent setup and exact configuration rollback.
 
-Both independent assessments have already established
-the principal root causes.
+**Functional validation across Docker, npm and Python:**
+- Install an existing cached artifact.
+- Install a new, previously uncached artifact.
+- Install a newer version of an existing artifact.
+- Install an older version of the same artifact.
+- Repeat using clean client caches.
+- Validate packages with transitive dependencies and Docker image layers.
+- Validate allowed and restricted packages and versions against preconfigured Nexus policies.
+- Verify the actual download source, including dependencies, and identify any direct upstream access or fallback.
+- Demonstrate normal installation commands after configuration.
 
-Do not repeat the diagnostic exercise.
+Use small packages and lightweight Docker images. Coordinate cached/uncached test selections with Server 59 inventory and correlate client results with Nexus access logs, upstream request evidence and cached components. Do not mistake client-side caching for Nexus caching.
 
-PRIMARY OBJECTIVE
+**Deliverables:**
+- One portable client setup and validation ZIP.
+- Simple README with exact execution commands.
+- Automatically generated HTML report, CSV results and sanitized logs.
+- Clear PASS, FAIL, BLOCKED and NOT_RUN results with evidence.
+- Concise instructions for collecting the corresponding Server 59 evidence.
 
-Deliver a simpler, functionally correct test engineering
-workflow in which VATE handles routine engineering
-decisions and humans handle genuine exceptions and
-final sign-off.
+Do not assume the client has internet access or attempt to download prerequisite tools automatically from public repositories. Report missing prerequisites clearly.
 
-Retain existing architecture and components.
+Persistent configuration changes, system certificate trust changes and Docker daemon restarts must be explicitly approved. Do not disable TLS verification, remove existing Docker images, expose credentials or disrupt existing workloads.
 
-C1. LIFECYCLE INTEGRITY
+Network-level internet bypass prevention and actual upstream outage qualification can be deferred until the appropriate secured environment is available.
 
-Correct the attach_quality_review hash defect.
+Do not redeploy Nexus, start Pulp, introduce new infrastructure or perform exhaustive acceptance testing.
 
-Use consistent canonical hashing across draft creation,
-review attachment, approval and publication.
-
-Verify approved records can be published when their
-content and authorization are valid.
-
-Preserve tamper detection and revision integrity.
-
-Provide safe recovery for affected historical records.
-Do not silently restore or manufacture approval validity.
-Preserve history and require renewed approval where
-record integrity cannot otherwise be established.
-
-Ensure unresolved critical verification obligations and
-major findings affecting those obligations cannot silently
-pass normal approval.
-
-Make approval, oracle confirmation and quality states
-consistent.
-
-Provide precise publication rejection reasons and recovery
-actions rather than generic approval-invalid messages.
-
-C2. INTELLIGENT TEST ENGINEERING
-
-Complete the intended Package B behavior.
-
-1. Semantic consolidation
-
-Automatically resolve sufficiently grounded equivalent
-requirements, rules and objectives.
-
-Retain authoritative supplied requirements as canonical.
-Associate equivalent proposals and supporting rules
-with them while preserving provenance.
-
-Present genuine additional behaviors separately.
-
-Preserve contradictions and distinct verification
-obligations.
-
-Do not merely generate or display advisory merge candidates.
-
-2. Behavior-based scenario planning
-
-Use functional behavior and requirement intent as the
-primary scenario grouping mechanism.
-
-Do not prioritize weak scanner-derived content objectives
-over authoritative functional requirements.
-
-Treat normal UI interactions as journey steps.
-
-Correct login-error grouping, incorrect layer assignments,
-duplicate objectives and raw code-expression expectations.
-
-Preserve distinct Unit, API and UI obligations.
-
-3. Assertion quality
-
-Reuse existing assertion-obligation contracts.
-
-Before generation, establish the expected verification
-outcomes for the selected scenario group.
-
-Generate against those obligations.
-
-Validate that the resulting assertions meaningfully cover
-the required outcomes.
-
-Examples from the UAT findings:
-
-- Authentication must verify authenticated state and
-  the grounded display name, not merely "Welcome".
-
-- Retrieve display-name evidence from relevant source
-  and authorized fixture data.
-
-- Invalid credentials and short-password journeys must
-  verify their distinct expected error behavior.
-
-- Logout must verify session termination and redirection.
-
-- Task Board creation must verify the submitted task's
-  own row or title appears.
-
-Do not invent unsupported expected values.
-
-Do not hardcode application-specific behavior in the VATE
-engine. These are regression examples for a general
-evidence-based implementation.
-
-4. Generation preflight
-
-Resolve fixture, evidence, control and assertion
-prerequisites before spending LLM tokens.
-
-Credential-dependent journeys without authorized fixtures
-must be blocked before model invocation.
-
-Correct the mismatch between primary-target requirements
-and instructions to omit unauthorized credential steps.
-
-Continue generating other eligible scenarios.
-
-Distinguish invalid input conditions, which can be
-detected before invocation, from invalid model-generated
-output, which must still be validated after invocation.
-
-5. Automatic correction
-
-Retain at most one targeted correction attempt.
-
-Invoke correction only when sufficient evidence and a
-supported correction path exist.
-
-Reject unchanged operations and unsupported corrections.
-
-Revalidate the corrected assertion obligations.
-
-Surface unresolved issues clearly for human action.
-
-C3. PROJECTS UX
-
-Implement the following agreed design:
-
-- Compact searchable and sortable project table.
-- Clickable project name opens its Overview.
-- Explicit Edit action for every project.
-- Editing Project B must not activate it or alter the
-  active Project A.
-- One reusable project configuration editor.
-- Direct Edit project action from the active project
-  workspace header.
-- Preserve filters, selection and scroll when saving or
-  cancelling.
-- Protect unsaved changes.
-- Clearly identify the project being edited.
-
-Use a contextual panel where the existing form fits.
-Use an addressable full-page editor when configuration
-complexity requires more space.
-
-Do not introduce duplicate configuration forms.
-
-Basic metadata edits must not cause unnecessary source
-rediscovery, test invalidation or LLM processing.
-
-Source and requirement changes must communicate their
-actual impact and use existing reconciliation rules.
-
-C4. SCENARIO ENGINEERING UX
-
-Retain three primary subviews:
-
-- Generate
-- Review & Sign Off
-- Coverage
-
-Generate:
-
-Show meaningful functional scenario groups.
-
-Provide clear Unit, API and UI selection.
-
-Provide one straightforward action to generate eligible
-tests across the selected scope and layers.
-
-Automatically handle routine grouping, planning and
-generation decisions.
-
-Show genuine blockers separately with actionable
-resolution instructions.
-
-Keep internal objectives, semantic candidates, validity
-checks and engineering diagnostics under Advanced Details.
-
-Do not present blocked groups as ready.
-
-Review & Sign Off:
-
-Prioritize:
-- Test objective.
-- Preconditions and test data.
-- Test actions.
-- Expected outcomes.
-- Linked requirements.
-- Concise actionable quality findings.
-
-Place detailed AI analysis, provenance and technical
-diagnostics in expandable secondary sections.
-
-Clearly distinguish ready cases, unresolved quality issues,
-human-input exceptions and approved cases.
-
-Enable bulk approval only for eligible cases.
-
-Do not hide unresolved findings after approval.
-
-Correct layer filtering, review counters and inconsistent
-status displays.
-
-Avoid unnecessary nested scrolling and repetitive text.
-
-Coverage:
-
-Distinguish application understanding, represented
-verification obligations, generated cases, meaningful
-assertion coverage and actual execution results.
-
-Do not count weak or duplicate cases as effective coverage.
-
-C5. DISCOVERY, STATUS AND EFFICIENCY
-
-- Correct stale project lifecycle status.
-- Use consistent objective counts and filter denominators.
-- Remove obsolete intermediate-confirmation instructions.
-- Keep registered requirement identifiers stable.
-- Show linked supporting rules and genuinely new proposals.
-- Resolve questions whose answers already exist in
-  application evidence.
-- Reuse persisted knowledge and existing model calls.
-
-Correct telemetry so each physical model attempt is counted
-once, even when associated with multiple inference records.
-
-Capture all actual model invocations, including suggest,
-review and correction paths.
-
-Persist final dispositions and rejected groups without
-overwriting their history.
-
-Do not fabricate missing historical measurements.
-
-No additional mandatory LLM stages, agents, vector
-databases or infrastructure.
-
-IMPLEMENTATION APPROACH
-
-Proceed directly with the established fixes.
-
-Prioritize C1 and C2 before frontend refinement.
-
-Maintain recoverable Git checkpoints after substantial
-functional changes.
-
-Continue without routine intermediate approvals.
-
-Provide concise progress updates.
-
-Do not expand into unrelated features or a new UI framework.
-
-VALIDATION
-
-Use focused deterministic tests to verify:
-
-1. Reviewed draft -> approval -> publication lifecycle.
-2. Tampered or stale approvals remain invalid.
-3. Unresolved critical outcomes cannot pass normal approval.
-4. Semantic equivalence and provenance preservation.
-5. Correct layer assignment and filtering.
-6. Credential-dependent invalid requests are rejected
-   before LLM invocation.
-7. Grounded display-name and task-creation assertions.
-8. Weak cases do not receive effective coverage credit.
-9. No-op corrections are not marked successful.
-10. Model telemetry counts physical attempts correctly.
-11. Editing inactive projects preserves active context.
-12. Status and counter consistency.
-
-Use isolated projects for lifecycle verification.
-
-Do not change the existing Authentication UAT evidence.
-
-Perform one frontend build and focused browser verification.
-
-Do not run repeated live-model experiments.
-
-Do not repeat Understand solely for implementation
-validation.
-
-Final live Authentication and Task Board qualification
-will be conducted as a separate integrated user-driven
-validation against the frozen 45-obligation baseline.
-
-DELIVERABLE
-
-Provide:
-- C1-C5 implementation status.
-- Defects fixed and remaining.
-- Focused test results.
-- Actual browser-verified workflow changes.
-- Representative lifecycle and assertion validation.
-- Git checkpoint.
-- Any limitations requiring integrated qualification.
-
-No lengthy architecture or HTML reports.
-
-Stop at the implementation checkpoint for independent
-verification.
+Prepare and lightly verify the package locally. I will manually transfer it to the client server, execute the scripts and share the generated report.
