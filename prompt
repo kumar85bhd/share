@@ -1,703 +1,490 @@
-# VATE V6 — Package D: Controlled Remediation and Vertical Qualification
+# OPBS — Elasticsearch-Optional Benchmarking, Local Validation and Server Deployment Preparation
 
-## Objective
+## 1. Role and objective
 
-Make VATE's existing Discovery and Scenario Engineering functionality reliable, intelligent and practically usable.
+Act as a Senior Observability Engineer, Performance Engineering Architect, Python Developer and QA Lead.
 
-This is a controlled remediation and qualification exercise, NOT another architectural redesign or feature expansion.
+Continue development using the existing OPBS repository.
 
-Previous development packages have introduced substantial functionality, but actual UAT continues to reveal:
+The application is already functional and has completed multiple benchmark studies comparing STDIO, Filebeat and native OpenTelemetry logging.
 
-- Incomplete or incorrect application understanding.
-- Incorrect semantic classifications.
-- Loss of evidence between Discovery and Scenario Generation.
-- Weak assertions.
-- Unnecessary human confirmations.
-- Incorrect generation eligibility.
-- Confusing coverage information.
-- Complicated user workflows.
-- Insufficient independent verification of backend changes.
+The current objective is to establish whether Elasticsearch indexing and associated infrastructure contention contribute to the application performance degradation, request drops and log delivery failures observed during previous experiments.
 
-The priority is to demonstrate that VATE can generate meaningful, trustworthy Unit, API and UI tests through a simple workflow.
+Make Elasticsearch optional while preserving the existing end-to-end Elasticsearch benchmarking capability.
 
-## 1. Baseline and operating instructions
+This is a focused enhancement and experimental validation activity, not a new application development project.
 
-Start from Package C checkpoint `4c824ad`, or the verified latest descendant.
+## 2. Mandatory constraints
 
-Inspect the working tree, existing architecture, implementation reports, independent assessments and `docs/reviews/current/`.
+- Reuse the existing application, benchmark engine, UI, analytics and historical reporting.
+- Preserve all six existing logging modes.
+- Do not introduce unrelated features or major UI redesigns.
+- Do not attempt to connect to office servers from the local system.
+- Do not modify production or corporate Elasticsearch infrastructure.
+- Do not integrate the office Elasticsearch instance at this stage.
+- Execute locally using Windows WSL2 and Docker.
+- Account for the available 16 GB system memory.
+- Do not fabricate benchmark results, metric values or verification evidence.
+- Proceed autonomously without waiting for routine engineering approvals.
+- Prioritize correctness and reliable evidence over completing every planned experiment overnight.
 
-Preserve existing projects, source evidence, test cases, approval records and reports.
-
-Work autonomously across D0–D4 without waiting for routine approvals.
-
-Create a recoverable Git checkpoint after each stage.
-
-Target approximately six hours of total work. Treat stage budgets as planning constraints, not guaranteed durations. Prioritize critical functional defects.
-
-Do not spend the entire time producing assessments or documentation.
-
-### Non-negotiable engineering principles
-
-1. Reuse existing mechanisms before introducing new ones.
-2. Correct defects at their earliest responsible stage.
-3. Do not compensate for incomplete upstream information with unnecessary downstream model calls.
-4. Do not request human input for information already available from reliable evidence.
-5. Never invent application behavior, credentials, selectors or expected values.
-6. Do not introduce additional UI complexity merely because backend functionality exists.
-7. Preserve application-independent design.
-8. Verify actual behavior before declaring completion.
-9. Do not weaken security, quality gates or acceptance criteria to achieve passing results.
-10. Stop developing a feature when its acceptance criteria are satisfied.
-
----
-
-# D0 — Establish the actual baseline
-
-Suggested budget: 30–45 minutes.
+## 3. Preserve the existing baseline
 
 Before making changes:
 
-- Confirm the actual Git checkpoint and running build.
-- Inspect Package C implementation and reported test evidence.
-- Distinguish legacy persisted project data from current implementation defects.
-- Reproduce the critical issues using existing evidence and focused tests.
-- Identify which deficiencies originate from source extraction, LLM understanding, deterministic processing, evidence propagation, generation, validation or presentation.
+1. Inspect the current repository and identify the latest working checkpoint.
+2. Create a recoverable Git checkpoint.
+3. Preserve checkpoint f10f9dc and subsequent working changes.
+4. Preserve the existing server validation package.
+5. Preserve all previous benchmark configurations, raw evidence, plots and reports.
+6. Preserve the completed 80-run Elasticsearch-based laptop experiment.
+7. Record the current regression test baseline.
 
-Review the following reported observations.
+Do not overwrite historical benchmark results or modify their original calculations.
 
-### Requirements-assisted Login project
+## 4. Implement Elasticsearch-optional execution
 
-- Missing or weak display-name assertions.
-- Duplicate AI proposals that overlap registered requirements.
-- Incorrect or confusing coverage counts.
-- Quality-unresolved cases appearing in generation-ready or review selection lists.
-- Previously reported approval/publication hash failure.
-- Complicated generation and approval workflows.
+### 4.1 Remove unnecessary dependencies
 
-### Fresh Login project without supplied requirements using GPT-OSS-120B
+Ensure that M0 and M1 can execute without Elasticsearch, Filebeat or OTEL Collector running.
 
-Observed:
+Application startup, health checks, readiness checks, benchmark execution and validation must depend only on the components required by the selected mode and destination.
 
-- 21 analyzed facts.
-- 10 capabilities.
-- 7 use cases.
-- 14 proposed requirements.
-- 11 supporting rules.
-- 42 objectives.
-- 24 supported objectives.
-- 8 duplicate objectives.
-- 10 requiring confirmation.
-- Only one generation-ready UI scenario group, checking static Welcome content.
+An unavailable Elasticsearch instance must not block a benchmark that does not require Elasticsearch.
 
-The application understanding identified successful login, invalid login, invalid input, profile retrieval, invalid token handling, logout and health monitoring.
+### 4.2 Introduce two benchmark destination profiles
 
-Investigate why this understanding did not translate into meaningful generation-ready scenarios.
+**Profile A — Lightweight destination**
 
-### Known false contradiction
+Purpose: Measure application and logging pipeline overhead without Elasticsearch indexing and storage overhead.
 
-“Username must not be empty or whitespace and must be <= 50 characters.”
+Support:
 
-versus
+- M0: No application logging.
+- M1: STDIO/Docker logging.
+- M2: STDIO + Filebeat.
+- M3: Native OTEL logging.
+- M4: STDIO + OTEL.
+- M5: STDIO + Filebeat + OTEL.
 
-“The system shall validate usernames to be non-empty, non-whitespace, and at most 50 characters.”
+Filebeat and OTEL Collector must use real, supported output mechanisms to deliver records to a lightweight benchmark destination.
 
-These statements were classified as contradictory.
+Use the simplest technically valid implementation compatible with the existing stack.
 
-### D0 output
+The destination must:
 
-Create a concise defect inventory containing:
+- Actually receive log records.
+- Preserve logical record identities and required content.
+- Acknowledge records only after the defined persistence or acceptance requirement has been satisfied.
+- Support independent record reconciliation.
+- Detect missing records, duplicates and content mismatches.
+- Support bounded resource consumption.
+- Provide evidence of delivery completion.
 
-- Observed problem.
-- Reproduction status.
-- Root cause or current hypothesis.
-- Affected component.
-- Existing mechanism available for correction.
-- Severity.
-- Intended verification.
+Do not implement a discard sink, fake Elasticsearch responses or simulated successful delivery.
 
-Proceed directly into remediation. Do not stop after assessment.
+Avoid giving either logging mechanism an artificial advantage through materially different acknowledgement, buffering or persistence semantics. Document any unavoidable differences.
 
----
+**Profile B — Elasticsearch destination**
 
-# D1 — Targeted root-cause corrections
+Preserve the current Elasticsearch-based benchmark implementation.
 
-Suggested budget: 90–120 minutes.
+Retain the same logging pipelines, functionality, historical evidence and comparison capabilities.
 
-Correct demonstrated functional defects. Do not redesign entire subsystems.
+Do not silently change the existing experimental methodology.
 
-## D1.1 Discovery-to-generation evidence integrity
+### 4.3 UI configuration
 
-Inspect the complete information flow:
+Add a simple Log Destination selection to the existing application.
 
-Source extraction
-→ application understanding
-→ requirements and evidence
-→ objectives
-→ grouping and eligibility
-→ generation context
-→ generated assertions
-→ quality validation.
+Options:
 
-For each critical defect, identify the earliest stage where relevant information is lost, misclassified, ignored or contradicted.
+- Lightweight benchmark destination.
+- Bundled Elasticsearch.
 
-### Display-name example
+Show which destination is selected for every study and historical result.
 
-The Login application contains behavior relating to authenticated user display names.
+Automatically manage the required dedicated benchmark components wherever supported.
 
-A generated assertion checking only the literal “Welcome” is insufficient when the intended behavior is to display the authenticated user's actual display name.
+Routine benchmark execution must remain UI-driven.
 
-Trace available evidence through UI rendering, API response fields, authentication behavior, user data and registered requirements where supplied.
+Do not introduce a separate application or major navigation changes.
 
-Determine whether:
+### 4.4 Resource measurement
 
-- Discovery failed to extract the relevant dependency.
-- Understanding failed to associate it.
-- Scenario planning discarded it.
-- Generation context omitted it.
-- The model ignored supplied evidence.
-- An authorized expected value is unavailable.
-- Actual implementation conflicts with intended behavior.
+Continue collecting actual CPU, memory, latency, throughput, request failures and infrastructure metrics.
 
-Fix the responsible stage.
+Include the lightweight destination's resource consumption in the applicable pipeline measurements.
 
-Do not hardcode “Demo User” or any specific credential into the generic engineering mechanism.
+Distinguish:
 
-Use authorized parameterized test data.
+- Application overhead.
+- Logging infrastructure overhead.
+- Destination overhead.
+- Monitoring and benchmark support overhead.
+- Total attributable system overhead.
 
-## D1.2 Requirements and semantic consolidation
+Never represent unavailable measurements as zero.
 
-Support both:
+## 5. Functional and regression verification
 
-- Requirements-assisted discovery.
-- Discovery without externally supplied requirements.
+Before executing the full experiment, verify through actual runtime testing that:
 
-Registered requirements remain authoritative statements of business intent.
+1. M0 executes with Elasticsearch stopped.
+2. M1 executes with Elasticsearch stopped.
+3. M2 successfully delivers logs to the lightweight destination.
+4. M3 successfully delivers logs to the lightweight destination.
+5. M4 and M5 retain their intended logging behaviour.
+6. All six modes produce records only at their expected destinations.
+7. Native OTEL SDK is not initialized in modes that do not require it.
+8. Equivalent logical events are generated for comparable logging modes.
+9. Missing records, duplicate records and content mismatches are detected.
+10. Pipeline draining and delivery completion are correctly verified.
+11. Elasticsearch is genuinely stopped during lightweight-profile experiments.
+12. The existing Elasticsearch profile continues to function.
+13. CPU and memory measurements remain accurate.
+14. Request throughput and latency calculations remain accurate.
+15. Dropped arrivals and failed requests remain separately accounted for.
+16. Existing historical benchmark results remain accessible.
+17. Existing plots and reports continue functioning.
+18. New destination information is correctly represented in results and reports.
+19. Independent calculation recomputation passes.
+20. Application restart and persistence continue functioning.
+
+Run the complete existing regression suite.
 
-Source-only observations remain evidence of implementation behavior and must not be misrepresented as independently confirmed business requirements.
+Add focused automated tests covering the new functionality.
 
-Correct the known false contradiction using a generalized mechanism.
+Correct regressions before starting the full benchmark.
 
-Test:
+Do not claim runtime verification based solely on successful code compilation or static inspection.
+
+## 6. Environment readiness and safety
+
+The experiment will execute on a local Windows system with 16 GB RAM using WSL2 and Docker.
+
+Before execution:
+
+- Check available CPU and memory.
+- Check disk capacity and disk activity.
+- Verify existing container resource allocations.
+- Verify the actual target application CPU allocation.
+- Check memory pressure and swapping.
+- Check background workload interference.
+- Verify load generator readiness.
+- Verify logging component readiness.
+- Establish a metric-specific A/A measurement noise baseline.
 
-- Equivalent wording.
-- Negation.
-- Numeric boundaries.
-- Partial overlaps.
-- Genuine contradictions.
-- Related behavior at different test layers.
+Maintain the same target resource allocation used in the previous experiment wherever possible.
 
-Safely consolidate equivalent behavior while preserving original identities, evidence and legitimate Unit/API/UI obligations.
+Monitor resource utilization throughout execution.
 
-Do not generate redundant requirements or burden users with unnecessary merge decisions.
+Apply safe limits to CPU, memory, disk usage and destination storage.
 
-## D1.3 Scenario planning and generation eligibility
+Automatically stop or pause workload escalation if resource pressure threatens system stability.
+
+Do not terminate unrelated applications, modify host-wide settings or delete previous evidence.
+
+If the environment cannot reliably sustain a requested workload, preserve the diagnostic results and record the limitation.
+
+## 7. Execute the new local benchmark
 
-Inspect and correct:
+After successful functional verification, execute the following benchmark using the lightweight destination profile.
 
-- Weak static-content objectives overriding meaningful behavior.
-- Incorrect positive/negative classifications.
-- Raw source-code expressions presented as business test objectives.
-- Incorrect layer mappings.
-- Incorrect grouping of login failure and authentication behaviors.
-- Duplicate objectives.
-- Generation-ready groups containing actual blockers.
-- Unnecessary human confirmations.
-- All-layer selection that fails to offer meaningful Unit/API/UI generation.
+| Parameter | Configuration |
+|---|---|
+| M0 | No logging |
+| M1 | STDIO only |
+| M2 | STDIO + Filebeat |
+| M3 | Native OTEL |
+| Workload | Existing deterministic mock workload |
+| Offered request rates | 5, 25, 50 and 100 RPS |
+| Records per request | 50 |
+| Payload size | Identical to the previous comparable experiment |
+| Mock latency and jitter | Identical to the previous comparable experiment |
+| Warm-up duration | 60 seconds |
+| Measurement duration | 300 seconds |
+| Repetitions | 5 per mode per load level |
+| CPU allocation | Same as previous laptop experiment |
+| Memory allocation | Same as previous laptop experiment |
+| Execution order | Randomized blocks within each load level |
+| Log reconciliation | Enabled |
+| Independent calculation verification | Enabled |
 
-A UI control is supporting evidence for a test, not automatically an independent business scenario.
+There are 80 planned measurement runs, excluding additional calibration and verification runs.
 
-Generate complete business journeys where appropriate.
+Execute progressively from lower to higher workload levels.
 
-Separate genuinely independent Unit, API and UI verification obligations.
+Preserve fresh-process isolation and consistent resource allocations.
 
-Do not force every interaction into an individual test case.
+Do not reduce the workload silently to obtain successful results.
 
-## D1.4 Test data and blockers
+If a condition becomes invalid or unsafe:
 
-Classify actual blockers accurately:
+- Record the exact reason.
+- Preserve its available evidence.
+- Investigate the relevant bottleneck.
+- Stop further escalation if necessary.
+- Continue other safe, independent experiments where appropriate.
 
-- Missing authorized credentials.
-- Missing fixture information.
-- Missing locator evidence.
-- Missing expected outcome.
-- Genuine ambiguity.
-- Source conflict.
-- Unsupported automation.
-- Generation or compilation failure.
+If completion is not possible within the available session, save execution progress and provide a reliable resume mechanism.
 
-Perform deterministic feasibility checks before expensive model invocation.
+Use a predefined statistical sampling plan. Do not repeatedly execute experiments merely until favourable results appear.
 
-A missing valid credential fixture must not unnecessarily block unrelated Unit, API or negative UI tests.
+## 8. Required benchmark measurements
 
-Provide specific resolution guidance.
+### Application
 
-Do not bypass authorization.
+- CPU-seconds consumed.
+- Average CPU cores.
+- CPU utilization relative to allocated capacity.
+- CPU-seconds per 1,000 successful requests.
+- Average and peak working-set memory.
+- P50, P95 and P99 latency.
+- Offered and achieved request rates.
+- Scheduled and dispatched requests.
+- Dropped request arrivals.
+- Successful and failed requests.
+- Timeouts.
+- CPU throttling.
+- Memory pressure.
 
-## D1.5 Quality validation and correction
+### Infrastructure
 
-Quality review must detect meaningful assertion deficiencies.
+Measure separately where supported:
 
-However, it is not a substitute for correct upstream engineering.
+- Docker daemon.
+- Filebeat.
+- OTEL Collector.
+- Lightweight destination.
+- Elasticsearch in the existing profile.
+- EDOT.
+- Load generator.
+- Mock LLM.
+- Benchmark control plane.
+- External host activity.
 
-When evidence is already available, correct the responsible engineering failure automatically where safe.
+Calculate total attributable resource consumption using consistent measurement windows and denominators.
 
-When actual information is missing, ask for that specific information.
+Avoid double counting.
 
-Reject no-op corrections.
+Report measurement-window resource consumption and pipeline-drain costs separately where relevant.
 
-Use bounded correction attempts.
+### Logging integrity
 
-Do not introduce additional AI agents or unbounded retry mechanisms.
+Capture:
 
-## D1.6 Lifecycle and status integrity
+- Expected logical records.
+- Actual generated records.
+- Unique delivered records.
+- Missing records.
+- Unexpected duplicates.
+- Content mismatches.
+- Export failures.
+- Retries.
+- Queue or backlog growth.
+- Drain duration.
+- Actual serialized log volume where measurable.
 
-Independently verify Package C corrections for:
+Distinguish logs that were never generated because requests were not dispatched from logs generated but not delivered.
 
-- Canonical case hashing.
-- Approval validity.
-- Major unresolved quality issues blocking approval.
-- Bulk approval eligibility.
-- Publication integrity.
-- Safe recovery of historical records.
-- Status and count consistency.
-- Coverage refresh.
+Distinguish temporary backlog from confirmed log loss.
 
-Fix only confirmed remaining defects.
+## 9. Comparative analysis
 
-Exercise relevant real API and persistence paths rather than relying exclusively on mocked tests.
+Compare the new lightweight-destination results against the previous Elasticsearch-based laptop experiment.
 
-### D1 exit criteria
+First compare logging modes within each destination profile.
 
-- Known false contradiction corrected.
-- Display-name evidence path understood and corrected where necessary.
-- Meaningful generation eligibility established.
-- Legitimate blockers preserved.
-- No invalid approval accepted.
-- Targeted regression tests pass.
+Then compare the observed differences between profiles, accounting for:
 
-Commit the checkpoint.
+- Environment differences.
+- Measurement variability.
+- Destination processing costs.
+- Transport and acknowledgement differences.
+- Buffering and persistence differences.
+- Application and infrastructure resource contention.
 
----
+Do not attribute every observed improvement or degradation solely to Elasticsearch removal.
 
-# D2 — Demonstrate a working vertical flow
+Generate the following comparisons:
 
-Suggested budget: 60–90 minutes.
+1. M0 versus M1 — basic STDIO overhead.
+2. M1 versus M2 — additional impact of Filebeat.
+3. M0 versus M3 — native OTEL application overhead.
+4. M2 versus M3 — Filebeat versus native OTEL.
+5. Lightweight versus Elasticsearch destination at equivalent workload levels.
 
-Before further UX development, establish actual product functionality.
+Report:
 
-Create two isolated fresh projects using the same Login source revision:
+- Absolute measurements.
+- Absolute differences.
+- Relative percentage differences.
+- Number of valid repetitions.
+- Confidence intervals where supported.
+- Measurement variability.
+- Invalid-run reasons.
+- Evidence quality and limitations.
 
-- Project A: With supplied requirements.
-- Project B: Without supplied requirements.
+Do not interpret statistically inconclusive results as proof of zero overhead.
 
-Use the same model configuration where practical. Record actual models used for each AI role.
+Do not include invalid runs in normal equivalent-workload performance aggregates.
 
-Do not reuse historical generated cases as evidence that new generation works.
+Preserve them for diagnostic and reliability analysis.
 
-Use actual VATE product APIs and workflow.
+## 10. Required plots
 
-Demonstrate:
+Reuse the existing visualization capabilities.
 
-1. Source discovery.
-2. Application understanding.
-3. Generation of meaningful Unit tests.
-4. Generation of meaningful API tests.
-5. Generation of meaningful UI journeys.
-6. Correct assertions.
-7. Quality validation.
-8. Review and approval.
-9. Publication of eligible scripts.
-10. Representative execution where the existing environment permits it.
+Make only minimal additions necessary to present the new experiment.
 
-Do not bypass corporate execution restrictions.
+Generate management-friendly comparative plots showing:
 
-If a fixture or external authorization is unavailable, explicitly identify the affected cases and continue independent tests.
+1. Application CPU consumption versus offered RPS.
+2. Application memory consumption versus offered RPS.
+3. Normalized application CPU cost per 1,000 successful requests.
+4. Total attributable system CPU consumption.
+5. Component-wise CPU consumption.
+6. P95 and P99 latency versus workload.
+7. Offered versus achieved throughput.
+8. Dropped arrivals and failed requests.
+9. Log delivery completeness.
+10. Valid versus invalid repetitions.
+11. OTEL application overhead relative to Filebeat.
+12. Lightweight versus Elasticsearch profile comparison.
 
-### Required assertion characteristics
+Use actual measured evidence only.
 
-Each meaningful assertion must establish:
+Clearly identify measurement units, logging modes, destination profiles and workload configurations.
 
-- Observable behavior.
-- Expected outcome.
-- Grounding evidence.
-- Correct test layer.
-- Required data.
-- Associated obligation.
+Show uncertainty and missing information explicitly.
 
-A static Welcome assertion does not satisfy authenticated display-name verification.
+Do not classify overload solely because CPU utilization is high. Use throughput, latency, throttling, errors, backlog and resource pressure together.
 
-An HTTP success assertion alone does not satisfy response-content verification.
+## 11. Questions the experiment must answer
 
-A click or navigation step alone does not demonstrate functional correctness.
+Provide evidence-based answers to:
 
-### Benchmark integrity
+1. Does removing Elasticsearch reduce overall system resource consumption?
+2. Does removing Elasticsearch reduce application latency or request drops?
+3. Does native OTEL still consume significantly more application CPU than STDIO + Filebeat?
+4. Does the additional OTEL memory footprint remain?
+5. Does log delivery reliability improve without Elasticsearch?
+6. Can logging-enabled configurations sustain higher workload levels?
+7. Are the earlier performance problems primarily associated with application processing, collector backpressure, Elasticsearch, load generator limitations or shared-host contention?
+8. Which conclusions are statistically supported?
+9. Which findings remain inconclusive?
+10. What should be validated on the office Linux server?
 
-Use the frozen authentication inventory containing 21 obligations:
+Do not assume a bottleneck without supporting evidence.
 
-- 4 Unit.
-- 10 API.
-- 7 UI.
+The objective is to quantify OTEL performance impact, not to reconsider management's decision to adopt OTEL.
 
-The inventory is an independent evaluation oracle. Do not inject it into VATE's generation context or manually construct generated outputs from its answers.
+## 12. Prepare the updated server deployment package
 
-For the source-only experiment, record any requirement documents available within the repository itself.
+Create one latest portable deployment package containing the complete updated application.
 
-Compare actual generated cases against the independent inventory only after generation.
+Include:
 
-Measure separately:
+- Current integrated application source.
+- Docker Compose configurations.
+- Lightweight destination implementation.
+- Existing Elasticsearch-based implementation.
+- Pinned dependencies.
+- Linux and WSL2 setup scripts.
+- Environment readiness verification.
+- Offline deployment instructions.
+- Docker image manifest.
+- Image export and import scripts.
+- Both destination profile configurations.
+- Previous Elasticsearch-based laptop evidence.
+- New lightweight-profile laptop evidence.
+- Saved experiment configurations.
+- Comparative reports and plots.
+- Automated regression tests.
+- Actual verification evidence.
+- Updated SERVER_BENCHMARK_PROMPT.md.
+- Known limitations and remaining issues.
 
-- Discovered obligations.
-- Evidence-grounded obligations.
-- Generated cases.
-- Correct assertions.
-- Review-eligible cases.
-- Approved cases.
-- Published scripts.
-- Executed tests.
+The server benchmark prompt must enable subsequent execution using either destination profile and comparison against the corresponding laptop baseline.
 
-Do not count requirement mapping or source discovery as meaningful test coverage.
+Do not attempt actual server connectivity from the local system.
 
-Do not adjust denominators to improve results.
+Do not assume the office server has internet connectivity.
 
-### D2 exit criteria
+Clearly distinguish the application ZIP from separately required Docker image archives.
 
-Demonstrate a meaningful vertical flow across all three test layers, including approval and publication.
+Exclude credentials, API keys, sensitive data and unnecessary generated dependencies.
 
-Target 21/21 authentication obligations without inventing evidence or changing the benchmark.
+Name the package:
 
-If full coverage is not achieved, record the exact missing obligations and root causes.
+OPBS_Server_Validation_Pack_Latest.zip
 
-Do not invest excessive time polishing UI while the critical vertical flow remains broken.
+Generate a SHA-256 checksum and verify archive integrity.
 
-Commit the checkpoint.
+## 13. Final deliverables
 
----
+Create a consolidated report directory containing:
 
-# D3 — Simplify the user experience
+- EXECUTIVE_SUMMARY.md
+- IMPLEMENTATION_CHANGES.md
+- REGRESSION_TEST_RESULTS.md
+- RUNTIME_VERIFICATION.md
+- BENCHMARK_CONFIGURATION.md
+- BENCHMARK_RESULTS.md
+- DESTINATION_COMPARISON.md
+- LOGGING_INTEGRITY_REPORT.md
+- MEASUREMENT_AND_CALCULATION_VERIFICATION.md
+- LIMITATIONS_AND_NEXT_STEPS.md
+- Comparative plots.
+- Raw benchmark evidence.
+- Calculated results in JSON or CSV.
+- Updated server deployment package and checksum.
 
-Suggested budget: 60–90 minutes.
+Keep the documentation practical and concise.
 
-Use the verified workflow from D2.
+## 14. Final status summary
 
-Preserve existing functionality, but remove unnecessary operational complexity from default screens.
+At completion, provide:
 
-The user should not need to understand VATE's internal engineering architecture.
+- Latest Git checkpoint.
+- Implementation changes completed.
+- Regression tests passed and failed.
+- Runtime verification completed.
+- Planned benchmark runs.
+- Completed benchmark runs.
+- Valid benchmark runs.
+- Invalid benchmark runs and reasons.
+- Remaining benchmark runs, if applicable.
+- Main application overhead findings.
+- Main system overhead findings.
+- Request and log delivery findings.
+- Identified bottlenecks.
+- Outstanding limitations.
+- Updated package location.
+- Server deployment readiness.
+- Recommended next steps.
 
-## D3.1 Overview
+## 15. Autonomous execution mandate
 
-The screen must answer:
+Proceed with implementation, actual verification, experimentation, analysis and packaging.
 
-- What is the project status?
-- What requires my attention?
-- What should I do next?
+Do not stop after generating a plan.
 
-Show a compact summary and primary next action.
+Make reasonable technical decisions autonomously and document them.
 
-Downstream impact should appear prominently only when a source or requirement change has an actionable consequence.
+Do not wait for routine approvals.
 
-Examples:
+Do not expand the scope unnecessarily.
 
-- An existing test requires revalidation.
-- An approved script may no longer reflect the source.
-- A new behavior requires testing.
+Maintain recoverable Git checkpoints throughout.
 
-Show affected item, reason and resolution.
+If approaching a context, session or execution limit, persist the current state and exact continuation instructions in docs/CONTINUE.md.
 
-Do not display long lists of unchanged or retained records by default.
+If a genuine blocker prevents one activity, continue other independent activities wherever safe and possible.
 
-Move technical history into optional details.
+Do not fabricate evidence or bypass validation gates.
 
-## D3.2 Discovery
+Complete as much verified work as possible tonight.
 
-Present:
-
-- Application capabilities.
-- Understandable business workflows.
-- Registered or inferred requirements.
-- Genuine questions requiring user input.
-- Continue to Scenario Generation.
-
-Keep evidence accessible upon request.
-
-Hide raw technical identifiers and consolidation mechanics from the ordinary workflow.
-
-Do not require users to manually confirm or merge evidence-grounded information unnecessarily.
-
-## D3.3 Scenario Generation
-
-The primary workflow is:
-
-Select scope
-→ select Unit/API/UI
-→ Generate Test Cases
-→ see results
-→ resolve genuine blockers
-→ Review & Sign Off.
-
-Make the default screen reflect this workflow.
-
-Present clear generated, review-ready and attention-required counts.
-
-Do not expose all objectives, duplicates, technical obligation classifications and validity checks by default.
-
-Keep them available within Advanced Details.
-
-Use a direct Configure Test Data or equivalent action when required.
-
-Ensure generation-ready counts exclude actually blocked items.
-
-## D3.4 Review & Sign Off
-
-Present the test case in a readable test-engineering format:
-
-- Scenario title.
-- Test type and layer.
-- Description.
-- Preconditions.
-- Actions and inputs.
-- Expected outcomes.
-- Requirement/evidence mapping.
-- Quality status.
-
-Keep primary review actions accessible without requiring long scrolling:
-
-- Edit.
-- Approve.
-- Approve and next.
-- Reject.
-- Resolve issue, when applicable.
-
-Use a sticky action area or equivalent accessible design.
-
-Show quality findings prominently for affected cases.
-
-Explain why approval is blocked.
-
-Prevent bulk-selection controls from misleadingly suggesting that ineligible cases can be approved.
-
-## D3.5 Actionable quality findings
-
-Every quality finding must explain:
-
-- What is wrong.
-- Where it is wrong.
-- Why it matters.
-- Relevant evidence.
-- What needs to change.
-- Whether VATE can resolve it automatically.
-- What information the user must provide, if any.
-
-Do not merely report “Quality issue unresolved”.
-
-Do not require the user to manually correct upstream engineering failures when VATE already possesses the necessary evidence.
-
-Distinguish proven output deficiencies from suspected root causes.
-
-## D3.6 Coverage gaps
-
-Replace unexplained lists of interactions and controls with actionable gap information.
-
-Every gap must communicate:
-
-- Missing business or technical behavior.
-- Requirement or supporting evidence.
-- Relevant test layer.
-- Function, endpoint or UI control.
-- Expected verification.
-- Existing coverage deficiency.
-- Appropriate resolution.
-
-Possible resolution actions:
-
-- Generate missing test.
-- Improve existing test.
-- Complete existing journey.
-- Configure test data.
-- Resolve missing evidence.
-- Review changed requirement.
-
-Do not generate duplicate cases simply because an interaction appears in a gap list.
-
-Clearly distinguish discovered, generated, approved, published and executed coverage.
-
-Ensure denominators and counters are consistent.
-
-### D3 design restrictions
-
-- No new major navigation sections.
-- No extensive redesign of the application shell.
-- No redundant explanatory text or status badges.
-- No new technical panels unless essential.
-- Preserve existing project management, publication and execution contracts.
-
-### D3 exit criteria
-
-Perform browser verification of actual workflows.
-
-Capture concise screenshots of:
-
-- Overview.
-- Discovery.
-- Scenario Generation.
-- Test Case Review.
-- Quality finding and its resolution.
-- Coverage gap and its resolution.
-
-Commit the checkpoint.
-
----
-
-# D4 — Final qualification and morning handover
-
-Suggested budget: 45–60 minutes.
-
-Run final focused regression and integration tests.
-
-Perform a bounded fresh-project qualification where model availability and time permit.
-
-Use the Task Board application as a limited generalization check if practical.
-
-Ensure changes are not dependent on Login-specific naming or hardcoded behavior.
-
-### Acceptance targets
-
-- Authentication discovery: 21/21 obligations.
-- Meaningful assertion coverage: target 21/21.
-- Critical assertion correctness: 100%.
-- Overall assertion correctness: at least 95%.
-- Traceability correctness: at least 95%.
-- Valid approval-to-publication success: 100% for tested eligible cases.
-- Unresolved major findings cannot be approved.
-- No duplicate coverage inflation.
-- All three test layers demonstrated.
-- No regression in existing supported functionality.
-
-These are targets, not predetermined results.
-
-Report actual outcomes, denominators, pending work and blockers.
-
-### Measurement integrity
-
-Record:
-
-- Physical model calls.
-- Actual token counts.
-- Model duration.
-- Generation attempts.
-- Rejections.
-- Correction attempts.
-- Human confirmations.
-- Generated and correctly covered obligations.
-- Approval and publication results.
-
-Do not sum duplicated inference-row telemetry as separate physical calls.
-
-Do not fabricate missing historical measurements.
-
----
-
-# Scope boundaries
-
-Do not introduce:
-
-- New AI agents.
-- Vector databases or new RAG architecture.
-- Database testing support.
-- Major architectural changes.
-- Additional workstreams.
-- New Test Library or Quality Lab functionality belonging to the parallel development track.
-
-Preserve the approved case/journey handoff contract for the parallel Test Library and Quality Lab work.
-
-If contract changes are unavoidable, document backward compatibility and notify the owner through the handover report.
-
-Do not modify existing user UAT records.
-
-Do not relax security or execution policies.
-
----
-
-# Completion deliverables
-
-Produce a concise Package D report containing:
-
-## 1. Root-cause and correction summary
-
-- Confirmed defect.
-- Original cause.
-- Correction.
-- Verification result.
-- Related commit.
-
-## 2. Before-and-after scorecard
-
-For both requirements-assisted and source-only Login projects:
-
-- Discovered obligations.
-- Correctly generated obligations.
-- Unit/API/UI case counts.
-- Correct assertions.
-- Human confirmations.
-- Quality-blocked cases.
-- Approvals.
-- Published scripts.
-- Executed cases.
-- Model calls, tokens and duration.
-
-Where a metric is unavailable, state unavailable. Do not estimate unsupported historical results.
-
-## 3. Independent verification evidence
-
-Provide paths to:
-
-- Regression results.
-- Integration results.
-- Live-model results.
-- Generated case records.
-- Evidence-grounding records.
-- Publication results.
-- Browser screenshots.
-
-Provide sufficient evidence for OMP to independently reproduce the assessment.
-
-## 4. Morning UAT guide
-
-Provide a short practical walkthrough:
-
-- Start/restart application.
-- Verify running build.
-- Create fresh Login project.
-- Run without supplied requirements.
-- Generate Unit/API/UI tests.
-- Inspect quality and assertions.
-- Review and approve.
-- Publish eligible scripts.
-- Identify and resolve remaining coverage gaps.
-
-## 5. Final status
-
-Choose one:
-
-- PASS: Acceptance criteria have been demonstrated.
-- PARTIAL: Material improvements verified, with remaining deficiencies.
-- HOLD: Critical workflow is unreliable or insufficiently verified.
-
-Do not report PASS based solely on implementation completion, mocked tests or successful builds.
-
-Create the final Git checkpoint.
-
----
-
-# Final instruction
-
-The goal is not more code, more information on screens or more AI processing.
-
-The goal is trustworthy test engineering with less human effort.
-
-VATE must eventually distinguish itself from direct OpenCode or Claude Code script generation through systematic coverage, traceability, repeatable verification and defect-based quality improvement.
-
-For this package, prioritize the existing Discovery-to-publication flow.
-
-Perform the smallest effective corrections, demonstrate real functionality, simplify the experience, preserve evidence and stop when the defined work is complete.
-
-Proceed autonomously without waiting for routine intermediate approval.
+The final objective is a stable OPBS application supporting both lightweight and Elasticsearch-based benchmarking, with reliable experimental evidence and a portable package ready for subsequent office server validation.
