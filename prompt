@@ -1,278 +1,703 @@
-# Central Artifact Hub — WP03: Pulp Local Deployment and Functional POC
+# VATE V6 — Package D: Controlled Remediation and Vertical Qualification
 
-## 1. Background
+## Objective
 
-The Central Artifact Hub project evaluates Nexus Repository Community Edition and Pulp as centralized artifact repository solutions for Docker, npm and Python/PyPI.
+Make VATE's existing Discovery and Scenario Engineering functionality reliable, intelligent and practically usable.
 
-Current status:
-- Nexus local WSL2 functional POC completed with documented limitations.
-- Nexus deployed on office Server 59.
-- Nexus office client onboarding and functional validation are progressing independently.
-- Pulp evaluation was previously deferred and is now approved to resume locally.
+This is a controlled remediation and qualification exercise, NOT another architectural redesign or feature expansion.
 
-The objective is to establish a stable, working Pulp deployment and reach a functional POC checkpoint comparable to Nexus before considering office deployment.
+Previous development packages have introduced substantial functionality, but actual UAT continues to reveal:
 
-Review the existing repository, WP03 plan, WORK_STATE.md, DECISION_LOG.md, acceptance inventory and previous evidence. Reuse existing implementation wherever possible.
+- Incomplete or incorrect application understanding.
+- Incorrect semantic classifications.
+- Loss of evidence between Discovery and Scenario Generation.
+- Weak assertions.
+- Unnecessary human confirmations.
+- Incorrect generation eligibility.
+- Confusing coverage information.
+- Complicated user workflows.
+- Insufficient independent verification of backend changes.
 
-## 2. Controlled shutdown of local Nexus
+The priority is to demonstrate that VATE can generate meaningful, trustworthy Unit, API and UI tests through a simple workflow.
 
-Before deploying Pulp, release local resources consumed by Nexus.
+## 1. Baseline and operating instructions
 
-- Confirm that the target environment is the local laptop/WSL2, not office Server 59.
-- Identify project-owned Nexus containers, networks, volumes and deployment configuration.
-- Record current CPU, RAM, disk usage and container status.
-- Gracefully stop local Nexus containers.
-- Preserve Nexus database, persistent volumes, cached artifacts, certificates, configurations, deployment scripts and test evidence.
-- Retain Docker images for future restart unless disk space requires a separately approved cleanup.
-- Document exact restart and recovery commands.
-- Measure available resources after shutdown.
+Start from Package C checkpoint `4c824ad`, or the verified latest descendant.
 
-Do not delete Nexus persistent data or execute global Docker system prune, volume prune or image prune.
+Inspect the working tree, existing architecture, implementation reports, independent assessments and `docs/reviews/current/`.
 
-Do not stop or modify OPBS, ELK or any unrelated workloads.
+Preserve existing projects, source evidence, test cases, approval records and reports.
 
-Do not access, stop, modify or redeploy Nexus on office Server 59. Its client validation activity must continue independently.
+Work autonomously across D0–D4 without waiting for routine approvals.
 
-## 3. Pulp deployment and stabilization
+Create a recoverable Git checkpoint after each stage.
 
-Deploy Pulp within the existing local WSL2 environment.
+Target approximately six hours of total work. Treat stage budgets as planning constraints, not guaranteed durations. Prioritize critical functional defects.
 
-- Review the existing WP03 implementation before making changes.
-- Verify compatible versions of Pulp core, container, npm and Python plugins against official documentation.
-- Use supported installation methods and native capabilities.
-- Pin compatible component versions.
-- Use dedicated project-owned containers, networks, ports and persistent volumes.
-- Configure necessary database, workers, content services and supporting components.
-- Configure secure repository access and TLS.
-- Establish administrative access.
-- Identify and enable the available native administrative web interface, if supported.
-- Verify application health and plugin availability.
-- Resolve installation, dependency, startup, compatibility and configuration issues.
-- Verify service restart and persistent data retention.
+Do not spend the entire time producing assessments or documentation.
 
-Keep the deployment lightweight and suitable for the available local resources.
+### Non-negotiable engineering principles
 
-Do not develop a custom administrative dashboard.
+1. Reuse existing mechanisms before introducing new ones.
+2. Correct defects at their earliest responsible stage.
+3. Do not compensate for incomplete upstream information with unnecessary downstream model calls.
+4. Do not request human input for information already available from reliable evidence.
+5. Never invent application behavior, credentials, selectors or expected values.
+6. Do not introduce additional UI complexity merely because backend functionality exists.
+7. Preserve application-independent design.
+8. Verify actual behavior before declaring completion.
+9. Do not weaken security, quality gates or acceptance criteria to achieve passing results.
+10. Stop developing a feature when its acceptance criteria are satisfied.
 
-## 4. Repository configuration
+---
 
-Establish repositories or distributions for:
+# D0 — Establish the actual baseline
 
-1. Docker Hub/container images.
-2. npm packages.
-3. Python/PyPI packages.
+Suggested budget: 30–45 minutes.
 
-For each ecosystem:
+Before making changes:
 
-- Configure upstream connectivity.
-- Establish on-demand retrieval and persistent caching where natively supported.
-- Provide the correct client access endpoint.
-- Establish package inventory visibility through native UI, API or CLI.
-- Identify available package filtering, version restrictions and access-control mechanisms.
+- Confirm the actual Git checkpoint and running build.
+- Inspect Package C implementation and reported test evidence.
+- Distinguish legacy persisted project data from current implementation defects.
+- Reproduce the critical issues using existing evidence and focused tests.
+- Identify which deficiencies originate from source extraction, LLM understanding, deterministic processing, evidence propagation, generation, validation or presentation.
 
-Explicitly distinguish:
+Review the following reported observations.
 
-- Transparent pull-through caching.
-- On-demand content synchronization.
-- Pre-synchronized repositories.
-- Hosted repositories.
+### Requirements-assisted Login project
 
-Do not treat these mechanisms as equivalent.
+- Missing or weak display-name assertions.
+- Duplicate AI proposals that overlap registered requirements.
+- Incorrect or confusing coverage counts.
+- Quality-unresolved cases appearing in generation-ready or review selection lists.
+- Previously reported approval/publication hash failure.
+- Complicated generation and approval workflows.
 
-Do not synchronize entire public repositories or download large collections of packages.
+### Fresh Login project without supplied requirements using GPT-OSS-120B
 
-Pulp container and npm pull-through caching maturity must be verified for the selected plugin versions. Clearly document technology-preview and unsupported functionality.
+Observed:
 
-## 5. Focused functional validation
+- 21 analyzed facts.
+- 10 capabilities.
+- 7 use cases.
+- 14 proposed requirements.
+- 11 supporting rules.
+- 42 objectives.
+- 24 supported objectives.
+- 8 duplicate objectives.
+- 10 requiring confirmation.
+- Only one generation-ready UI scenario group, checking static Welcome content.
 
-Perform the following practical validations using the same principles as the Nexus local POC.
+The application understanding identified successful login, invalid login, invalid input, profile retrieval, invalid token handling, logout and health monitoring.
 
-| ID | Validation |
-|---|---|
-| P01 | Stable deployment and health checks |
-| P02 | Administrative access and repository inventory visibility |
-| P03 | Docker, npm and PyPI upstream connectivity |
-| P04 | Actual first-time artifact retrieval through Pulp |
-| P05 | Subsequent retrieval from the central cache |
-| P06 | Cache reuse from clean independent clients |
-| P07 | Retrieval of a previously uncached package or image |
-| P08 | Retrieval and caching of a newer version |
-| P09 | Retrieval of an older version of the same artifact |
-| P10 | Package dependencies and Docker image layer retrieval |
-| P11 | Allowed and restricted package validation |
-| P12 | Version-specific restriction validation |
-| P13 | Previously cached artifact restriction or revocation |
-| P14 | Repeatable client configuration and rollback |
-| P15 | Restart and cached data persistence |
-| P16 | Storage and memory utilization |
-| P17 | Actual download source verification |
+Investigate why this understanding did not translate into meaningful generation-ready scenarios.
 
-Validate the applicable scenarios across all three ecosystems.
+### Known false contradiction
 
-Use actual commands such as npm install, pip install and docker pull rather than relying only on HTTP metadata or manifest responses.
+“Username must not be empty or whitespace and must be <= 50 characters.”
 
-Use small packages and lightweight Docker images such as hello-world or BusyBox where suitable.
+versus
 
-For cache validation:
+“The system shall validate usernames to be non-empty, non-whitespace, and at most 50 characters.”
 
-- Confirm whether the artifact was already present in Pulp.
-- Record relevant upstream requests.
-- Use fresh client caches or independent client environments.
-- Distinguish local client-cache hits from Pulp repository-cache hits.
-- Verify artifact versions, checksums and image digests where applicable.
-- Confirm that transitive dependencies are also retrieved through Pulp.
+These statements were classified as contradictory.
 
-Where safely possible, demonstrate simulated upstream unavailability. Do not classify a simulated outage as actual network-level outage qualification.
+### D0 output
 
-## 6. Package governance
+Create a concise defect inventory containing:
 
-Establish what Pulp supports natively regarding:
+- Observed problem.
+- Reproduction status.
+- Root cause or current hypothesis.
+- Affected component.
+- Existing mechanism available for correction.
+- Severity.
+- Intended verification.
 
-- Package allowlists.
-- Package blocklists.
-- Version-specific restrictions.
-- Docker image and tag restrictions.
-- User and repository permissions.
-- Restricting previously cached artifacts.
-- Retaining older approved versions.
+Proceed directly into remediation. Do not stop after assessment.
 
-Demonstrate supported capabilities with small positive and negative tests.
+---
 
-Document unsupported functionality, technology-preview limitations and configuration complexity.
+# D1 — Targeted root-cause corrections
 
-Do not implement custom governance services or security workarounds merely to obtain passing results.
+Suggested budget: 90–120 minutes.
 
-## 7. Client configuration readiness
+Correct demonstrated functional defects. Do not redesign entire subsystems.
 
-Prepare reusable client configuration scripts and instructions similar to the Nexus approach.
+## D1.1 Discovery-to-generation evidence integrity
 
-Support four operations:
+Inspect the complete information flow:
 
-- check
-- setup
-- validate
-- rollback
+Source extraction
+→ application understanding
+→ requirements and evidence
+→ objectives
+→ grouping and eligibility
+→ generation context
+→ generated assertions
+→ quality validation.
 
-Cover:
+For each critical defect, identify the earliest stage where relevant information is lost, misclassified, ignored or contradicted.
 
-- npm registry configuration.
-- Python/pip index configuration.
-- Docker registry configuration.
-- Certificate trust.
-- Existing configuration backup and restoration.
-- Actual package and image installation.
-- Sanitized result collection.
+### Display-name example
 
-Distinguish explicit Docker registry references from transparent Docker Hub mirror configuration.
+The Login application contains behavior relating to authenticated user display names.
 
-Do not perform actual office client deployment during this work package.
+A generated assertion checking only the literal “Welcome” is insufficient when the intended behavior is to display the authenticated user's actual display name.
 
-## 8. Resource management and safety
+Trace available evidence through UI rendering, API response fields, authentication behavior, user data and registered requirements where supplied.
 
-The development environment is a shared office laptop with limited RAM and existing Docker workloads.
+Determine whether:
 
-- Check available CPU, RAM, disk space and ports before deployment.
-- Record resource consumption during and after Pulp startup.
-- Avoid unnecessary parallel services and oversized downloads.
-- Prevent resource exhaustion.
-- Preserve unrelated workloads.
-- Do not modify shared Docker daemon settings without approval.
-- Do not alter host firewall, DNS, hosts files or global certificate trust without approval.
-- Never disable TLS verification.
-- Do not expose credentials, private keys or tokens in configuration packages, reports or logs.
-- If isolation or resource limitations prevent a test, report it as BLOCKED.
+- Discovery failed to extract the relevant dependency.
+- Understanding failed to associate it.
+- Scenario planning discarded it.
+- Generation context omitted it.
+- The model ignored supplied evidence.
+- An authorized expected value is unavailable.
+- Actual implementation conflicts with intended behavior.
 
-Do not deactivate or bypass corporate security controls.
+Fix the responsible stage.
 
-## 9. Testing and reporting discipline
+Do not hardcode “Demo User” or any specific credential into the generic engineering mechanism.
 
-Keep development and testing focused.
+Use authorized parameterized test data.
 
-- Resolve the specific installation or functional issue first.
-- Execute only relevant focused tests after each correction.
-- Avoid repeatedly executing the complete acceptance suite.
-- Reuse existing acceptance criteria and evidence collection mechanisms.
-- Preserve previous Nexus test results.
-- Update existing Pulp acceptance records only when supported by actual evidence.
+## D1.2 Requirements and semantic consolidation
 
-Use the following result classifications:
+Support both:
 
-- PASS — demonstrated with valid evidence.
-- FAIL — executed but did not meet the expected outcome.
-- BLOCKED — environmental or authorization limitation.
-- UNSUPPORTED — capability not provided by the evaluated native implementation.
-- NOT_RUN — not executed.
+- Requirements-assisted discovery.
+- Discovery without externally supplied requirements.
 
-Do not artificially inflate acceptance results.
+Registered requirements remain authoritative statements of business intent.
 
-## 10. Deliverables
+Source-only observations remain evidence of implementation behavior and must not be misrepresented as independently confirmed business requirements.
 
-Provide:
+Correct the known false contradiction using a generalized mechanism.
 
-1. Working, reproducible local Pulp deployment.
-2. Pulp deployment and shutdown/restart scripts.
-3. PULP_QUICK_START.md.
-4. PULP_CLIENT_SETUP.md.
-5. PULP_ADMIN_GUIDE.md.
-6. PULP_STATUS.html.
-7. Sanitized functional test evidence.
-8. Updated acceptance results and evidence index.
-9. Updated WORK_STATE.md and DECISION_LOG.md.
-10. Local Nexus recovery instructions.
-11. Concise resource utilization report.
-12. Office deployment readiness assessment.
+Test:
 
-The HTML status report should contain:
+- Equivalent wording.
+- Negation.
+- Numeric boundaries.
+- Partial overlaps.
+- Genuine contradictions.
+- Related behavior at different test layers.
 
-- Pulp architecture and connected components.
-- Installed versions and plugin maturity.
-- Administrative access URL.
-- Docker, npm and Python repository endpoints.
-- Functional result comparison across ecosystems.
-- Cache-hit and cache-miss evidence.
-- Package governance results.
-- CPU, RAM and storage usage.
-- Known limitations and unresolved issues.
-- Exact manual demonstration steps.
+Safely consolidate equivalent behavior while preserving original identities, evidence and legitimate Unit/API/UI obligations.
 
-## 11. Nexus versus Pulp comparison
+Do not generate redundant requirements or burden users with unnecessary merge decisions.
 
-Prepare a preliminary evidence-based comparison using the existing Nexus local POC results and the new Pulp local POC results.
+## D1.3 Scenario planning and generation eligibility
 
-Compare:
+Inspect and correct:
 
-- Installation complexity.
-- Administrative interface.
-- Docker, npm and Python support.
-- Transparent on-demand caching.
-- New and old version management.
-- Package and version restrictions.
-- Cached artifact revocation.
-- Client configuration complexity.
-- Resource usage.
-- Operational maintenance.
-- Functional maturity and limitations.
+- Weak static-content objectives overriding meaningful behavior.
+- Incorrect positive/negative classifications.
+- Raw source-code expressions presented as business test objectives.
+- Incorrect layer mappings.
+- Incorrect grouping of login failure and authentication behaviors.
+- Duplicate objectives.
+- Generation-ready groups containing actual blockers.
+- Unnecessary human confirmations.
+- All-layer selection that fails to offer meaningful Unit/API/UI generation.
 
-Clearly separate observed results from documented capabilities and unverified expectations.
+A UI control is supporting evidence for a test, not automatically an independent business scenario.
 
-Do not make a final product selection yet.
+Generate complete business journeys where appropriate.
 
-## 12. Completion and stop point
+Separate genuinely independent Unit, API and UI verification obligations.
 
-Complete the local Pulp setup, resolve practical deployment and configuration issues, and establish the focused functional POC.
+Do not force every interaction into an individual test case.
 
-Defer the following:
+## D1.4 Test data and blockers
 
-- Actual office Pulp deployment.
-- Office client-server validation.
-- Full enterprise security qualification.
-- Network-level isolation and direct internet bypass prevention.
-- Production scalability and load testing.
-- Complete 48-case acceptance execution.
-- Additional repository ecosystems beyond Docker, npm and Python.
+Classify actual blockers accurately:
 
-Save the work in the existing repository and maintain a recoverable local checkpoint. Do not push changes remotely without approval.
+- Missing authorized credentials.
+- Missing fixture information.
+- Missing locator evidence.
+- Missing expected outcome.
+- Genuine ambiguity.
+- Source conflict.
+- Unsupported automation.
+- Generation or compilation failure.
 
-Stop at the stable local Pulp functional POC checkpoint and present the consolidated status report for review.
+Perform deterministic feasibility checks before expensive model invocation.
 
-The objective is a practical, reproducible alternative to Nexus, not an exhaustive enterprise qualification on the laptop.
+A missing valid credential fixture must not unnecessarily block unrelated Unit, API or negative UI tests.
+
+Provide specific resolution guidance.
+
+Do not bypass authorization.
+
+## D1.5 Quality validation and correction
+
+Quality review must detect meaningful assertion deficiencies.
+
+However, it is not a substitute for correct upstream engineering.
+
+When evidence is already available, correct the responsible engineering failure automatically where safe.
+
+When actual information is missing, ask for that specific information.
+
+Reject no-op corrections.
+
+Use bounded correction attempts.
+
+Do not introduce additional AI agents or unbounded retry mechanisms.
+
+## D1.6 Lifecycle and status integrity
+
+Independently verify Package C corrections for:
+
+- Canonical case hashing.
+- Approval validity.
+- Major unresolved quality issues blocking approval.
+- Bulk approval eligibility.
+- Publication integrity.
+- Safe recovery of historical records.
+- Status and count consistency.
+- Coverage refresh.
+
+Fix only confirmed remaining defects.
+
+Exercise relevant real API and persistence paths rather than relying exclusively on mocked tests.
+
+### D1 exit criteria
+
+- Known false contradiction corrected.
+- Display-name evidence path understood and corrected where necessary.
+- Meaningful generation eligibility established.
+- Legitimate blockers preserved.
+- No invalid approval accepted.
+- Targeted regression tests pass.
+
+Commit the checkpoint.
+
+---
+
+# D2 — Demonstrate a working vertical flow
+
+Suggested budget: 60–90 minutes.
+
+Before further UX development, establish actual product functionality.
+
+Create two isolated fresh projects using the same Login source revision:
+
+- Project A: With supplied requirements.
+- Project B: Without supplied requirements.
+
+Use the same model configuration where practical. Record actual models used for each AI role.
+
+Do not reuse historical generated cases as evidence that new generation works.
+
+Use actual VATE product APIs and workflow.
+
+Demonstrate:
+
+1. Source discovery.
+2. Application understanding.
+3. Generation of meaningful Unit tests.
+4. Generation of meaningful API tests.
+5. Generation of meaningful UI journeys.
+6. Correct assertions.
+7. Quality validation.
+8. Review and approval.
+9. Publication of eligible scripts.
+10. Representative execution where the existing environment permits it.
+
+Do not bypass corporate execution restrictions.
+
+If a fixture or external authorization is unavailable, explicitly identify the affected cases and continue independent tests.
+
+### Required assertion characteristics
+
+Each meaningful assertion must establish:
+
+- Observable behavior.
+- Expected outcome.
+- Grounding evidence.
+- Correct test layer.
+- Required data.
+- Associated obligation.
+
+A static Welcome assertion does not satisfy authenticated display-name verification.
+
+An HTTP success assertion alone does not satisfy response-content verification.
+
+A click or navigation step alone does not demonstrate functional correctness.
+
+### Benchmark integrity
+
+Use the frozen authentication inventory containing 21 obligations:
+
+- 4 Unit.
+- 10 API.
+- 7 UI.
+
+The inventory is an independent evaluation oracle. Do not inject it into VATE's generation context or manually construct generated outputs from its answers.
+
+For the source-only experiment, record any requirement documents available within the repository itself.
+
+Compare actual generated cases against the independent inventory only after generation.
+
+Measure separately:
+
+- Discovered obligations.
+- Evidence-grounded obligations.
+- Generated cases.
+- Correct assertions.
+- Review-eligible cases.
+- Approved cases.
+- Published scripts.
+- Executed tests.
+
+Do not count requirement mapping or source discovery as meaningful test coverage.
+
+Do not adjust denominators to improve results.
+
+### D2 exit criteria
+
+Demonstrate a meaningful vertical flow across all three test layers, including approval and publication.
+
+Target 21/21 authentication obligations without inventing evidence or changing the benchmark.
+
+If full coverage is not achieved, record the exact missing obligations and root causes.
+
+Do not invest excessive time polishing UI while the critical vertical flow remains broken.
+
+Commit the checkpoint.
+
+---
+
+# D3 — Simplify the user experience
+
+Suggested budget: 60–90 minutes.
+
+Use the verified workflow from D2.
+
+Preserve existing functionality, but remove unnecessary operational complexity from default screens.
+
+The user should not need to understand VATE's internal engineering architecture.
+
+## D3.1 Overview
+
+The screen must answer:
+
+- What is the project status?
+- What requires my attention?
+- What should I do next?
+
+Show a compact summary and primary next action.
+
+Downstream impact should appear prominently only when a source or requirement change has an actionable consequence.
+
+Examples:
+
+- An existing test requires revalidation.
+- An approved script may no longer reflect the source.
+- A new behavior requires testing.
+
+Show affected item, reason and resolution.
+
+Do not display long lists of unchanged or retained records by default.
+
+Move technical history into optional details.
+
+## D3.2 Discovery
+
+Present:
+
+- Application capabilities.
+- Understandable business workflows.
+- Registered or inferred requirements.
+- Genuine questions requiring user input.
+- Continue to Scenario Generation.
+
+Keep evidence accessible upon request.
+
+Hide raw technical identifiers and consolidation mechanics from the ordinary workflow.
+
+Do not require users to manually confirm or merge evidence-grounded information unnecessarily.
+
+## D3.3 Scenario Generation
+
+The primary workflow is:
+
+Select scope
+→ select Unit/API/UI
+→ Generate Test Cases
+→ see results
+→ resolve genuine blockers
+→ Review & Sign Off.
+
+Make the default screen reflect this workflow.
+
+Present clear generated, review-ready and attention-required counts.
+
+Do not expose all objectives, duplicates, technical obligation classifications and validity checks by default.
+
+Keep them available within Advanced Details.
+
+Use a direct Configure Test Data or equivalent action when required.
+
+Ensure generation-ready counts exclude actually blocked items.
+
+## D3.4 Review & Sign Off
+
+Present the test case in a readable test-engineering format:
+
+- Scenario title.
+- Test type and layer.
+- Description.
+- Preconditions.
+- Actions and inputs.
+- Expected outcomes.
+- Requirement/evidence mapping.
+- Quality status.
+
+Keep primary review actions accessible without requiring long scrolling:
+
+- Edit.
+- Approve.
+- Approve and next.
+- Reject.
+- Resolve issue, when applicable.
+
+Use a sticky action area or equivalent accessible design.
+
+Show quality findings prominently for affected cases.
+
+Explain why approval is blocked.
+
+Prevent bulk-selection controls from misleadingly suggesting that ineligible cases can be approved.
+
+## D3.5 Actionable quality findings
+
+Every quality finding must explain:
+
+- What is wrong.
+- Where it is wrong.
+- Why it matters.
+- Relevant evidence.
+- What needs to change.
+- Whether VATE can resolve it automatically.
+- What information the user must provide, if any.
+
+Do not merely report “Quality issue unresolved”.
+
+Do not require the user to manually correct upstream engineering failures when VATE already possesses the necessary evidence.
+
+Distinguish proven output deficiencies from suspected root causes.
+
+## D3.6 Coverage gaps
+
+Replace unexplained lists of interactions and controls with actionable gap information.
+
+Every gap must communicate:
+
+- Missing business or technical behavior.
+- Requirement or supporting evidence.
+- Relevant test layer.
+- Function, endpoint or UI control.
+- Expected verification.
+- Existing coverage deficiency.
+- Appropriate resolution.
+
+Possible resolution actions:
+
+- Generate missing test.
+- Improve existing test.
+- Complete existing journey.
+- Configure test data.
+- Resolve missing evidence.
+- Review changed requirement.
+
+Do not generate duplicate cases simply because an interaction appears in a gap list.
+
+Clearly distinguish discovered, generated, approved, published and executed coverage.
+
+Ensure denominators and counters are consistent.
+
+### D3 design restrictions
+
+- No new major navigation sections.
+- No extensive redesign of the application shell.
+- No redundant explanatory text or status badges.
+- No new technical panels unless essential.
+- Preserve existing project management, publication and execution contracts.
+
+### D3 exit criteria
+
+Perform browser verification of actual workflows.
+
+Capture concise screenshots of:
+
+- Overview.
+- Discovery.
+- Scenario Generation.
+- Test Case Review.
+- Quality finding and its resolution.
+- Coverage gap and its resolution.
+
+Commit the checkpoint.
+
+---
+
+# D4 — Final qualification and morning handover
+
+Suggested budget: 45–60 minutes.
+
+Run final focused regression and integration tests.
+
+Perform a bounded fresh-project qualification where model availability and time permit.
+
+Use the Task Board application as a limited generalization check if practical.
+
+Ensure changes are not dependent on Login-specific naming or hardcoded behavior.
+
+### Acceptance targets
+
+- Authentication discovery: 21/21 obligations.
+- Meaningful assertion coverage: target 21/21.
+- Critical assertion correctness: 100%.
+- Overall assertion correctness: at least 95%.
+- Traceability correctness: at least 95%.
+- Valid approval-to-publication success: 100% for tested eligible cases.
+- Unresolved major findings cannot be approved.
+- No duplicate coverage inflation.
+- All three test layers demonstrated.
+- No regression in existing supported functionality.
+
+These are targets, not predetermined results.
+
+Report actual outcomes, denominators, pending work and blockers.
+
+### Measurement integrity
+
+Record:
+
+- Physical model calls.
+- Actual token counts.
+- Model duration.
+- Generation attempts.
+- Rejections.
+- Correction attempts.
+- Human confirmations.
+- Generated and correctly covered obligations.
+- Approval and publication results.
+
+Do not sum duplicated inference-row telemetry as separate physical calls.
+
+Do not fabricate missing historical measurements.
+
+---
+
+# Scope boundaries
+
+Do not introduce:
+
+- New AI agents.
+- Vector databases or new RAG architecture.
+- Database testing support.
+- Major architectural changes.
+- Additional workstreams.
+- New Test Library or Quality Lab functionality belonging to the parallel development track.
+
+Preserve the approved case/journey handoff contract for the parallel Test Library and Quality Lab work.
+
+If contract changes are unavoidable, document backward compatibility and notify the owner through the handover report.
+
+Do not modify existing user UAT records.
+
+Do not relax security or execution policies.
+
+---
+
+# Completion deliverables
+
+Produce a concise Package D report containing:
+
+## 1. Root-cause and correction summary
+
+- Confirmed defect.
+- Original cause.
+- Correction.
+- Verification result.
+- Related commit.
+
+## 2. Before-and-after scorecard
+
+For both requirements-assisted and source-only Login projects:
+
+- Discovered obligations.
+- Correctly generated obligations.
+- Unit/API/UI case counts.
+- Correct assertions.
+- Human confirmations.
+- Quality-blocked cases.
+- Approvals.
+- Published scripts.
+- Executed cases.
+- Model calls, tokens and duration.
+
+Where a metric is unavailable, state unavailable. Do not estimate unsupported historical results.
+
+## 3. Independent verification evidence
+
+Provide paths to:
+
+- Regression results.
+- Integration results.
+- Live-model results.
+- Generated case records.
+- Evidence-grounding records.
+- Publication results.
+- Browser screenshots.
+
+Provide sufficient evidence for OMP to independently reproduce the assessment.
+
+## 4. Morning UAT guide
+
+Provide a short practical walkthrough:
+
+- Start/restart application.
+- Verify running build.
+- Create fresh Login project.
+- Run without supplied requirements.
+- Generate Unit/API/UI tests.
+- Inspect quality and assertions.
+- Review and approve.
+- Publish eligible scripts.
+- Identify and resolve remaining coverage gaps.
+
+## 5. Final status
+
+Choose one:
+
+- PASS: Acceptance criteria have been demonstrated.
+- PARTIAL: Material improvements verified, with remaining deficiencies.
+- HOLD: Critical workflow is unreliable or insufficiently verified.
+
+Do not report PASS based solely on implementation completion, mocked tests or successful builds.
+
+Create the final Git checkpoint.
+
+---
+
+# Final instruction
+
+The goal is not more code, more information on screens or more AI processing.
+
+The goal is trustworthy test engineering with less human effort.
+
+VATE must eventually distinguish itself from direct OpenCode or Claude Code script generation through systematic coverage, traceability, repeatable verification and defect-based quality improvement.
+
+For this package, prioritize the existing Discovery-to-publication flow.
+
+Perform the smallest effective corrections, demonstrate real functionality, simplify the experience, preserve evidence and stop when the defined work is complete.
+
+Proceed autonomously without waiting for routine intermediate approval.
