@@ -1,119 +1,34 @@
-# VATE — Complete Package D Pending Functional Qualification
+Package D.1 — Mandatory Scope Correction
 
-Start from checkpoint `7c66cd3`.
+Restrict this assignment exclusively to UI test cases and Playwright journey handover.
 
-Package D implementation is acknowledged as a development checkpoint. Functional acceptance remains pending because the required live vertical qualification was not completed.
+Do not modify Unit or API scenario generation, parameterization, eligibility or execution logic.
 
-This is NOT a new development package.
+Implement:
 
-## 1. Resolve qualification prerequisites
+- Placeholder-based UI journey generation.
+- Structured declarations of required UI test data variables.
+- Separation of UI design readiness from execution readiness.
+- Meaningful dynamic assertions without requiring actual runtime values during scenario generation.
+- Backward compatibility with existing fixture-backed UI journeys.
+- A stable journey contract for downstream Playwright script generation.
 
-- Inspect the existing approved model configuration and configure an isolated qualification workspace using the supported mechanism.
-- Preserve existing projects and global settings.
-- Do not expose model credentials or authentication secrets.
-- Investigate the HTTP 422 secret fixture registration failure.
-- Inspect the actual API schema and determine whether the problem is an invalid qualification request or a product defect.
-- Correct the responsible component only.
-- Use existing authorized demo test data and secure fixture handling.
-- Resolve the missing `openpyxl` test dependency through the approved environment setup if available.
+Provide representative UI journey samples:
 
-If external authorization is genuinely unavailable, report it explicitly. Do not bypass it.
+1. Successful login with dynamic display-name verification.
+2. Invalid credentials with expected error verification.
+3. Short-password validation.
+4. Unauthorized access and redirection.
+5. Logout with session cleanup verification.
 
-## 2. Complete D2 live qualification
+Include both parameterized and existing fixture-backed examples.
 
-Use two fresh isolated Login projects:
+Preserve all existing Unit and API functionality and run relevant regression checks.
 
-A. With supplied requirements.
+Keep the variable declaration contract reusable across test layers for future integration, but do not implement additional layers now.
 
-B. Without supplied requirements.
+Timebox this correction to 45–60 minutes.
 
-Use the same configured model and source revision for both wherever practical. Record models used by each AI role.
+The immediate objective is to unblock Rachit's independent development of Test Data, Playwright script generation, UI execution and UI Quality Lab.
 
-Run the actual VATE workflow:
-
-1. Discovery.
-2. AI application understanding.
-3. Objective identification.
-4. Generate meaningful Unit tests.
-5. Generate meaningful API tests.
-6. Generate meaningful UI journeys.
-7. Quality validation.
-8. Review and approval using the actual gated workflow.
-9. Script publication.
-10. Representative execution where permitted.
-
-Do not substitute manually constructed test cases for VATE-generated cases.
-
-Do not bypass quality gates or manufacture approval records.
-
-If human authorization or sign-off is required, preserve the cases in their actual pending state.
-
-## 3. Verify the Package D corrections
-
-Specifically verify:
-
-- Equivalent username rules are not classified as contradictions.
-- Genuine contradictions remain correctly identified.
-- Single-best automatic target selection does not eliminate legitimate cross-layer requirement mappings.
-- Dynamic display-name verification is evidence-grounded in both operating modes where evidence is available.
-- The generated assertion does not merely check static Welcome text.
-- Valid login, invalid credentials, invalid input, profile retrieval, session behavior and logout are represented correctly.
-- Missing authorized credentials block only dependent tests.
-- Selecting all layers produces appropriate Unit, API and UI tests.
-- Unresolved major quality findings cannot be approved.
-- Valid approved cases can be published without hash-related failures.
-
-Verify actual generated outputs, not merely plan summaries.
-
-## 4. Independent obligation assessment
-
-Use the existing frozen 21-obligation authentication inventory strictly as an evaluation oracle, never as generation input.
-
-For each obligation, record:
-
-- Discovered.
-- Correctly grounded.
-- Meaningful test generated.
-- Assertion correct.
-- Review eligible.
-- Approved.
-- Published.
-- Executed.
-- Missing or blocked reason.
-
-Do not infer coverage from raw objective counts.
-
-## 5. Scope and time limit
-
-This is a focused qualification exercise.
-
-Target approximately 90 minutes of active investigation and implementation, plus necessary bounded live-model processing time.
-
-Do not redesign Discovery, Scenario Engineering or the UI.
-
-Fix only defects directly preventing the required functional qualification.
-
-Do not introduce new architecture or functionality.
-
-Avoid repeated uncontrolled model experiments.
-
-## 6. Deliverable
-
-Update `docs/reviews/package-d-qualification.md` with:
-
-- Actual live qualification results.
-- Both project configurations.
-- Per-layer generated test counts.
-- Per-obligation coverage.
-- Assertion correctness.
-- Approval and publication results.
-- Model calls, tokens and duration.
-- Remaining blockers.
-- Evidence locations.
-- Final Git checkpoint.
-
-Provide a concise terminal summary and an honest verdict: PASS, PARTIAL or HOLD.
-
-Do not report completion merely because prerequisites, deterministic tests or browser checks pass.
-
-The objective is to finish the pending functional verification of Package D. Stop when that is established or a genuine external blocker prevents further progress.
+Complete the minimum necessary changes, document the handover contract, commit and stop.
