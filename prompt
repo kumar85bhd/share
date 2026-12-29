@@ -1,267 +1,918 @@
-# VATE — Focused Traceability Simplification and Correction
+# VATE — Scenario Engineering: Functional and UX Closure
 
 ## 1. Objective
 
-Implement a simple, reliable, traditional bidirectional Requirements Traceability Matrix (RTM).
+Act as a Principal AI Test Engineering Architect, Senior Product Designer, Full-Stack Developer and QA Lead.
 
-The experience should be familiar to test engineers accustomed to conventional test management tools such as Jira-based test management and ALM/Quality Center.
+Complete one focused remediation round of the existing Scenario Engineering functionality.
 
-Do not reproduce proprietary interfaces. Follow VATE's existing visual design.
+The objective is to deliver a simple, intelligent and scalable test engineering workflow that generates meaningful Unit, API and UI test cases without requiring the user to manually manage intermediate engineering artifacts.
 
-The priority is accurate traceability, simplicity and usability, not advanced visualization or additional AI capabilities.
+This is not another architecture redesign.
+
+We have already completed multiple development packages. Despite these changes, actual UAT continues to show that Scenario Engineering exposes individual controls, objectives, confirmations, classifications and technical information rather than presenting meaningful test cases in a familiar test management workflow.
+
+Both the underlying engineering behavior and the user experience must be corrected.
+
+Merely collapsing, hiding or renaming existing panels is insufficient if the operational workflow remains complicated.
+
+---
 
 ## 2. Baseline and parallel development
 
-- Start from Git checkpoint `45444ae` or the latest agreed committed successor.
-- Record the exact starting checkpoint.
-- Create a separate branch named `feature/traceability-mvp`.
-- Use an independent Git worktree or workspace.
-- Preserve existing project records and evidence.
-- Use the `k_test_004` handover project for verification.
+Start from checkpoint `45444ae`, or its verified latest committed successor.
 
-OpenCode is independently working on Discovery and Scenario Engineering.
+Record:
 
-Rachit is independently working on Test Library and Execution.
+- Git branch and commit.
+- Application version.
+- Actual running frontend build.
+- Relevant current qualification results.
 
-Do not modify their functionality or independently change shared contracts. If a shared backend change is unavoidable, isolate it and document it for integration.
+Review:
 
-## 3. Correct existing traceability deficiencies
+- `docs/reviews/current/integration-readiness-review-omp.md`
+- `docs/reviews/package-d-qualification.md`
+- Previous independent assessments under `docs/reviews/current/`
+- Frozen authentication obligation inventory.
+- Existing Scenario Engineering architecture and journey contracts.
+- Existing `k_test_004` handover project.
 
-Inspect the actual persisted requirement, case, assertion, approval, publication and execution relationships.
+Parallel work:
 
-The current Traceability screen reports AUTH-004 and AUTH-008 as gaps despite existing approved UI cases apparently verifying relevant behavior.
+- OMP is implementing simplified bidirectional Traceability.
+- Rachit is implementing Test Library and Playwright Execution.
+- This assignment owns Discovery-to-Scenario behavior, Scenario Generation and Review & Sign Off.
 
-Investigate and correct the underlying cause.
+Do not modify their branches, project records or downstream contracts independently.
 
-Support genuine many-to-many traceability:
+Use an isolated development and qualification workspace.
 
-- One requirement can map to multiple test cases.
-- One test case can map to multiple requirements.
-- Secondary requirement associations must not be ignored.
-- Unit, API and UI relationships must remain distinct.
-- Duplicate links must not inflate counts.
-- Superseded or invalid revisions must not appear as current coverage.
+Preserve existing user projects and historical evidence.
 
-Do not infer verified requirement coverage merely from a scenario title, description or keyword similarity.
+Standalone Quality Lab development has been deferred. Retain existing quality validation within Scenario Engineering.
 
-Distinguish an explicit requirement link from evidence that the linked assertion meaningfully verifies the requirement.
+---
 
-Reuse existing evidence and mapping mechanisms. Do not introduce additional AI calls.
+## 3. Confirmed UAT findings
 
-## 4. UI design — strict simplicity
+### 3.1 Excessive intermediate objectives
 
-Provide only two primary views within the existing Traceability tab:
+The latest user-observed Login project displays:
 
-- By Requirement.
-- By Test Case.
+- 59 objectives.
+- 51 unique obligations.
+- 8 duplicate objectives.
+- 7 objectives requiring confirmation.
+- 44 supported objectives in one section.
+- 34 supported objectives in another section.
+- 2 existing test cases.
+- 2 ready scenario groups.
+
+The issue is not necessarily the internal objective count.
+
+The problem is that users must inspect and potentially confirm intermediate engineering artifacts individually.
+
+Such a workflow will not scale to real applications containing hundreds or thousands of source elements.
+
+### 3.2 Individual controls presented as objectives requiring user confirmation
+
+The current Objective and Confirmation workspace exposes items such as:
+
+- Enter Username.
+- Enter Password.
+- Activate Sign in.
+- Login error.
+- Welcome.
+- Activate Log out.
+
+The user is asked to provide expected behavior and a confirmation reason.
+
+Most of these items should be automatically associated with meaningful functional journeys.
+
+Users should not have to manually construct business behavior from individual controls already discovered by VATE.
+
+### 3.3 Incorrect grouping
+
+The user observed:
+
+- A scenario titled “Login with valid credentials” classified as negative and associated with password-length rejection requirements.
+- Logout linked to apparently unrelated password validation requirements.
+- An end-to-end journey with zero retained interaction steps.
+- Objectives marked Needs confirmation and Ready for detailed generation simultaneously.
+
+Investigate and correct the actual underlying causes.
+
+Determine whether any of these issues originate from historical persisted data rather than the current implementation.
+
+### 3.4 Generation reliability
+
+The latest independent assessment reports:
+
+- Six live-generated drafts.
+- All six required quality improvement.
+- Automatic correction failed through invalid response envelopes or unchanged operations.
+- Five of seven reported technical generation attempts rejected with “No safe source template”.
+- Source-only qualification produced zero selected UI scenario groups.
+- UI journeys omitted meaningful navigation or session assertions before human editing.
+
+### 3.5 Generation efficiency
+
+A recent UI journey job took 979.68 seconds.
+
+Investigate wasted model calls, unnecessary retries, repeated context construction and rejection paths.
+
+Do not assume that adding additional models or processing stages will improve the result.
+
+### 3.6 Review workflow
+
+The user has repeatedly reported that:
+
+- Reviewing and approving cases requires unnecessary scrolling.
+- Too much information is exposed.
+- Quality findings are difficult to resolve.
+- Individual approvals are cumbersome.
+- Test cases are not consistently presented in familiar step/action/expected-outcome format.
+
+Correct these issues in the real application.
+
+---
+
+# 4. Required functional workflow
+
+The user-facing workflow must be:
+
+1. Select application scope.
+2. Select Unit, API and UI test layers.
+3. Generate Test Cases.
+4. Review actual generated test cases.
+5. Resolve genuine exceptions.
+6. Approve or reject individual or multiple cases.
+7. Continue to Test Library.
+
+The following engineering activities should execute automatically behind generation where applicable:
+
+- Objective identification.
+- Evidence acquisition.
+- Semantic consolidation.
+- Duplicate detection.
+- Scenario grouping.
+- Test planning.
+- Interaction association.
+- Test data requirement identification.
+- Assertion generation.
+- Initial quality validation.
+- Bounded automatic correction.
+
+Do not require the user to manually trigger or confirm each internal activity.
+
+Reuse the existing pipeline, jobs and services wherever possible.
+
+The primary Generate Test Cases action should orchestrate the necessary existing stages.
+
+If objectives are already current for the selected source revision and scope, reuse them.
+
+Avoid unnecessary rediscovery and repeated model processing.
+
+---
+
+# 5. Correct the distinction between objective, interaction and test case
+
+## 5.1 Internal objectives
+
+An objective is an internal engineering artifact used to identify behavior or verification requirements.
+
+Objectives may include:
+
+- Source facts.
+- Business rules.
+- Technical constraints.
+- UI interactions.
+- Expected outcomes.
+- Boundary conditions.
+- Negative conditions.
+
+Retain their internal identity, evidence, provenance and inspection capability.
+
+Do not require ordinary users to manage the complete objective inventory.
+
+## 5.2 UI interactions
+
+Individual controls and actions should normally become steps within functional journeys.
+
+Examples:
+
+- Username field → input step.
+- Password field → input step.
+- Sign-in button → submission step.
+- Login error → expected outcome.
+- Welcome heading → assertion target.
+- Logout button → action step.
+
+Do not generate separate test cases merely because controls exist.
+
+Generate a standalone control-level test only when the control has an independent behavior that genuinely warrants verification.
+
+## 5.3 Meaningful test cases
+
+A test case must have:
+
+- Clear functional purpose.
+- Test layer.
+- Positive, negative, boundary or other applicable category.
+- Description.
+- Preconditions.
+- Ordered actions and inputs.
+- Meaningful expected outcomes.
+- Required test data.
+- Requirement and/or source-evidence associations.
+
+A case should represent an observable behavior, not merely an interaction.
+
+## 5.4 Grouping integrity
+
+Correct grouping so that:
+
+- Successful-login cases do not contain contradictory negative-login expectations.
+- Short-password validation is associated with appropriate boundary or negative cases.
+- Logout is not associated with unrelated password-validation behavior.
+- Requirements are associated according to meaningful actions and assertions.
+- UI journeys contain necessary interactions and outcomes.
+- Unit and API obligations are not inadvertently discarded when generating UI journeys.
+
+Preserve distinct obligations across test layers.
+
+Do not achieve grouping improvements by removing legitimate test coverage.
+
+---
+
+# 6. Discovery-to-generation evidence integrity
+
+Inspect the current information flow:
+
+Source extraction → Application understanding → Requirement and evidence associations → Objectives → Scenario grouping → Eligibility → Generation context → Generated test case → Quality validation.
+
+For each confirmed deficiency, identify the earliest stage where necessary information is lost, ignored or incorrectly classified.
+
+Reuse existing information before adding more extraction or model calls.
+
+## 6.1 Requirements-assisted mode
+
+When requirements are supplied:
+
+- Preserve registered requirements as authoritative intended behavior.
+- Use source evidence to determine supported implementation paths and automation targets.
+- Detect actual conflicts.
+- Do not silently rewrite requirements.
+- Avoid duplicate inferred requirements.
+
+## 6.2 Source-only mode
+
+Requirements must remain optional.
+
+When no external requirements are supplied:
+
+- Generate evidence-grounded test cases from observed implementation behavior.
+- Distinguish observed behavior from confirmed business intent.
+- Do not require users to approve artificial requirements before meaningful generation.
+- Surface genuine uncertainty only when necessary.
+
+The source-only Login application must not be reduced to isolated static Welcome checks or zero meaningful UI scenario groups.
+
+## 6.3 Dynamic data and expected outcomes
+
+Investigate the existing display-name weakness.
+
+Where supported by source and authorized data:
+
+- Trace dynamic values from their origin through application state, API responses and UI rendering.
+- Preserve this relationship in the scenario.
+- Generate assertions against trusted expected values.
+
+Do not use actual observed output as its own expected value.
+
+Do not invent credentials, locators, test data or expected outcomes.
+
+---
+
+# 7. Test generation across Unit, API and UI
+
+Selecting all three layers must trigger appropriate generation for all three layers.
+
+The primary action must not silently prioritize UI journeys and leave technical obligations unprocessed.
+
+## Unit
+
+Generate meaningful isolated function tests with appropriate inputs, outputs, exceptions and boundary conditions.
+
+Raw code expressions are supporting evidence, not complete user-facing test descriptions.
+
+## API
+
+Generate meaningful endpoint tests covering applicable:
+
+- Request validation.
+- Response status.
+- Response body.
+- Authentication and authorization.
+- Error behavior.
+- Boundary conditions.
+
+Investigate “No safe source template” rejections.
+
+Correct demonstrated template, context or compiler deficiencies without weakening execution safety.
+
+## UI
+
+Generate complete user journeys with applicable:
+
+- Navigation.
+- Inputs.
+- Interactions.
+- Observable expected outcomes.
+- State and session assertions.
+
+For the Login application, resulting UI cases should cover relevant behaviors such as:
+
+- Successful login.
+- Invalid credentials.
+- Invalid input.
+- Authenticated display-name verification.
+- Unauthorized access.
+- Logout.
+
+These examples describe expected functional categories, not hardcoded generation outputs.
+
+Do not invent behaviors unsupported by the application.
+
+---
+
+# 8. Test data and generation readiness
+
+Simplify the dependency between Scenario Engineering and actual fixture values.
+
+A generated test case should identify required data and preserve references to applicable inputs and expected values.
+
+Use the existing fixture and journey contract.
+
+Where supported safely:
+
+- Allow test design to proceed with declared runtime data dependencies.
+- Reuse compatible existing authorized fixtures.
+- Generate deterministic negative and boundary inputs.
+- Identify missing data using understandable descriptions.
+
+Maintain the distinction between:
+
+- Design readiness.
+- Test data availability.
+- Execution readiness.
+
+Missing runtime credentials should not unnecessarily block otherwise well-defined scenarios.
+
+However, unknown expected business behavior must not be disguised as a placeholder.
+
+Do not bypass credential authorization, fixture approval or existing security gates.
+
+Do not implement a separate test data framework.
+
+Preserve compatibility with Rachit's Test Library and Execution work.
+
+---
+
+# 9. Embedded quality validation and correction
+
+Quality validation is an integral part of Scenario Engineering.
+
+It is not a separate user activity.
+
+Before a generated test is presented as ready for review, validate:
+
+- Relevance to intended behavior.
+- Correct test layer.
+- Meaningful assertions.
+- Completeness of necessary actions.
+- Grounded expected outcomes.
+- Data dependency consistency.
+- Evidence-backed automation targets.
+- Duplicate or contradictory behavior.
+
+## 9.1 Automatic correction
+
+Correct the confirmed failure modes:
+
+- Invalid correction response envelopes.
+- Unchanged or ineffective operations.
+- Missing grounding context.
+- Correction outputs incompatible with the existing compiler.
+
+When information is available, VATE should correct the problem automatically where safe.
+
+Use bounded correction attempts and deterministic validation.
+
+Do not use repeated retries as a substitute for correcting the underlying issue.
+
+## 9.2 Genuine human input
+
+Ask the user only when necessary, such as:
+
+- Conflicting authoritative requirements.
+- Unknown business behavior.
+- Missing information required to define an independent expected outcome.
+- Authorization or test data that cannot be safely derived.
+
+Consolidate related uncertainties into meaningful business-level questions.
+
+Do not ask the user to explain the expected result of every ordinary button click or text entry.
+
+## 9.3 Approval integrity
+
+Preserve Package C and D canonical hashing and quality gates.
+
+Unresolved major quality findings must not be silently approved.
+
+Inspect any exceptional quality override mechanism and ensure it requires appropriate authorization, specific rationale and auditable evidence.
+
+Do not manufacture approval records.
+
+---
+
+# 10. Scenario UX — mandatory design specification
+
+Implement a compact, familiar test management experience using VATE's existing design system.
+
+Do not introduce unnecessary navigation or visual complexity.
+
+## 10.1 Primary views
+
+Retain two primary working views:
+
+- Generate Test Cases.
+- Review & Sign Off.
+
+If existing Coverage functionality must remain available for compatibility, present it as an optional link or detail view rather than adding another primary workflow burden.
+
+OMP owns the separate Traceability implementation. Do not redesign Traceability.
+
+## 10.2 Generate Test Cases — default view
+
+The default screen should contain:
+
+- Scope selector.
+- Unit, API and UI layer selection.
+- One primary Generate Test Cases action.
+- Compact generation progress or results.
+- Meaningful test plan grouped by business capability.
+- Genuine blockers requiring user attention.
+- Continue to Review & Sign Off when generated cases exist.
+
+Illustrative layout:
+
+```text
+Scenarios
+
+Generate Test Cases | Review & Sign Off
+
+Scope: [Entire application]
+
+Test layers: [✓ Unit] [✓ API] [✓ UI]
+
+[Generate Test Cases]
+
+Application Test Plan
+
+Capability              Unit     API     UI
+Authentication            3        4       2
+Input validation          3        2       1
+Session management        2        3       2
+User profile              1        1       1
+Health monitoring         1        1       -
+
+Needs attention (1)
+Valid test account required for execution.
+[Configure Test Data]
+
+[Review Generated Cases]
+
+Advanced Details
+```
+
+These counts are illustrative only. Display actual computed results.
+
+Keep the default screen compact.
+
+Do not display long inventories of controls, objectives, validity checks, duplicate classifications and consolidation records.
+
+## 10.3 Advanced Details
+
+Preserve existing functionality for inspecting:
+
+- Objectives.
+- Evidence.
+- Validity checks.
+- Rejected generation attempts.
+- Duplicate classifications.
+- Internal planning details.
+
+Place these behind collapsed Advanced Details.
+
+The ordinary workflow must not depend on opening this area.
+
+Do not merely hide required manual confirmation operations there. Remove unnecessary confirmation requirements from the operational workflow itself.
+
+## 10.4 Review & Sign Off
+
+Use a familiar list-and-detail test management workspace.
+
+Left pane:
+
+- Search.
+- Layer and review-status filters.
+- Test case ID.
+- Test case title.
+- Test type.
+- Review status.
+- Selection checkbox.
+
+Right pane:
+
+- Scenario title.
+- Test type and layer.
+- Description.
+- Preconditions.
+- Actions and inputs.
+- Expected outcomes.
+- Requirement mapping.
+- Required test data.
+- Quality findings when applicable.
+
+Present steps in a clear table:
+
+```text
+Step | Action and Input | Expected Outcome
+```
+
+Keep primary review actions visible and accessible without unnecessary scrolling:
+
+- Edit.
+- Approve.
+- Approve and Next.
+- Reject.
+
+Provide a clear resolution action when a correctable quality blocker exists.
+
+Approval actions must remain available in a stable position while reviewing longer test cases.
+
+## 10.5 Bulk operation
+
+Support:
+
+- Select all eligible cases in the current filtered view.
+- Approve selected eligible cases.
+- Reject selected cases with a rationale.
+
+Do not require a reason for ordinary approval.
+
+Do not include quality-ineligible cases in eligible bulk approval counts.
+
+If the user selects ineligible cases, clearly explain their exclusion.
+
+## 10.6 Quality findings
+
+Show findings only when relevant.
+
+Each finding should communicate:
+
+- Affected step or assertion.
+- Problem.
+- Why it matters.
+- Available evidence.
+- Recommended or available resolution.
+
+Automatically resolve issues when the system already possesses the necessary evidence and correction is safe.
+
+Do not show raw model reasoning or unnecessary internal identifiers.
+
+## 10.7 UI restrictions
+
+Do not introduce:
+
+- Multiple summary dashboards.
+- Large instructional banners for ordinary actions.
+- Redundant status badges.
+- Decorative cards.
+- Repeated requirement descriptions.
+- Technical terminology when ordinary test engineering language is sufficient.
+- Additional primary navigation sections.
+
+Use consistent, compact and readable typography.
+
+Avoid awkward label wrapping, nested scroll areas and excessive empty space.
+
+The user must be able to understand the workflow without reading a separate manual.
+
+---
+
+# 11. Scalability and efficiency verification
+
+The application must not scale human review effort in proportion to the number of discovered controls.
+
+Verify that:
+
+- Large internal objective inventories remain hidden from the ordinary workflow.
+- Supported objectives can be processed automatically.
+- Genuine uncertainties are consolidated.
+- Scope and layer filters behave correctly.
+- Existing cases and objective inventories are reused appropriately.
+- Repeated generation does not create unnecessary duplicates.
+- A large number of test cases remains searchable and usable.
+
+Use a deterministic larger synthetic inventory to verify interface behavior and grouping scalability.
+
+Clearly distinguish synthetic scalability verification from live real-application qualification.
+
+Record actual physical model calls, tokens, durations, rejected attempts and correction attempts.
+
+Do not aggregate duplicate telemetry rows as separate calls.
+
+---
+
+# 12. Mandatory functional acceptance
+
+Create fresh isolated Login projects:
+
+Project A: With supplied requirements.
+
+Project B: Without supplied requirements.
+
+Use the same source revision and comparable model configuration where practical.
+
+Preserve existing user projects.
+
+Exercise the actual application workflow through its APIs and frontend.
+
+Do not manually manufacture generated cases to satisfy acceptance.
+
+Verify the following:
+
+1. The user can initiate generation through one primary action.
+2. Objective identification and grouping happen automatically.
+3. Supported individual UI interactions do not require separate human confirmation.
+4. Meaningful test cases are generated across Unit, API and UI.
+5. Correct positive, negative and boundary classifications are demonstrated.
+6. Unrelated requirements are not associated with journeys.
+7. Complete UI journeys include meaningful actions and outcomes.
+8. Source-only mode generates meaningful cases without mandatory external requirements.
+9. Runtime data dependencies are identified clearly.
+10. Known expectations are not weakened into arbitrary placeholders.
+11. Quality findings are detected and corrected automatically where feasible.
+12. Unresolved major findings prevent ordinary approval.
+13. Individual and bulk approval work.
+14. Scenario counts, filters and readiness states are consistent.
+15. Approved-case output remains compatible with Test Library and Execution.
+16. Historical user projects are not modified.
+17. Existing fixture-backed cases remain supported.
+
+Use the frozen 21-obligation authentication inventory solely for independent evaluation.
+
+Do not inject benchmark answers into generation prompts or hardcode benchmark-specific outcomes.
+
+Report separately:
+
+- Discovered obligations.
+- Meaningfully generated obligations.
+- Assertion correctness.
+- Unit/API/UI case counts.
+- Cases requiring human editing.
+- Actual correction success.
+- Human confirmations.
+- Review-eligible and approved cases.
+
+Target complete supported obligation coverage and 100% critical assertion correctness.
+
+Report actual results even if the target is not achieved.
+
+Perform a bounded Task Board generalization check if practical.
+
+---
+
+# 13. Mandatory browser screenshots
+
+Screenshots are a required acceptance deliverable, not optional documentation.
+
+Use the actual built frontend and real persisted qualification state.
+
+Do not create mockups or manually fabricated UI data and present them as live qualification evidence.
+
+Capture screenshots at a consistent desktop viewport, approximately 1440 × 900 where practical.
+
+Required screenshots:
+
+1. Scenario Generation before generation starts.
+2. Scope and Unit/API/UI selection.
+3. Generated test plan grouped by business capability.
+4. Generated test cases with real per-layer results.
+5. A genuine blocker and its resolution, where one exists.
+6. Review & Sign Off showing a complete successful-login case.
+7. Review of a negative or boundary UI case.
+8. Review of a meaningful Unit case.
+9. Review of a meaningful API case.
+10. Bulk selection and eligible approval.
+11. Quality finding and resolution behavior, if encountered.
+12. Advanced Details collapsed in the ordinary workflow.
+13. Source-only project showing meaningful generated results.
+14. Final post-approval state.
+
+If a required state cannot be achieved, explicitly record it as not demonstrated and explain why.
+
+Do not fabricate passing screenshots.
+
+Store screenshots in a durable, organized qualification directory.
+
+Redact sensitive data and ensure no credentials are visible.
+
+Verify:
+
+- No JavaScript page errors.
+- No clipping or unintended horizontal overflow.
+- Accessible approval actions.
+- Readable test steps and expected outcomes.
+- Correct counts and filters.
+- Working navigation and controls.
+
+---
+
+# 14. Regression and integration requirements
+
+Run relevant existing regression suites, including Package C and D tests.
+
+Add focused regression coverage for:
+
+- Incorrect journey grouping.
+- Wrong-layer associations.
+- Control-to-journey composition.
+- Automated objective processing.
+- Conflicting eligibility states.
+- Source-only case generation.
+- Dynamic assertion grounding.
+- Correction response handling.
+- Bulk approval.
+- Count consistency.
+- Backward-compatible journey output.
+
+Use deterministic tests for repeatable mechanisms and bounded live-model tests for actual generation behavior.
+
+A successful build or mocked test suite alone is not sufficient to establish functional acceptance.
+
+Do not claim independent qualification solely from tests written against the implementation during this assignment.
+
+Preserve evidence for OMP's subsequent read-only assessment.
+
+---
+
+# 15. Deliverable — full implementation and verification report
+
+Create:
+
+`docs/reviews/scenario-engineering-closure.md`
 
 Include:
 
-- Search.
-- Relevant layer or status filters where useful.
-- Export.
+## A. Baseline
 
-Reuse existing visual components.
+- Starting and final Git checkpoints.
+- Application version.
+- Source and model configuration.
+- Existing architecture inspected.
 
-Do not introduce summary dashboards, charts, additional navigation, redundant headings, excessive badges or explanatory text.
+## B. Complete implementation details
 
-### View A — By Requirement
+For each actual change:
 
-Default view.
+- User-observed problem.
+- Reproduction evidence.
+- Confirmed root cause, or clearly identified unresolved hypothesis.
+- Previous behavior.
+- New behavior.
+- Files and components modified.
+- Relevant backend/API changes.
+- Frontend changes.
+- Contract compatibility.
+- Verification results.
 
-Display a compact table:
+Include enough implementation detail for an independent reviewer to inspect the changes.
 
-| Requirement ID and title | Unit | API | UI |
-|---|---|---|---|
-| AUTH-001 — Valid login | 2 | 1 | 1 |
-| AUTH-004 — Display user name | N/A | N/A | 1 |
+## C. Before-and-after workflow
 
-The values represent distinct linked current test cases. The counts above are illustrative, not expected benchmark results.
+Document:
 
-Each nonzero count must be clickable.
+- Previous user steps.
+- New user steps.
+- Removed manual operations.
+- Remaining exceptional human operations.
 
-Use consistent presentation:
+## D. Functional qualification scorecard
 
-- Number: Linked test cases.
-- 0: No linked tests for an applicable layer.
-- N/A: Layer explicitly determined not applicable.
-- Unknown: Applicability has not been established.
+Compare requirements-assisted and source-only operation.
 
-Do not assume that every requirement must have Unit, API and UI tests.
+Include:
 
-Do not display N/A merely because a test case does not exist.
+- Actual coverage against the frozen benchmark.
+- Generated cases by layer.
+- Correct assertions.
+- Manual edits.
+- Human confirmations.
+- Automatic correction results.
+- Model calls, tokens and duration.
 
-### Requirement drill-down
+## E. Generated test case examples
 
-Clicking a test count opens a compact detail panel showing:
+Provide actual generated case records or sanitized exports demonstrating:
 
-- Test case ID and title.
-- Review or approval status.
-- Published script, if available.
-- Latest execution result.
+- Unit.
+- API.
+- UI positive.
+- UI negative or boundary.
 
-Allow direct navigation to the existing Scenario Review or Test Library record.
+Include their actions, inputs, expected outcomes and data dependencies.
 
-Do not recreate the entire test case review or script viewer inside Traceability.
+## F. Screenshot evidence
 
-### View B — By Test Case
+Provide:
 
-Display a compact table:
+- Screenshot filename and path.
+- Screen or workflow demonstrated.
+- Relevant project and source revision.
+- Functional verification result.
 
-| Test case ID and title | Layer | Linked requirements | Latest result |
+## G. Regression and browser results
 
-Requirements must be clickable.
+Record actual tests executed, results and limitations.
 
-Support multiple requirement associations without duplicating the test case row.
+## H. Open issues
 
-Allow users to navigate directly to the corresponding requirement, scenario or existing detail view.
+Classify remaining findings:
 
-## 5. Source-only projects
+- Release-blocking.
+- Important but nonblocking.
+- Deferrable.
 
-Requirements are optional in VATE.
+## I. Final verdict
 
-For projects without supplied requirements:
+Use:
 
-- Use existing discovered behaviors or inferred requirements as traceability anchors where available.
-- Clearly distinguish inferred behavior from registered business requirements.
-- Do not create artificial authoritative requirements.
-- Preserve source evidence relationships.
+- PASS — required functionality and usability demonstrated.
+- PARTIAL — material improvements demonstrated but acceptance incomplete.
+- HOLD — critical functionality remains unreliable or unverified.
 
-The same simplified views should remain usable.
+Do not declare success based solely on code changes, deterministic tests or successful frontend builds.
 
-## 6. Coverage and lifecycle consistency
+---
 
-Ensure the Traceability matrix correctly distinguishes:
+# 16. Scope and time constraints
 
-- Linked test case.
-- Approved test case.
-- Published executable script.
-- Executed script.
-- Latest pass or fail result.
+Target three to four hours of focused engineering, with bounded live qualification time.
 
-A linked or approved test case is not equivalent to runtime verification.
+Treat this as a planning target, not a reason to omit acceptance evidence or falsely report success.
 
-If a test case verifies only part of a requirement, preserve that distinction in its details rather than claiming complete requirement coverage.
+Prioritize:
 
-Do not introduce competing coverage calculations.
-
-Reuse or correct existing shared read models where practical, and document any remaining inconsistencies for the integration owner.
-
-## 7. Existing advanced functionality
-
-Preserve existing advanced functions and records internally.
-
-Remove the following from the default Traceability navigation:
-
-- Separate Coverage and Gaps dashboard.
-- Impact Analysis.
-- History and Audit.
-- Advanced Graph and Revision Explorer.
-
-Retain access to necessary existing functions under a compact Advanced Details entry if practical.
-
-Do not spend time redesigning these advanced features.
-
-## 8. Export
-
-Reuse the existing CSV export mechanism.
-
-Export must reflect the selected view and applicable filters.
-
-Ensure requirement IDs, test case IDs, layer, approval status, script references and execution results are represented accurately.
-
-Do not expose credentials or sensitive test data.
-
-Excel export may be retained if already supported. Do not introduce a new dependency solely for this assignment.
-
-## 9. Functional acceptance
-
-Verify using real persisted project records and focused regression tests.
-
-Mandatory checks:
-
-1. One requirement linked to multiple test cases.
-2. One test case linked to multiple requirements.
-3. Secondary requirement mappings appear correctly.
-4. Unit, API and UI counts are accurate.
-5. Duplicate links do not inflate counts.
-6. Missing, not applicable and unknown applicability are distinguished.
-7. Both forward and backward navigation work.
-8. Review, publication and execution statuses are accurate.
-9. No-case requirements remain visible.
-10. Projects without supplied requirements remain usable.
-11. Filtered export matches displayed records.
-12. Historical or superseded revisions do not distort current results.
-13. Existing project records remain unchanged.
-
-Specifically inspect the two approved UI cases in `k_test_004` and reconcile AUTH-001, AUTH-002, AUTH-004 and AUTH-008 using actual persisted evidence.
-
-Do not manufacture new associations merely to make the matrix appear complete.
-
-## 10. Browser and usability verification
-
-Verify the actual frontend with Playwright or the existing browser verification mechanism.
-
-Check:
-
-- Compact table presentation.
-- Readable column headings without awkward word wrapping.
-- Requirement and test case navigation.
-- Clickable layer counts.
-- Search and filter behavior.
-- Empty and populated project states.
-- No page errors.
-- No unnecessary scrolling or duplicated information.
-
-Keep the existing VATE visual design.
-
-The default experience must be understandable without documentation.
-
-## 11. Scope restrictions
-
-Do not modify:
-
-- Discovery and application understanding.
-- Scenario generation or AI prompts.
-- Assertion generation.
-- Quality correction.
-- Test data management.
-- Approval mechanisms.
-- Playwright script generation.
-- Test Library or Execution.
-- Quality Lab.
+1. Functional scenario generation.
+2. Correct grouping and evidence propagation.
+3. Embedded quality validation.
+4. Simplification of the actual user workflow.
+5. Real browser and generation evidence.
 
 Do not introduce:
 
 - New architecture.
-- New AI agents.
-- Additional model calls.
-- New dashboards.
-- Advanced graph visualization.
-- Complex new coverage frameworks.
-- Major application-wide UI redesign.
+- Additional AI agents.
+- New databases or RAG frameworks.
+- Another test data framework.
+- Test Library or Execution redesign.
+- Traceability redesign.
+- Standalone Quality Lab development.
+- Database testing.
+- Unrelated application-wide UX changes.
 
-Reuse before introducing.
+If the timebox is reached, preserve completed changes, actual evidence and remaining blockers.
 
-## 12. Timebox and deliverables
+Create a recoverable Git checkpoint.
 
-Target approximately two hours of focused implementation and verification.
+Do not modify master without coordinating parallel integration.
 
-Deliver:
+Proceed autonomously without routine intermediate approvals.
 
-- Starting and final Git checkpoints.
-- Short summary of confirmed traceability defects and corrections.
-- Actual before-and-after mapping results for `k_test_004`.
-- Regression and browser verification results.
-- Screenshots of both primary views and the requirement drill-down.
-- Files changed.
-- Potential integration conflicts.
-- Remaining limitations.
+---
 
-Commit all completed changes to the dedicated branch.
+# Final product principle
 
-Do not merge into master until the parallel development changes are coordinated.
+VATE should allow test engineers to work with meaningful test cases, not force them to manually operate the machinery behind AI test engineering.
 
-The final objective is a traditional, accurate, bidirectional RTM with minimal UI complexity.
+The number of discovered objectives, controls, rules and source facts may be large internally.
 
-Implement, verify, checkpoint and stop.
+The user's effort must not grow proportionally.
+
+Generate useful tests, organize them intelligently, validate them automatically, ask humans only for genuine decisions, and present the result through a familiar and efficient test management interface.
+
+Complete the implementation, demonstrate the actual behavior, provide detailed evidence and stop.
