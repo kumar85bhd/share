@@ -1,34 +1,102 @@
-Package D.1 — Mandatory Scope Correction
+# VATE — Independent Current Baseline and Integration Readiness Review
 
-Restrict this assignment exclusively to UI test cases and Playwright journey handover.
+Review the latest committed and pushed VATE codebase, including Package D and any subsequent corrections.
 
-Do not modify Unit or API scenario generation, parameterization, eligibility or execution logic.
+This is a read-only engineering assessment. Do not modify code, project records or existing qualification evidence.
 
-Implement:
+The objective is to establish the actual current status and identify only the actions necessary to deliver a working end-to-end VATE MVP.
 
-- Placeholder-based UI journey generation.
-- Structured declarations of required UI test data variables.
-- Separation of UI design readiness from execution readiness.
-- Meaningful dynamic assertions without requiring actual runtime values during scenario generation.
-- Backward compatibility with existing fixture-backed UI journeys.
-- A stable journey contract for downstream Playwright script generation.
+## 1. Establish baseline
 
-Provide representative UI journey samples:
+- Record current branch, commit and application version.
+- Review changes since Package C and Package D.
+- Inspect the latest Package D qualification report and live generation results, if available.
+- Distinguish implemented, regression-tested, integration-tested, live-qualified and unverified functionality.
 
-1. Successful login with dynamic display-name verification.
-2. Invalid credentials with expected error verification.
-3. Short-password validation.
-4. Unauthorized access and redirection.
-5. Logout with session cleanup verification.
+## 2. Assess actual functionality
 
-Include both parameterized and existing fixture-backed examples.
+Review:
 
-Preserve all existing Unit and API functionality and run relevant regression checks.
+- Projects and Overview.
+- Discovery with and without supplied requirements.
+- Scenario generation across Unit, API and UI.
+- Test data and fixture management.
+- Assertion quality and evidence grounding.
+- Review and approval integrity.
+- Test Library and publication.
+- Unit/API/Playwright execution.
+- Quality Lab and defect-based validation.
 
-Keep the variable declaration contract reusable across test layers for future integration, but do not implement additional layers now.
+For each module report:
 
-Timebox this correction to 45–60 minutes.
+- What already works.
+- What has been independently verified.
+- What remains unverified.
+- Critical defects.
+- Dependencies on other modules.
 
-The immediate objective is to unblock Rachit's independent development of Test Data, Playwright script generation, UI execution and UI Quality Lab.
+Do not treat implementation presence or regression test success as evidence of complete product functionality.
 
-Complete the minimum necessary changes, document the handover contract, commit and stop.
+## 3. Review existing generated cases
+
+Inspect the latest available Login project and its generated cases.
+
+Use the frozen authentication obligation inventory as an independent evaluation reference.
+
+Report:
+
+- Actual generated Unit/API/UI counts.
+- Meaningful obligation coverage.
+- Assertion correctness.
+- Missing or duplicate behavior.
+- Test data dependencies.
+- Approval eligibility.
+- Publication readiness.
+
+Specifically inspect existing UI cases intended for Rachit's downstream integration.
+
+Determine whether they contain sufficient information for Playwright script generation, including actions, targets, expected outcomes and fixture references.
+
+## 4. Integration contract
+
+Identify the existing contract between:
+
+- Scenario Engineering and Test Library.
+- Test Library and Execution.
+- Test Data and script generation.
+- Execution and Quality Lab.
+
+Identify actual contract deficiencies, if any.
+
+Do not propose a replacement architecture unless the existing contract is demonstrably unusable.
+
+## 5. Prioritize remaining work
+
+Classify findings as:
+
+- P0: Prevents end-to-end MVP demonstration.
+- P1: Material deficiency but does not prevent demonstration.
+- P2: Deferrable improvement.
+
+Separate product defects from environment, model configuration and external authorization blockers.
+
+Avoid proposing broad remediation packages.
+
+## 6. Deliverable
+
+Provide a concise report containing:
+
+1. Current Git baseline.
+2. Module-by-module readiness matrix.
+3. Actual test generation and coverage results.
+4. UI downstream integration readiness.
+5. Confirmed P0 defects with evidence.
+6. Recommended work allocation.
+7. Remaining actions required for an end-to-end demonstration.
+8. Final readiness verdict.
+
+Timebox the assessment to approximately 30–45 minutes where practical.
+
+No implementation changes. No unnecessary live-model reruns. Use existing evidence first.
+
+The delivery target is January 3. Prioritize a working MVP over further architectural completeness.
