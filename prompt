@@ -1,490 +1,119 @@
-# OPBS — Elasticsearch-Optional Benchmarking, Local Validation and Server Deployment Preparation
+# VATE — Complete Package D Pending Functional Qualification
 
-## 1. Role and objective
+Start from checkpoint `7c66cd3`.
 
-Act as a Senior Observability Engineer, Performance Engineering Architect, Python Developer and QA Lead.
+Package D implementation is acknowledged as a development checkpoint. Functional acceptance remains pending because the required live vertical qualification was not completed.
 
-Continue development using the existing OPBS repository.
+This is NOT a new development package.
 
-The application is already functional and has completed multiple benchmark studies comparing STDIO, Filebeat and native OpenTelemetry logging.
+## 1. Resolve qualification prerequisites
 
-The current objective is to establish whether Elasticsearch indexing and associated infrastructure contention contribute to the application performance degradation, request drops and log delivery failures observed during previous experiments.
+- Inspect the existing approved model configuration and configure an isolated qualification workspace using the supported mechanism.
+- Preserve existing projects and global settings.
+- Do not expose model credentials or authentication secrets.
+- Investigate the HTTP 422 secret fixture registration failure.
+- Inspect the actual API schema and determine whether the problem is an invalid qualification request or a product defect.
+- Correct the responsible component only.
+- Use existing authorized demo test data and secure fixture handling.
+- Resolve the missing `openpyxl` test dependency through the approved environment setup if available.
 
-Make Elasticsearch optional while preserving the existing end-to-end Elasticsearch benchmarking capability.
+If external authorization is genuinely unavailable, report it explicitly. Do not bypass it.
 
-This is a focused enhancement and experimental validation activity, not a new application development project.
+## 2. Complete D2 live qualification
 
-## 2. Mandatory constraints
+Use two fresh isolated Login projects:
 
-- Reuse the existing application, benchmark engine, UI, analytics and historical reporting.
-- Preserve all six existing logging modes.
-- Do not introduce unrelated features or major UI redesigns.
-- Do not attempt to connect to office servers from the local system.
-- Do not modify production or corporate Elasticsearch infrastructure.
-- Do not integrate the office Elasticsearch instance at this stage.
-- Execute locally using Windows WSL2 and Docker.
-- Account for the available 16 GB system memory.
-- Do not fabricate benchmark results, metric values or verification evidence.
-- Proceed autonomously without waiting for routine engineering approvals.
-- Prioritize correctness and reliable evidence over completing every planned experiment overnight.
+A. With supplied requirements.
 
-## 3. Preserve the existing baseline
+B. Without supplied requirements.
 
-Before making changes:
+Use the same configured model and source revision for both wherever practical. Record models used by each AI role.
 
-1. Inspect the current repository and identify the latest working checkpoint.
-2. Create a recoverable Git checkpoint.
-3. Preserve checkpoint f10f9dc and subsequent working changes.
-4. Preserve the existing server validation package.
-5. Preserve all previous benchmark configurations, raw evidence, plots and reports.
-6. Preserve the completed 80-run Elasticsearch-based laptop experiment.
-7. Record the current regression test baseline.
+Run the actual VATE workflow:
 
-Do not overwrite historical benchmark results or modify their original calculations.
+1. Discovery.
+2. AI application understanding.
+3. Objective identification.
+4. Generate meaningful Unit tests.
+5. Generate meaningful API tests.
+6. Generate meaningful UI journeys.
+7. Quality validation.
+8. Review and approval using the actual gated workflow.
+9. Script publication.
+10. Representative execution where permitted.
 
-## 4. Implement Elasticsearch-optional execution
+Do not substitute manually constructed test cases for VATE-generated cases.
 
-### 4.1 Remove unnecessary dependencies
+Do not bypass quality gates or manufacture approval records.
 
-Ensure that M0 and M1 can execute without Elasticsearch, Filebeat or OTEL Collector running.
+If human authorization or sign-off is required, preserve the cases in their actual pending state.
 
-Application startup, health checks, readiness checks, benchmark execution and validation must depend only on the components required by the selected mode and destination.
+## 3. Verify the Package D corrections
 
-An unavailable Elasticsearch instance must not block a benchmark that does not require Elasticsearch.
+Specifically verify:
 
-### 4.2 Introduce two benchmark destination profiles
+- Equivalent username rules are not classified as contradictions.
+- Genuine contradictions remain correctly identified.
+- Single-best automatic target selection does not eliminate legitimate cross-layer requirement mappings.
+- Dynamic display-name verification is evidence-grounded in both operating modes where evidence is available.
+- The generated assertion does not merely check static Welcome text.
+- Valid login, invalid credentials, invalid input, profile retrieval, session behavior and logout are represented correctly.
+- Missing authorized credentials block only dependent tests.
+- Selecting all layers produces appropriate Unit, API and UI tests.
+- Unresolved major quality findings cannot be approved.
+- Valid approved cases can be published without hash-related failures.
 
-**Profile A — Lightweight destination**
+Verify actual generated outputs, not merely plan summaries.
 
-Purpose: Measure application and logging pipeline overhead without Elasticsearch indexing and storage overhead.
+## 4. Independent obligation assessment
 
-Support:
+Use the existing frozen 21-obligation authentication inventory strictly as an evaluation oracle, never as generation input.
 
-- M0: No application logging.
-- M1: STDIO/Docker logging.
-- M2: STDIO + Filebeat.
-- M3: Native OTEL logging.
-- M4: STDIO + OTEL.
-- M5: STDIO + Filebeat + OTEL.
+For each obligation, record:
 
-Filebeat and OTEL Collector must use real, supported output mechanisms to deliver records to a lightweight benchmark destination.
+- Discovered.
+- Correctly grounded.
+- Meaningful test generated.
+- Assertion correct.
+- Review eligible.
+- Approved.
+- Published.
+- Executed.
+- Missing or blocked reason.
 
-Use the simplest technically valid implementation compatible with the existing stack.
+Do not infer coverage from raw objective counts.
 
-The destination must:
+## 5. Scope and time limit
 
-- Actually receive log records.
-- Preserve logical record identities and required content.
-- Acknowledge records only after the defined persistence or acceptance requirement has been satisfied.
-- Support independent record reconciliation.
-- Detect missing records, duplicates and content mismatches.
-- Support bounded resource consumption.
-- Provide evidence of delivery completion.
+This is a focused qualification exercise.
 
-Do not implement a discard sink, fake Elasticsearch responses or simulated successful delivery.
+Target approximately 90 minutes of active investigation and implementation, plus necessary bounded live-model processing time.
 
-Avoid giving either logging mechanism an artificial advantage through materially different acknowledgement, buffering or persistence semantics. Document any unavoidable differences.
+Do not redesign Discovery, Scenario Engineering or the UI.
 
-**Profile B — Elasticsearch destination**
+Fix only defects directly preventing the required functional qualification.
 
-Preserve the current Elasticsearch-based benchmark implementation.
+Do not introduce new architecture or functionality.
 
-Retain the same logging pipelines, functionality, historical evidence and comparison capabilities.
+Avoid repeated uncontrolled model experiments.
 
-Do not silently change the existing experimental methodology.
+## 6. Deliverable
 
-### 4.3 UI configuration
+Update `docs/reviews/package-d-qualification.md` with:
 
-Add a simple Log Destination selection to the existing application.
+- Actual live qualification results.
+- Both project configurations.
+- Per-layer generated test counts.
+- Per-obligation coverage.
+- Assertion correctness.
+- Approval and publication results.
+- Model calls, tokens and duration.
+- Remaining blockers.
+- Evidence locations.
+- Final Git checkpoint.
 
-Options:
+Provide a concise terminal summary and an honest verdict: PASS, PARTIAL or HOLD.
 
-- Lightweight benchmark destination.
-- Bundled Elasticsearch.
+Do not report completion merely because prerequisites, deterministic tests or browser checks pass.
 
-Show which destination is selected for every study and historical result.
-
-Automatically manage the required dedicated benchmark components wherever supported.
-
-Routine benchmark execution must remain UI-driven.
-
-Do not introduce a separate application or major navigation changes.
-
-### 4.4 Resource measurement
-
-Continue collecting actual CPU, memory, latency, throughput, request failures and infrastructure metrics.
-
-Include the lightweight destination's resource consumption in the applicable pipeline measurements.
-
-Distinguish:
-
-- Application overhead.
-- Logging infrastructure overhead.
-- Destination overhead.
-- Monitoring and benchmark support overhead.
-- Total attributable system overhead.
-
-Never represent unavailable measurements as zero.
-
-## 5. Functional and regression verification
-
-Before executing the full experiment, verify through actual runtime testing that:
-
-1. M0 executes with Elasticsearch stopped.
-2. M1 executes with Elasticsearch stopped.
-3. M2 successfully delivers logs to the lightweight destination.
-4. M3 successfully delivers logs to the lightweight destination.
-5. M4 and M5 retain their intended logging behaviour.
-6. All six modes produce records only at their expected destinations.
-7. Native OTEL SDK is not initialized in modes that do not require it.
-8. Equivalent logical events are generated for comparable logging modes.
-9. Missing records, duplicate records and content mismatches are detected.
-10. Pipeline draining and delivery completion are correctly verified.
-11. Elasticsearch is genuinely stopped during lightweight-profile experiments.
-12. The existing Elasticsearch profile continues to function.
-13. CPU and memory measurements remain accurate.
-14. Request throughput and latency calculations remain accurate.
-15. Dropped arrivals and failed requests remain separately accounted for.
-16. Existing historical benchmark results remain accessible.
-17. Existing plots and reports continue functioning.
-18. New destination information is correctly represented in results and reports.
-19. Independent calculation recomputation passes.
-20. Application restart and persistence continue functioning.
-
-Run the complete existing regression suite.
-
-Add focused automated tests covering the new functionality.
-
-Correct regressions before starting the full benchmark.
-
-Do not claim runtime verification based solely on successful code compilation or static inspection.
-
-## 6. Environment readiness and safety
-
-The experiment will execute on a local Windows system with 16 GB RAM using WSL2 and Docker.
-
-Before execution:
-
-- Check available CPU and memory.
-- Check disk capacity and disk activity.
-- Verify existing container resource allocations.
-- Verify the actual target application CPU allocation.
-- Check memory pressure and swapping.
-- Check background workload interference.
-- Verify load generator readiness.
-- Verify logging component readiness.
-- Establish a metric-specific A/A measurement noise baseline.
-
-Maintain the same target resource allocation used in the previous experiment wherever possible.
-
-Monitor resource utilization throughout execution.
-
-Apply safe limits to CPU, memory, disk usage and destination storage.
-
-Automatically stop or pause workload escalation if resource pressure threatens system stability.
-
-Do not terminate unrelated applications, modify host-wide settings or delete previous evidence.
-
-If the environment cannot reliably sustain a requested workload, preserve the diagnostic results and record the limitation.
-
-## 7. Execute the new local benchmark
-
-After successful functional verification, execute the following benchmark using the lightweight destination profile.
-
-| Parameter | Configuration |
-|---|---|
-| M0 | No logging |
-| M1 | STDIO only |
-| M2 | STDIO + Filebeat |
-| M3 | Native OTEL |
-| Workload | Existing deterministic mock workload |
-| Offered request rates | 5, 25, 50 and 100 RPS |
-| Records per request | 50 |
-| Payload size | Identical to the previous comparable experiment |
-| Mock latency and jitter | Identical to the previous comparable experiment |
-| Warm-up duration | 60 seconds |
-| Measurement duration | 300 seconds |
-| Repetitions | 5 per mode per load level |
-| CPU allocation | Same as previous laptop experiment |
-| Memory allocation | Same as previous laptop experiment |
-| Execution order | Randomized blocks within each load level |
-| Log reconciliation | Enabled |
-| Independent calculation verification | Enabled |
-
-There are 80 planned measurement runs, excluding additional calibration and verification runs.
-
-Execute progressively from lower to higher workload levels.
-
-Preserve fresh-process isolation and consistent resource allocations.
-
-Do not reduce the workload silently to obtain successful results.
-
-If a condition becomes invalid or unsafe:
-
-- Record the exact reason.
-- Preserve its available evidence.
-- Investigate the relevant bottleneck.
-- Stop further escalation if necessary.
-- Continue other safe, independent experiments where appropriate.
-
-If completion is not possible within the available session, save execution progress and provide a reliable resume mechanism.
-
-Use a predefined statistical sampling plan. Do not repeatedly execute experiments merely until favourable results appear.
-
-## 8. Required benchmark measurements
-
-### Application
-
-- CPU-seconds consumed.
-- Average CPU cores.
-- CPU utilization relative to allocated capacity.
-- CPU-seconds per 1,000 successful requests.
-- Average and peak working-set memory.
-- P50, P95 and P99 latency.
-- Offered and achieved request rates.
-- Scheduled and dispatched requests.
-- Dropped request arrivals.
-- Successful and failed requests.
-- Timeouts.
-- CPU throttling.
-- Memory pressure.
-
-### Infrastructure
-
-Measure separately where supported:
-
-- Docker daemon.
-- Filebeat.
-- OTEL Collector.
-- Lightweight destination.
-- Elasticsearch in the existing profile.
-- EDOT.
-- Load generator.
-- Mock LLM.
-- Benchmark control plane.
-- External host activity.
-
-Calculate total attributable resource consumption using consistent measurement windows and denominators.
-
-Avoid double counting.
-
-Report measurement-window resource consumption and pipeline-drain costs separately where relevant.
-
-### Logging integrity
-
-Capture:
-
-- Expected logical records.
-- Actual generated records.
-- Unique delivered records.
-- Missing records.
-- Unexpected duplicates.
-- Content mismatches.
-- Export failures.
-- Retries.
-- Queue or backlog growth.
-- Drain duration.
-- Actual serialized log volume where measurable.
-
-Distinguish logs that were never generated because requests were not dispatched from logs generated but not delivered.
-
-Distinguish temporary backlog from confirmed log loss.
-
-## 9. Comparative analysis
-
-Compare the new lightweight-destination results against the previous Elasticsearch-based laptop experiment.
-
-First compare logging modes within each destination profile.
-
-Then compare the observed differences between profiles, accounting for:
-
-- Environment differences.
-- Measurement variability.
-- Destination processing costs.
-- Transport and acknowledgement differences.
-- Buffering and persistence differences.
-- Application and infrastructure resource contention.
-
-Do not attribute every observed improvement or degradation solely to Elasticsearch removal.
-
-Generate the following comparisons:
-
-1. M0 versus M1 — basic STDIO overhead.
-2. M1 versus M2 — additional impact of Filebeat.
-3. M0 versus M3 — native OTEL application overhead.
-4. M2 versus M3 — Filebeat versus native OTEL.
-5. Lightweight versus Elasticsearch destination at equivalent workload levels.
-
-Report:
-
-- Absolute measurements.
-- Absolute differences.
-- Relative percentage differences.
-- Number of valid repetitions.
-- Confidence intervals where supported.
-- Measurement variability.
-- Invalid-run reasons.
-- Evidence quality and limitations.
-
-Do not interpret statistically inconclusive results as proof of zero overhead.
-
-Do not include invalid runs in normal equivalent-workload performance aggregates.
-
-Preserve them for diagnostic and reliability analysis.
-
-## 10. Required plots
-
-Reuse the existing visualization capabilities.
-
-Make only minimal additions necessary to present the new experiment.
-
-Generate management-friendly comparative plots showing:
-
-1. Application CPU consumption versus offered RPS.
-2. Application memory consumption versus offered RPS.
-3. Normalized application CPU cost per 1,000 successful requests.
-4. Total attributable system CPU consumption.
-5. Component-wise CPU consumption.
-6. P95 and P99 latency versus workload.
-7. Offered versus achieved throughput.
-8. Dropped arrivals and failed requests.
-9. Log delivery completeness.
-10. Valid versus invalid repetitions.
-11. OTEL application overhead relative to Filebeat.
-12. Lightweight versus Elasticsearch profile comparison.
-
-Use actual measured evidence only.
-
-Clearly identify measurement units, logging modes, destination profiles and workload configurations.
-
-Show uncertainty and missing information explicitly.
-
-Do not classify overload solely because CPU utilization is high. Use throughput, latency, throttling, errors, backlog and resource pressure together.
-
-## 11. Questions the experiment must answer
-
-Provide evidence-based answers to:
-
-1. Does removing Elasticsearch reduce overall system resource consumption?
-2. Does removing Elasticsearch reduce application latency or request drops?
-3. Does native OTEL still consume significantly more application CPU than STDIO + Filebeat?
-4. Does the additional OTEL memory footprint remain?
-5. Does log delivery reliability improve without Elasticsearch?
-6. Can logging-enabled configurations sustain higher workload levels?
-7. Are the earlier performance problems primarily associated with application processing, collector backpressure, Elasticsearch, load generator limitations or shared-host contention?
-8. Which conclusions are statistically supported?
-9. Which findings remain inconclusive?
-10. What should be validated on the office Linux server?
-
-Do not assume a bottleneck without supporting evidence.
-
-The objective is to quantify OTEL performance impact, not to reconsider management's decision to adopt OTEL.
-
-## 12. Prepare the updated server deployment package
-
-Create one latest portable deployment package containing the complete updated application.
-
-Include:
-
-- Current integrated application source.
-- Docker Compose configurations.
-- Lightweight destination implementation.
-- Existing Elasticsearch-based implementation.
-- Pinned dependencies.
-- Linux and WSL2 setup scripts.
-- Environment readiness verification.
-- Offline deployment instructions.
-- Docker image manifest.
-- Image export and import scripts.
-- Both destination profile configurations.
-- Previous Elasticsearch-based laptop evidence.
-- New lightweight-profile laptop evidence.
-- Saved experiment configurations.
-- Comparative reports and plots.
-- Automated regression tests.
-- Actual verification evidence.
-- Updated SERVER_BENCHMARK_PROMPT.md.
-- Known limitations and remaining issues.
-
-The server benchmark prompt must enable subsequent execution using either destination profile and comparison against the corresponding laptop baseline.
-
-Do not attempt actual server connectivity from the local system.
-
-Do not assume the office server has internet connectivity.
-
-Clearly distinguish the application ZIP from separately required Docker image archives.
-
-Exclude credentials, API keys, sensitive data and unnecessary generated dependencies.
-
-Name the package:
-
-OPBS_Server_Validation_Pack_Latest.zip
-
-Generate a SHA-256 checksum and verify archive integrity.
-
-## 13. Final deliverables
-
-Create a consolidated report directory containing:
-
-- EXECUTIVE_SUMMARY.md
-- IMPLEMENTATION_CHANGES.md
-- REGRESSION_TEST_RESULTS.md
-- RUNTIME_VERIFICATION.md
-- BENCHMARK_CONFIGURATION.md
-- BENCHMARK_RESULTS.md
-- DESTINATION_COMPARISON.md
-- LOGGING_INTEGRITY_REPORT.md
-- MEASUREMENT_AND_CALCULATION_VERIFICATION.md
-- LIMITATIONS_AND_NEXT_STEPS.md
-- Comparative plots.
-- Raw benchmark evidence.
-- Calculated results in JSON or CSV.
-- Updated server deployment package and checksum.
-
-Keep the documentation practical and concise.
-
-## 14. Final status summary
-
-At completion, provide:
-
-- Latest Git checkpoint.
-- Implementation changes completed.
-- Regression tests passed and failed.
-- Runtime verification completed.
-- Planned benchmark runs.
-- Completed benchmark runs.
-- Valid benchmark runs.
-- Invalid benchmark runs and reasons.
-- Remaining benchmark runs, if applicable.
-- Main application overhead findings.
-- Main system overhead findings.
-- Request and log delivery findings.
-- Identified bottlenecks.
-- Outstanding limitations.
-- Updated package location.
-- Server deployment readiness.
-- Recommended next steps.
-
-## 15. Autonomous execution mandate
-
-Proceed with implementation, actual verification, experimentation, analysis and packaging.
-
-Do not stop after generating a plan.
-
-Make reasonable technical decisions autonomously and document them.
-
-Do not wait for routine approvals.
-
-Do not expand the scope unnecessarily.
-
-Maintain recoverable Git checkpoints throughout.
-
-If approaching a context, session or execution limit, persist the current state and exact continuation instructions in docs/CONTINUE.md.
-
-If a genuine blocker prevents one activity, continue other independent activities wherever safe and possible.
-
-Do not fabricate evidence or bypass validation gates.
-
-Complete as much verified work as possible tonight.
-
-The final objective is a stable OPBS application supporting both lightweight and Elasticsearch-based benchmarking, with reliable experimental evidence and a portable package ready for subsequent office server validation.
+The objective is to finish the pending functional verification of Package D. Stop when that is established or a genuine external blocker prevents further progress.
