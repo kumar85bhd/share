@@ -1,102 +1,267 @@
-# VATE — Independent Current Baseline and Integration Readiness Review
+# VATE — Focused Traceability Simplification and Correction
 
-Review the latest committed and pushed VATE codebase, including Package D and any subsequent corrections.
+## 1. Objective
 
-This is a read-only engineering assessment. Do not modify code, project records or existing qualification evidence.
+Implement a simple, reliable, traditional bidirectional Requirements Traceability Matrix (RTM).
 
-The objective is to establish the actual current status and identify only the actions necessary to deliver a working end-to-end VATE MVP.
+The experience should be familiar to test engineers accustomed to conventional test management tools such as Jira-based test management and ALM/Quality Center.
 
-## 1. Establish baseline
+Do not reproduce proprietary interfaces. Follow VATE's existing visual design.
 
-- Record current branch, commit and application version.
-- Review changes since Package C and Package D.
-- Inspect the latest Package D qualification report and live generation results, if available.
-- Distinguish implemented, regression-tested, integration-tested, live-qualified and unverified functionality.
+The priority is accurate traceability, simplicity and usability, not advanced visualization or additional AI capabilities.
 
-## 2. Assess actual functionality
+## 2. Baseline and parallel development
 
-Review:
+- Start from Git checkpoint `45444ae` or the latest agreed committed successor.
+- Record the exact starting checkpoint.
+- Create a separate branch named `feature/traceability-mvp`.
+- Use an independent Git worktree or workspace.
+- Preserve existing project records and evidence.
+- Use the `k_test_004` handover project for verification.
 
-- Projects and Overview.
-- Discovery with and without supplied requirements.
-- Scenario generation across Unit, API and UI.
-- Test data and fixture management.
-- Assertion quality and evidence grounding.
-- Review and approval integrity.
-- Test Library and publication.
-- Unit/API/Playwright execution.
-- Quality Lab and defect-based validation.
+OpenCode is independently working on Discovery and Scenario Engineering.
 
-For each module report:
+Rachit is independently working on Test Library and Execution.
 
-- What already works.
-- What has been independently verified.
-- What remains unverified.
-- Critical defects.
-- Dependencies on other modules.
+Do not modify their functionality or independently change shared contracts. If a shared backend change is unavoidable, isolate it and document it for integration.
 
-Do not treat implementation presence or regression test success as evidence of complete product functionality.
+## 3. Correct existing traceability deficiencies
 
-## 3. Review existing generated cases
+Inspect the actual persisted requirement, case, assertion, approval, publication and execution relationships.
 
-Inspect the latest available Login project and its generated cases.
+The current Traceability screen reports AUTH-004 and AUTH-008 as gaps despite existing approved UI cases apparently verifying relevant behavior.
 
-Use the frozen authentication obligation inventory as an independent evaluation reference.
+Investigate and correct the underlying cause.
 
-Report:
+Support genuine many-to-many traceability:
 
-- Actual generated Unit/API/UI counts.
-- Meaningful obligation coverage.
-- Assertion correctness.
-- Missing or duplicate behavior.
-- Test data dependencies.
-- Approval eligibility.
-- Publication readiness.
+- One requirement can map to multiple test cases.
+- One test case can map to multiple requirements.
+- Secondary requirement associations must not be ignored.
+- Unit, API and UI relationships must remain distinct.
+- Duplicate links must not inflate counts.
+- Superseded or invalid revisions must not appear as current coverage.
 
-Specifically inspect existing UI cases intended for Rachit's downstream integration.
+Do not infer verified requirement coverage merely from a scenario title, description or keyword similarity.
 
-Determine whether they contain sufficient information for Playwright script generation, including actions, targets, expected outcomes and fixture references.
+Distinguish an explicit requirement link from evidence that the linked assertion meaningfully verifies the requirement.
 
-## 4. Integration contract
+Reuse existing evidence and mapping mechanisms. Do not introduce additional AI calls.
 
-Identify the existing contract between:
+## 4. UI design — strict simplicity
 
-- Scenario Engineering and Test Library.
-- Test Library and Execution.
-- Test Data and script generation.
-- Execution and Quality Lab.
+Provide only two primary views within the existing Traceability tab:
 
-Identify actual contract deficiencies, if any.
+- By Requirement.
+- By Test Case.
 
-Do not propose a replacement architecture unless the existing contract is demonstrably unusable.
+Include:
 
-## 5. Prioritize remaining work
+- Search.
+- Relevant layer or status filters where useful.
+- Export.
 
-Classify findings as:
+Reuse existing visual components.
 
-- P0: Prevents end-to-end MVP demonstration.
-- P1: Material deficiency but does not prevent demonstration.
-- P2: Deferrable improvement.
+Do not introduce summary dashboards, charts, additional navigation, redundant headings, excessive badges or explanatory text.
 
-Separate product defects from environment, model configuration and external authorization blockers.
+### View A — By Requirement
 
-Avoid proposing broad remediation packages.
+Default view.
 
-## 6. Deliverable
+Display a compact table:
 
-Provide a concise report containing:
+| Requirement ID and title | Unit | API | UI |
+|---|---|---|---|
+| AUTH-001 — Valid login | 2 | 1 | 1 |
+| AUTH-004 — Display user name | N/A | N/A | 1 |
 
-1. Current Git baseline.
-2. Module-by-module readiness matrix.
-3. Actual test generation and coverage results.
-4. UI downstream integration readiness.
-5. Confirmed P0 defects with evidence.
-6. Recommended work allocation.
-7. Remaining actions required for an end-to-end demonstration.
-8. Final readiness verdict.
+The values represent distinct linked current test cases. The counts above are illustrative, not expected benchmark results.
 
-Timebox the assessment to approximately 30–45 minutes where practical.
+Each nonzero count must be clickable.
 
-No implementation changes. No unnecessary live-model reruns. Use existing evidence first.
+Use consistent presentation:
 
-The delivery target is January 3. Prioritize a working MVP over further architectural completeness.
+- Number: Linked test cases.
+- 0: No linked tests for an applicable layer.
+- N/A: Layer explicitly determined not applicable.
+- Unknown: Applicability has not been established.
+
+Do not assume that every requirement must have Unit, API and UI tests.
+
+Do not display N/A merely because a test case does not exist.
+
+### Requirement drill-down
+
+Clicking a test count opens a compact detail panel showing:
+
+- Test case ID and title.
+- Review or approval status.
+- Published script, if available.
+- Latest execution result.
+
+Allow direct navigation to the existing Scenario Review or Test Library record.
+
+Do not recreate the entire test case review or script viewer inside Traceability.
+
+### View B — By Test Case
+
+Display a compact table:
+
+| Test case ID and title | Layer | Linked requirements | Latest result |
+
+Requirements must be clickable.
+
+Support multiple requirement associations without duplicating the test case row.
+
+Allow users to navigate directly to the corresponding requirement, scenario or existing detail view.
+
+## 5. Source-only projects
+
+Requirements are optional in VATE.
+
+For projects without supplied requirements:
+
+- Use existing discovered behaviors or inferred requirements as traceability anchors where available.
+- Clearly distinguish inferred behavior from registered business requirements.
+- Do not create artificial authoritative requirements.
+- Preserve source evidence relationships.
+
+The same simplified views should remain usable.
+
+## 6. Coverage and lifecycle consistency
+
+Ensure the Traceability matrix correctly distinguishes:
+
+- Linked test case.
+- Approved test case.
+- Published executable script.
+- Executed script.
+- Latest pass or fail result.
+
+A linked or approved test case is not equivalent to runtime verification.
+
+If a test case verifies only part of a requirement, preserve that distinction in its details rather than claiming complete requirement coverage.
+
+Do not introduce competing coverage calculations.
+
+Reuse or correct existing shared read models where practical, and document any remaining inconsistencies for the integration owner.
+
+## 7. Existing advanced functionality
+
+Preserve existing advanced functions and records internally.
+
+Remove the following from the default Traceability navigation:
+
+- Separate Coverage and Gaps dashboard.
+- Impact Analysis.
+- History and Audit.
+- Advanced Graph and Revision Explorer.
+
+Retain access to necessary existing functions under a compact Advanced Details entry if practical.
+
+Do not spend time redesigning these advanced features.
+
+## 8. Export
+
+Reuse the existing CSV export mechanism.
+
+Export must reflect the selected view and applicable filters.
+
+Ensure requirement IDs, test case IDs, layer, approval status, script references and execution results are represented accurately.
+
+Do not expose credentials or sensitive test data.
+
+Excel export may be retained if already supported. Do not introduce a new dependency solely for this assignment.
+
+## 9. Functional acceptance
+
+Verify using real persisted project records and focused regression tests.
+
+Mandatory checks:
+
+1. One requirement linked to multiple test cases.
+2. One test case linked to multiple requirements.
+3. Secondary requirement mappings appear correctly.
+4. Unit, API and UI counts are accurate.
+5. Duplicate links do not inflate counts.
+6. Missing, not applicable and unknown applicability are distinguished.
+7. Both forward and backward navigation work.
+8. Review, publication and execution statuses are accurate.
+9. No-case requirements remain visible.
+10. Projects without supplied requirements remain usable.
+11. Filtered export matches displayed records.
+12. Historical or superseded revisions do not distort current results.
+13. Existing project records remain unchanged.
+
+Specifically inspect the two approved UI cases in `k_test_004` and reconcile AUTH-001, AUTH-002, AUTH-004 and AUTH-008 using actual persisted evidence.
+
+Do not manufacture new associations merely to make the matrix appear complete.
+
+## 10. Browser and usability verification
+
+Verify the actual frontend with Playwright or the existing browser verification mechanism.
+
+Check:
+
+- Compact table presentation.
+- Readable column headings without awkward word wrapping.
+- Requirement and test case navigation.
+- Clickable layer counts.
+- Search and filter behavior.
+- Empty and populated project states.
+- No page errors.
+- No unnecessary scrolling or duplicated information.
+
+Keep the existing VATE visual design.
+
+The default experience must be understandable without documentation.
+
+## 11. Scope restrictions
+
+Do not modify:
+
+- Discovery and application understanding.
+- Scenario generation or AI prompts.
+- Assertion generation.
+- Quality correction.
+- Test data management.
+- Approval mechanisms.
+- Playwright script generation.
+- Test Library or Execution.
+- Quality Lab.
+
+Do not introduce:
+
+- New architecture.
+- New AI agents.
+- Additional model calls.
+- New dashboards.
+- Advanced graph visualization.
+- Complex new coverage frameworks.
+- Major application-wide UI redesign.
+
+Reuse before introducing.
+
+## 12. Timebox and deliverables
+
+Target approximately two hours of focused implementation and verification.
+
+Deliver:
+
+- Starting and final Git checkpoints.
+- Short summary of confirmed traceability defects and corrections.
+- Actual before-and-after mapping results for `k_test_004`.
+- Regression and browser verification results.
+- Screenshots of both primary views and the requirement drill-down.
+- Files changed.
+- Potential integration conflicts.
+- Remaining limitations.
+
+Commit all completed changes to the dedicated branch.
+
+Do not merge into master until the parallel development changes are coordinated.
+
+The final objective is a traditional, accurate, bidirectional RTM with minimal UI complexity.
+
+Implement, verify, checkpoint and stop.
