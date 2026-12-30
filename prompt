@@ -1,221 +1,23 @@
-# VATE — Traceability Final Acceptance and Closure
+The updated Traceability interface is accepted in principle. Do not redesign it further.
 
-## Objective
+Final screenshots reveal one consistency issue and a few minor presentation issues.
 
-Complete final functional and usability verification of the updated Traceability module.
+Please perform only the following corrections:
 
-This is a closure activity, not another development or redesign exercise.
+1. Investigate why Advanced Details still reports AUTH-004 and AUTH-008 as “No case” while the primary RTM correctly shows their associated UI cases.
+2. Ensure Advanced Details uses the same authoritative RTM mapping, or remove the redundant outdated gap list.
+3. Clearly establish whether Advanced Details reflects the current filters or the entire project.
+4. Display an appropriate empty-state message when no test cases match the selected layer or filters.
+5. Standardize labels to Unit, API, UI and Not run.
+6. Remove the redundant Traceability heading.
+7. Ensure zero linked cases is not misleadingly presented as confirmed missing required coverage when layer applicability is unknown.
 
-The intended outcome is a simple, accurate and traditional bidirectional Requirements Traceability Matrix (RTM).
+Preserve the existing simplified layout.
 
-## 1. Baseline
+Do not introduce additional panels, visualizations, metrics or functionality.
 
-- Record starting and current Git checkpoints.
-- Confirm the dedicated Traceability branch.
-- Confirm the actual running frontend build.
-- Preserve existing projects and historical evidence.
-- Use `k_test_004` for real project verification.
-- Use isolated test records for additional lifecycle and mapping checks where necessary.
+Run focused regression and browser verification, capture the corrected screenshots, update the acceptance report and commit to the existing Traceability branch.
 
-Do not modify Discovery, Scenario Engineering, Test Library, Execution or Quality Lab.
+Target 15–20 minutes where practical.
 
-## 2. Mandatory acceptance checklist
-
-For every item, report PASS, FAIL, NOT TESTED or NOT APPLICABLE, with supporting evidence.
-
-### A. Forward traceability
-
-- [ ] All current registered requirements are displayed.
-- [ ] Requirements without linked tests remain visible.
-- [ ] Unit, API and UI test counts are accurate.
-- [ ] Clicking a count displays the corresponding test cases.
-- [ ] Test case names and IDs are readable.
-- [ ] Published scripts can be identified and opened when available.
-- [ ] Zero tests, not applicable and unknown applicability are distinguished.
-- [ ] Multiple test cases can be associated with one requirement.
-
-### B. Backward traceability
-
-- [ ] Each current test case appears once in the By Test Case view.
-- [ ] Correct test layer is displayed.
-- [ ] All linked requirements are displayed.
-- [ ] Multiple requirements can be associated with one test case.
-- [ ] Requirement links navigate to the correct details.
-- [ ] Unmapped test cases remain identifiable.
-- [ ] Forward and backward mappings are consistent.
-
-### C. Mapping correctness
-
-- [ ] Secondary requirement associations are not ignored.
-- [ ] Duplicate associations do not inflate counts.
-- [ ] Superseded test revisions do not inflate current counts.
-- [ ] Requirement associations are based on actual persisted evidence.
-- [ ] Partial verification is not represented as complete requirement coverage.
-- [ ] Linked test cases are not represented as executed or verified tests.
-
-Specifically inspect `k_test_004`:
-
-- Successful login case and its relationship to AUTH-001 and AUTH-004.
-- Invalid credentials case and its relationship to AUTH-002 and AUTH-008.
-
-Report the actual persisted relationships and assertion evidence.
-
-If a relationship cannot be established reliably, report the missing mapping rather than manufacture it.
-
-### D. Lifecycle status
-
-- [ ] Draft and pending cases display correct review status.
-- [ ] Approved cases display correct approval status.
-- [ ] Unpublished cases do not show executable scripts as available.
-- [ ] Published cases link to the correct current script revision.
-- [ ] Unexecuted scripts display Not run.
-- [ ] Executed scripts display the correct latest result.
-- [ ] Historical execution results are not incorrectly attributed to newer test revisions.
-- [ ] Invalidated or superseded records are handled correctly.
-
-Use isolated test records where actual published or executed project records are unavailable. Clearly distinguish these from live execution evidence.
-
-### E. Projects without requirements
-
-- [ ] Traceability remains usable without externally supplied requirements.
-- [ ] Discovered behaviors or source evidence are used where available.
-- [ ] Inferred behaviors are distinguishable from authoritative registered requirements.
-- [ ] No artificial requirements are manufactured.
-- [ ] Empty states are understandable.
-
-### F. Search, filters and export
-
-- [ ] Requirement search works by ID and title.
-- [ ] Test case search works by ID and title.
-- [ ] Available layer and status filters behave correctly.
-- [ ] Clearing filters restores the expected records.
-- [ ] Export reflects the selected view and filters.
-- [ ] Exported IDs, associations and lifecycle statuses are accurate.
-- [ ] No credentials or sensitive test data appear in exports.
-
-### G. User experience
-
-- [ ] Default screen is a compact requirement-centric matrix.
-- [ ] Only By Requirement and By Test Case are primary views.
-- [ ] Unit, API and UI columns are clearly visible.
-- [ ] Test counts and links are understandable without documentation.
-- [ ] Relevant details are accessible within one or two clicks.
-- [ ] Column headings do not wrap awkwardly.
-- [ ] Long requirement and test case names remain readable.
-- [ ] No unnecessary nested scrolling.
-- [ ] No unintended horizontal overflow at normal desktop resolution.
-- [ ] No redundant badges or explanatory text.
-- [ ] No raw internal hashes or technical identifiers in ordinary views.
-- [ ] No unnecessary coverage dashboards or graph visualizations.
-- [ ] Existing advanced functionality does not clutter the default workflow.
-- [ ] Navigation to existing Scenario and Test Library records works.
-- [ ] UI remains consistent with the existing VATE design.
-- [ ] No JavaScript console or page errors.
-
-### H. Scalability
-
-- [ ] A larger synthetic requirement inventory can be browsed efficiently.
-- [ ] Multiple test cases per requirement remain manageable.
-- [ ] Search and filters remain usable with larger datasets.
-- [ ] The screen does not require expanding or inspecting every requirement manually.
-
-Record the size of the synthetic dataset and observed behavior. Do not claim enterprise scalability solely from the Login demo.
-
-### I. Regression and integration
-
-- [ ] Existing relevant backend regression tests pass.
-- [ ] Frontend TypeScript and production build pass.
-- [ ] Existing project records remain unchanged.
-- [ ] Discovery and Scenario generation behavior remains unchanged.
-- [ ] Existing approval and publication contracts remain compatible.
-- [ ] No conflict with Rachit's downstream Test Library and Execution interfaces.
-- [ ] All completed changes are committed to the dedicated branch.
-
-## 3. Mandatory screenshot evidence
-
-Capture screenshots from the actual running application, not mockups.
-
-Use a consistent desktop viewport, approximately 1440 × 900.
-
-Required screenshots:
-
-1. Default By Requirement matrix.
-2. Requirement drill-down showing associated test cases.
-3. By Test Case view.
-4. Test case linked to multiple requirements.
-5. Search and filtered results.
-6. Requirement with no linked cases.
-7. Project without supplied requirements.
-8. Larger synthetic dataset demonstrating layout usability.
-
-Where available, also capture a published script and execution result association.
-
-Do not fabricate unavailable runtime evidence.
-
-Redact sensitive information.
-
-## 4. Final acceptance report
-
-Create:
-
-`docs/reviews/traceability-mvp-acceptance.md`
-
-Include:
-
-### A. Implementation summary
-
-- Previous problems.
-- Actual corrections.
-- Backend and frontend components modified.
-- Before-and-after behavior.
-- Files changed.
-
-### B. Acceptance checklist results
-
-Use the following format for every checklist item:
-
-| ID | Acceptance criterion | Result | Evidence | Remarks |
-
-Report the exact totals:
-
-- Passed.
-- Failed.
-- Not tested.
-- Not applicable.
-
-### C. Mapping verification
-
-Provide the actual `k_test_004` requirement-to-case and case-to-requirement mapping tables.
-
-Identify any remaining discrepancies.
-
-### D. Regression results
-
-Record:
-
-- Backend tests executed.
-- Frontend build results.
-- Browser verification results.
-- Any failures or limitations.
-
-### E. Screenshot inventory
-
-Provide screenshot filenames, paths and the states demonstrated.
-
-### F. Integration information
-
-Record:
-
-- Starting Git checkpoint.
-- Final Git checkpoint.
-- Branch name.
-- API or schema changes, if any.
-- Potential merge conflicts.
-- Remaining integration dependencies.
-
-### G. Final verdict
-
-Choose one:
-
-- PASS — mandatory functionality and usability demonstrated.
-- PARTIAL — material progress but acceptance remains incomplete
+Do not merge into master. Stop after verification.
