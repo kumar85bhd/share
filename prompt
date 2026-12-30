@@ -1,43 +1,47 @@
-# VATE — Investigate Latest Scenario Generation Failure
+Perform a focused VATE diagnostic and recovery activity.
 
-Perform a focused read-only assessment of the latest Scenario generation run in the integrated `feature/scenario-frontend` application.
+Do not start a new development package, redesign the architecture,
+or regenerate objectives or scenarios.
 
-Do not modify code, regenerate scenarios or alter project data.
+1. Restore the authorized model endpoint configuration using the
+   existing startup configuration and security controls.
 
-The user observed:
+2. Verify actual model connectivity with one successful inference.
+   Do not bypass authorization or expose credentials.
 
-- 82 objectives, compared with 59 previously.
-- Generation completed in 130.172 seconds.
-- 77 processed, 10 accepted, 27 rejected.
-- Banner states “Generation finished with no new cases”.
-- Review & Sign Off displays 12 cases.
-- 20 items report Destination blocked.
-- Contradictory readiness and automation gate statuses.
-- Numerous duplicate and unsupported objectives.
+3. Run the existing quality review workflow on the 10 newly
+   generated drafts from the previous generation job, without
+   regenerating objectives or creating additional cases.
 
-Investigate the actual persisted job records, model-call records, objectives and generated cases.
+4. Inspect all 12 existing cases and provide a concise table:
 
-Answer these questions:
+   - Test case ID and title
+   - Layer (Unit/API/UI)
+   - Existing or newly generated
+   - Actual behavior tested
+   - Expected outcome/assertions
+   - Verified requirement mapping
+   - Quality verdict
+   - Approval readiness
+   - Specific deficiency, if any
 
-1. Which exact destination was blocked and at which stage? Was it the LLM endpoint, AUT or another dependency?
-2. Why did generation continue processing multiple objectives after the destination was blocked?
-3. Were ten new test cases actually created? Reconcile the job counters, generation banner and Review & Sign Off count.
-4. What caused the objective inventory to increase from 59 to 82? Identify new unique objectives, duplicates, retained historical records and any repeated-generation accumulation.
-5. What are the actual current Unit, API and UI test case counts? How many are meaningful, quality-eligible, blocked or previously generated?
-6. Why are some records simultaneously classified as unsupported, AI-resolved, not ready or ready for detailed generation?
-7. Why are most Unit/API obligations grouped under Technical assertions rather than meaningful application capabilities?
-8. Against the frozen 21-obligation authentication inventory, what meaningful design coverage is actually established?
-9. Identify the smallest set of corrective actions needed to resolve the confirmed defects.
+5. Evaluate meaningful coverage against the frozen 21-obligation
+   inventory. Keep that inventory evaluation-only.
 
-Separate:
+6. Report:
+   - Model connectivity status
+   - Number of meaningful, non-duplicate test cases
+   - Number ready for approval
+   - Number requiring correction
+   - Missing test coverage by layer
+   - Whether the current generation architecture appears capable
+     of producing useful test cases
 
-- Configuration and authorization issues.
-- Generation defects.
-- Data reconciliation defects.
-- Presentation defects.
+Preserve existing approved cases and historical evidence.
+Do not automatically approve any cases.
+Do not modify the generation architecture.
 
-Do not recommend another architectural redesign.
+Timebox: 30 minutes.
+If blocked, stop and report the exact blocker.
 
-Produce a concise findings report with evidence, exact root causes where established, and prioritized corrective actions.
-
-Target 20–30 minutes. Do not perform implementation or expensive live-model reruns. Stop after reporting.
+Return a concise summary and the test case assessment table.
