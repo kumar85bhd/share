@@ -1,485 +1,111 @@
-VATE — Scenario Frontend Implementation and UX Closure
+# Corporate Application Template — Architecture Assessment
+
+Act as a Senior Software Architect. Inspect the current template repository and generate a comprehensive, self-contained HTML report that can be reviewed in a browser and shared through screenshots.
+
+The purpose of this assessment is to establish the technical and architectural baseline for a new enterprise MDM Security Operations Portal.
+
+## Assessment scope
+
+### 1. Project structure and runtime
+- Repository directory tree, excluding generated files, dependencies and caches.
+- Backend and frontend frameworks.
+- Python and Node.js version requirements.
+- Dependency management and lock files.
+- Application startup commands.
+- Development and container ports.
+- Vite base path, API prefix and gateway routing conventions.
+
+### 2. Backend architecture
+- Route, service and repository layering.
+- Dependency injection.
+- Database engine and drivers.
+- Stored-procedure conventions and whether ORM models are supported.
+- Database session and transaction management.
+- Database-free startup behavior.
+- Configuration management.
+- Standard API response envelope, with sanitized examples.
+- Exception handling and validation patterns.
+
+### 3. Frontend architecture and UX
+- React and Vite configuration.
+- UI component libraries.
+- Tailwind configuration and semantic design tokens.
+- Charting and icon libraries.
+- Shared components and layouts.
+- Navigation and routing.
+- State management.
+- Axios configuration and interceptors.
+- Loading, error and empty-state patterns.
+- Light/dark mode implementation.
+
+### 4. Authentication and authorization
+- SSO integration flow.
+- Local development authentication behavior.
+- Token handling and session management.
+- Existing authorization and user-role mechanisms.
+- Relevant security constraints.
+
+### 5. Logging and observability
+- Logging configuration and output formats.
+- Request ID and correlation handling.
+- OpenTelemetry integration, if available.
+- Health and readiness endpoints.
+- Observability extension points.
+
+### 6. Deployment and infrastructure
+- Dockerfiles and base images.
+- Container startup configuration.
+- Frontend/backend deployment structure.
+- Reverse proxy and gateway assumptions.
+- Environment configuration.
+- Existing scalability and high-availability provisions.
+
+### 7. Development and testing standards
+- Summarize AGENTS.md and root README instructions.
+- Unit, API and UI testing frameworks.
+- Linting, formatting and type-checking.
+- CI/CD conventions.
+- Recommended process for adding a new feature end-to-end.
+
+### 8. New application adoption assessment
+Categorize the existing template capabilities as:
+- Mandatory conventions to preserve.
+- Components that can be reused directly.
+- Components requiring adaptation.
+- Decisions required before implementation.
+- Optional or future enhancements.
+
+Identify any architectural inconsistencies, missing information or technical risks.
+
+## HTML report requirements
+
+Generate a single file named `Corporate_Template_Architecture_Assessment.html`.
+
+The report must:
+- Be self-contained and work offline.
+- Use embedded CSS without external dependencies.
+- Have a clean, professional, enterprise-style light theme.
+- Include an executive summary and table of contents.
+- Organize findings into clearly separated, numbered sections.
+- Use readable tables, architecture diagrams and concise code examples.
+- Include source file paths for important findings.
+- Distinguish verified findings, assumptions and missing information.
+- Be optimized for desktop viewing at 1920×1080 and screenshot sharing.
+- Avoid horizontal scrolling, excessively wide tables and long unwrapped code lines.
+- Include print-friendly styling.
+- Include a final consolidated technical baseline checklist.
+
+## Confidentiality
+
+Do not include credentials, API keys, tokens, confidential hostnames, internal IP addresses, employee information or other sensitive configuration values. Replace such values with descriptive placeholders.
+
+## Execution constraints
 
-1. Objective
+- Perform a read-only repository assessment.
+- Do not modify application source code or configuration.
+- Do not install dependencies or initiate external service calls.
+- Do not invent missing architectural details.
+- Create only the requested HTML report.
+- Verify that the generated HTML opens correctly.
 
-Implement a simple, efficient and familiar Scenario Engineering user experience using the existing VATE backend.
-
-The user should generate, review and approve meaningful Unit, API and UI test cases without manually managing individual controls, objectives, evidence classifications or internal engineering artifacts.
-
-This is a focused frontend and integration assignment, not a backend redesign.
-
-2. Starting baseline
-
-- Start from the newly merged "integration/scenario-traceability" branch.
-- Record the current Git commit.
-- Create a separate branch "feature/scenario-frontend".
-- Use an independent Git worktree.
-- Review the finalized Generate API contract provided by OpenCode.
-- Preserve the completed Traceability implementation.
-- Preserve existing project records, approval mechanisms and downstream interfaces.
-
-The Scenario backend implementation has been committed. Live-model qualification remains pending because model requests returned HTTP 401.
-
-Do not wait for backend model qualification to complete before implementing the frontend.
-
-3. Product design principles
-
-The interface must be:
-
-- Simple and familiar to test engineers.
-- Compact and readable.
-- Consistent with the existing VATE visual design.
-- Focused on meaningful test cases and user actions.
-- Efficient for large applications.
-- Free from unnecessary technical information.
-
-Use progressive disclosure: show essential information by default and technical details only when requested.
-
-Do not add more panels, dashboards or navigation merely because backend functionality exists.
-
-4. Primary Scenario workflow
-
-The ordinary workflow must be:
-
-Select scope → Select test layers → Generate Test Cases → Review & Sign Off → Test Library.
-
-Provide two primary views:
-
-1. Generate Test Cases.
-2. Review & Sign Off.
-
-Preserve existing coverage functionality through an appropriate optional link or detail view, without introducing another mandatory workflow.
-
-Traceability already provides requirement-to-test mapping. Do not duplicate the complete RTM within Scenarios.
-
----
-
-5. Generate Test Cases screen
-
-Required controls
-
-- Scope selector.
-- Unit, API and UI layer selection.
-- One primary Generate Test Cases button.
-- Compact generation progress and results.
-- Genuine blockers requiring user attention.
-- Navigation to Review & Sign Off.
-
-Connect the primary Generate Test Cases action to the finalized backend "generate" job.
-
-Do not require separate manual initiation of objective identification, planning and journey generation.
-
-Target layout
-
-Scenarios
-
-Generate Test Cases | Review & Sign Off
-
-Scope: [Entire application]
-
-Test layers: [✓ Unit] [✓ API] [✓ UI]
-
-[Generate Test Cases]
-
-Application Test Plan
-
-Capability              Unit     API     UI
-Authentication            3        4      2
-Input validation          3        2      1
-Session management        2        3      2
-User profile              1        1      1
-Health monitoring         1        1      -
-
-Needs attention (1)
-Valid test account required.
-[Configure Test Data]
-
-[Review Generated Cases]
-
-Advanced Details
-
-The above counts and capabilities are illustrative. Use actual backend results.
-
-Display a capability-based plan where the existing backend response supports it. Do not fabricate groupings or counts.
-
-Generation behavior
-
-- Respect selected scope and layers.
-- Allow generation across Unit, API and UI.
-- Display actual progress.
-- Prevent accidental duplicate submissions.
-- Show generated cases and individual layer results.
-- Explain partial generation and failures.
-- Allow the user to navigate directly to generated cases.
-
-A job with terminal status Completed must not be presented as successful test generation if its underlying generation operations failed.
-
-HTTP 401 or other model errors must display an understandable error and appropriate next action.
-
-Do not expose credentials or sensitive technical details.
-
----
-
-6. Remove intermediate objective management from the ordinary workflow
-
-The previous Scenario screen exposed large inventories such as:
-
-- 59 objectives.
-- Individual username and password controls.
-- Sign-in and logout interactions.
-- Duplicate objectives.
-- Validity checks.
-- Manual expected-behavior confirmations.
-
-This is not an acceptable default user workflow.
-
-Move the following into collapsed Advanced Details:
-
-- Objective inventories.
-- Individual controls and source evidence.
-- Duplicate classifications.
-- Validity checks.
-- Semantic consolidation.
-- Engineering history and internal planning information.
-
-Individual controls should appear as meaningful steps within functional test cases wherever the backend supports this behavior.
-
-Do not merely hide mandatory confirmation operations.
-
-If the backend still blocks ordinary generation on unnecessary objective confirmations, expose this as a confirmed backend integration deficiency and report it to OpenCode.
-
-Do not silently bypass genuine validation or authorization requirements.
-
----
-
-7. Review & Sign Off
-
-Implement a conventional list-and-detail test management workspace.
-
-Left pane
-
-Provide:
-
-- Search.
-- Unit/API/UI filter.
-- Review-status filter.
-- Test case ID.
-- Test case title.
-- Test type.
-- Selection checkbox.
-
-Group related cases where useful, without creating excessive nested sections.
-
-Right pane
-
-Display:
-
-- Scenario title.
-- Test layer and category.
-- Description.
-- Preconditions.
-- Test steps.
-- Expected outcomes.
-- Linked requirements.
-- Required test data.
-- Relevant quality findings.
-
-Use a familiar step table:
-
-Step | Action and Input | Expected Outcome
-
-Example:
-
-1 | Open login page          | Login form displayed
-2 | Enter authorized data    | Credentials entered
-3 | Click Sign in            | Navigate to /home
-4 | Verify welcome heading   | Expected display name displayed
-
-Use actual persisted test case information.
-
-Do not invent actions or outcomes for presentation.
-
-Review actions
-
-Keep the following accessible:
-
-- Edit.
-- Approve.
-- Approve and Next.
-- Reject.
-
-Use a stable action area so the user does not need to scroll through a long test case to approve it.
-
-Preserve existing editing capabilities and quality gates.
-
-Bulk operations
-
-Support:
-
-- Select individual cases.
-- Select all eligible cases in the filtered view.
-- Approve selected eligible cases.
-- Reject selected cases with a reason.
-
-Do not require a reason for ordinary approval.
-
-Clearly exclude quality-ineligible cases from bulk approval.
-
-Do not bypass existing approval or validation mechanisms.
-
----
-
-8. Linked requirements versus requirement context
-
-This is a confirmed issue from current UAT.
-
-The Scenario screen previously displayed numerous requirements as Linked requirements, while Traceability showed substantially fewer actual links.
-
-Investigation established that some displayed requirements represented generation context rather than genuine case associations.
-
-Correct this presentation.
-
-Linked requirements
-
-Show the actual persisted, validated requirement-to-case associations in the primary test case view.
-
-The displayed associations must agree with the integrated RTM.
-
-Requirement context
-
-Place broader contextual requirements considered during generation under Advanced Details.
-
-Do not represent contextual requirements as linked or covered.
-
-Preserve many-to-many associations.
-
-If an existing case verifies behavior without an appropriate mapping, report the missing association as a backend contract or data issue.
-
-Do not manufacture links based only on title or keyword similarity.
-
-Missing requirement tests
-
-Where the finalized API supports it, allow navigation from Traceability to Scenario Generation with the relevant requirement or scope selected.
-
-Do not implement another coverage framework.
-
-Do not modify generation algorithms to close coverage gaps independently.
-
-Document any missing requirement-scoped generation support for OpenCode.
-
----
-
-9. Test data and fixtures
-
-The current fixture configuration experience is too complicated.
-
-Within Scenario Engineering:
-
-- Display understandable descriptions of required test data.
-- Identify missing data clearly.
-- Reuse existing configured fixtures.
-- Provide navigation to the existing test data configuration.
-- Distinguish design readiness from execution-data availability wherever supported by the backend.
-
-Do not require users to copy or remember raw fixture references.
-
-Do not create a new fixture registry or test data framework.
-
-Preserve compatibility with Rachit's Test Library and Execution development.
-
-Do not weaken credential authorization or execution safety.
-
----
-
-10. Quality findings
-
-Quality validation remains embedded within Scenario Engineering.
-
-Standalone Quality Lab is deferred.
-
-For affected cases, display:
-
-- What is wrong.
-- Affected action or assertion.
-- Why the finding matters.
-- Recommended or available resolution.
-
-Use concise and understandable descriptions.
-
-Avoid exposing raw model responses and unnecessary internal identifiers.
-
-Where an existing automatic correction capability is available, provide the appropriate resolution action.
-
-Do not present a case with unresolved blocking quality findings as eligible for ordinary approval.
-
----
-
-11. Strict scope boundaries
-
-Do not modify:
-
-- Discovery algorithms.
-- Scenario generation algorithms.
-- Model prompts.
-- Backend correction logic.
-- Canonical approval hashing.
-- Test Library.
-- Execution.
-- Traceability backend.
-- Quality Lab.
-
-If a necessary backend capability is missing, document it with actual evidence and identify the relevant API or contract.
-
-Do not introduce:
-
-- New architecture.
-- New agents.
-- Additional databases.
-- New dashboards.
-- Complex coverage frameworks.
-- Unrelated application-wide redesign.
-
-Reuse existing components and mechanisms.
-
----
-
-12. Functional acceptance checklist
-
-Report PASS, FAIL, NOT TESTED or NOT APPLICABLE for each item.
-
-Generation
-
-- [ ] Scope selection works.
-- [ ] Unit, API and UI selection works.
-- [ ] Single Generate action invokes the correct API.
-- [ ] Submitted payload matches the finalized contract.
-- [ ] Job progress is accurately displayed.
-- [ ] Partial and failed generation states are understandable.
-- [ ] HTTP 401 is not reported as successful generation.
-- [ ] Generated cases can be opened for review.
-- [ ] Intermediate engineering details are collapsed by default.
-- [ ] The ordinary workflow does not depend on opening Advanced Details.
-
-Review
-
-- [ ] Individual test cases are readable.
-- [ ] Unit test inputs and outcomes are presented correctly.
-- [ ] API actions and outcomes are presented correctly.
-- [ ] UI journeys display ordered steps and meaningful outcomes.
-- [ ] Edit, Approve and Next, and Reject remain accessible while scrolling.
-- [ ] Search and filters work.
-- [ ] Eligible bulk approval works.
-- [ ] Ineligible cases cannot be approved through ordinary operations.
-- [ ] Existing case revisions and approval status are preserved.
-
-Traceability
-
-- [ ] Actual linked requirements match the RTM.
-- [ ] Requirement context is clearly distinguished.
-- [ ] Many-to-many associations remain intact.
-- [ ] Existing Traceability views and export continue to work.
-- [ ] Requirement-scoped navigation works where supported.
-
-Test data and quality
-
-- [ ] Required test data is understandable.
-- [ ] Missing data has a clear next action.
-- [ ] Quality findings are visible and actionable.
-- [ ] Existing security and approval controls remain intact.
-
-UX and integration
-
-- [ ] Interface is compact and familiar.
-- [ ] No unnecessary headings, badges or panels.
-- [ ] No awkward nested scrolling.
-- [ ] No clipping or unintended horizontal overflow.
-- [ ] Empty states are understandable.
-- [ ] No JavaScript console or page errors.
-- [ ] TypeScript and production build pass.
-- [ ] Relevant backend and frontend regression tests pass.
-- [ ] Existing Test Library and Execution contracts remain compatible.
-- [ ] Existing user projects remain unchanged.
-
----
-
-13. Verification approach
-
-Use existing genuine project records, particularly "k_test_004".
-
-Use isolated synthetic records or mocked API responses only where live model-generated states are unavailable.
-
-Clearly identify synthetic verification.
-
-Do not claim that frontend tests or mocked API responses demonstrate actual backend AI generation correctness.
-
-Do not initiate expensive live-model experiments. OpenCode owns live backend qualification.
-
----
-
-14. Mandatory screenshot evidence
-
-Capture actual browser screenshots at a consistent desktop viewport, approximately 1440 × 900.
-
-Required screenshots:
-
-1. Default Generate Test Cases screen.
-2. Scope and layer selection.
-3. Generation progress or result state.
-4. Review & Sign Off.
-5. Meaningful UI test case with ordered steps.
-6. Unit and API test case presentation, where available.
-7. Bulk approval.
-8. Genuine blocker or quality finding.
-9. Linked requirements with broader context collapsed.
-10. Advanced Details collapsed in the ordinary workflow.
-
-Clearly identify any screenshot using synthetic records.
-
-Verify readability, alignment, navigation and control behavior.
-
-Do not fabricate successful generation screens.
-
----
-
-15. Final deliverables
-
-Create:
-
-"docs/reviews/scenario-frontend-acceptance.md"
-
-Include:
-
-- Starting and final Git checkpoints.
-- Branch name.
-- Implementation summary.
-- Before-and-after user workflow.
-- Frontend files changed.
-- API integration details.
-- Acceptance checklist results.
-- Regression and browser verification results.
-- Screenshot paths.
-- Confirmed backend dependencies or defects.
-- Remaining limitations.
-- Final frontend readiness verdict.
-
-Use PASS, PARTIAL or HOLD.
-
-Distinguish frontend readiness from backend generation qualification.
-
-16. Timebox and completion
-
-Target 60–90 minutes for focused implementation and browser verification.
-
-Create an intermediate commit once the primary frontend workflow is implemented.
-
-If the timebox is substantially exceeded, preserve the current checkpoint and report the outstanding work.
-
-Do not expand the assignment into backend development.
-
-Commit and push the dedicated frontend branch.
-
-Do not merge into master.
-
-The final goal is a simple and efficient Scenario workflow that presents meaningful test cases instead of exposing internal AI engineering machinery.
-
-Implement, verify, checkpoint and stop.
+At completion, provide the report location and a brief summary of the sections covered.
