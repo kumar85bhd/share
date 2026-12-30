@@ -1,111 +1,43 @@
-# Corporate Application Template — Architecture Assessment
+# VATE — Investigate Latest Scenario Generation Failure
 
-Act as a Senior Software Architect. Inspect the current template repository and generate a comprehensive, self-contained HTML report that can be reviewed in a browser and shared through screenshots.
+Perform a focused read-only assessment of the latest Scenario generation run in the integrated `feature/scenario-frontend` application.
 
-The purpose of this assessment is to establish the technical and architectural baseline for a new enterprise MDM Security Operations Portal.
+Do not modify code, regenerate scenarios or alter project data.
 
-## Assessment scope
+The user observed:
 
-### 1. Project structure and runtime
-- Repository directory tree, excluding generated files, dependencies and caches.
-- Backend and frontend frameworks.
-- Python and Node.js version requirements.
-- Dependency management and lock files.
-- Application startup commands.
-- Development and container ports.
-- Vite base path, API prefix and gateway routing conventions.
+- 82 objectives, compared with 59 previously.
+- Generation completed in 130.172 seconds.
+- 77 processed, 10 accepted, 27 rejected.
+- Banner states “Generation finished with no new cases”.
+- Review & Sign Off displays 12 cases.
+- 20 items report Destination blocked.
+- Contradictory readiness and automation gate statuses.
+- Numerous duplicate and unsupported objectives.
 
-### 2. Backend architecture
-- Route, service and repository layering.
-- Dependency injection.
-- Database engine and drivers.
-- Stored-procedure conventions and whether ORM models are supported.
-- Database session and transaction management.
-- Database-free startup behavior.
-- Configuration management.
-- Standard API response envelope, with sanitized examples.
-- Exception handling and validation patterns.
+Investigate the actual persisted job records, model-call records, objectives and generated cases.
 
-### 3. Frontend architecture and UX
-- React and Vite configuration.
-- UI component libraries.
-- Tailwind configuration and semantic design tokens.
-- Charting and icon libraries.
-- Shared components and layouts.
-- Navigation and routing.
-- State management.
-- Axios configuration and interceptors.
-- Loading, error and empty-state patterns.
-- Light/dark mode implementation.
+Answer these questions:
 
-### 4. Authentication and authorization
-- SSO integration flow.
-- Local development authentication behavior.
-- Token handling and session management.
-- Existing authorization and user-role mechanisms.
-- Relevant security constraints.
+1. Which exact destination was blocked and at which stage? Was it the LLM endpoint, AUT or another dependency?
+2. Why did generation continue processing multiple objectives after the destination was blocked?
+3. Were ten new test cases actually created? Reconcile the job counters, generation banner and Review & Sign Off count.
+4. What caused the objective inventory to increase from 59 to 82? Identify new unique objectives, duplicates, retained historical records and any repeated-generation accumulation.
+5. What are the actual current Unit, API and UI test case counts? How many are meaningful, quality-eligible, blocked or previously generated?
+6. Why are some records simultaneously classified as unsupported, AI-resolved, not ready or ready for detailed generation?
+7. Why are most Unit/API obligations grouped under Technical assertions rather than meaningful application capabilities?
+8. Against the frozen 21-obligation authentication inventory, what meaningful design coverage is actually established?
+9. Identify the smallest set of corrective actions needed to resolve the confirmed defects.
 
-### 5. Logging and observability
-- Logging configuration and output formats.
-- Request ID and correlation handling.
-- OpenTelemetry integration, if available.
-- Health and readiness endpoints.
-- Observability extension points.
+Separate:
 
-### 6. Deployment and infrastructure
-- Dockerfiles and base images.
-- Container startup configuration.
-- Frontend/backend deployment structure.
-- Reverse proxy and gateway assumptions.
-- Environment configuration.
-- Existing scalability and high-availability provisions.
+- Configuration and authorization issues.
+- Generation defects.
+- Data reconciliation defects.
+- Presentation defects.
 
-### 7. Development and testing standards
-- Summarize AGENTS.md and root README instructions.
-- Unit, API and UI testing frameworks.
-- Linting, formatting and type-checking.
-- CI/CD conventions.
-- Recommended process for adding a new feature end-to-end.
+Do not recommend another architectural redesign.
 
-### 8. New application adoption assessment
-Categorize the existing template capabilities as:
-- Mandatory conventions to preserve.
-- Components that can be reused directly.
-- Components requiring adaptation.
-- Decisions required before implementation.
-- Optional or future enhancements.
+Produce a concise findings report with evidence, exact root causes where established, and prioritized corrective actions.
 
-Identify any architectural inconsistencies, missing information or technical risks.
-
-## HTML report requirements
-
-Generate a single file named `Corporate_Template_Architecture_Assessment.html`.
-
-The report must:
-- Be self-contained and work offline.
-- Use embedded CSS without external dependencies.
-- Have a clean, professional, enterprise-style light theme.
-- Include an executive summary and table of contents.
-- Organize findings into clearly separated, numbered sections.
-- Use readable tables, architecture diagrams and concise code examples.
-- Include source file paths for important findings.
-- Distinguish verified findings, assumptions and missing information.
-- Be optimized for desktop viewing at 1920×1080 and screenshot sharing.
-- Avoid horizontal scrolling, excessively wide tables and long unwrapped code lines.
-- Include print-friendly styling.
-- Include a final consolidated technical baseline checklist.
-
-## Confidentiality
-
-Do not include credentials, API keys, tokens, confidential hostnames, internal IP addresses, employee information or other sensitive configuration values. Replace such values with descriptive placeholders.
-
-## Execution constraints
-
-- Perform a read-only repository assessment.
-- Do not modify application source code or configuration.
-- Do not install dependencies or initiate external service calls.
-- Do not invent missing architectural details.
-- Create only the requested HTML report.
-- Verify that the generated HTML opens correctly.
-
-At completion, provide the report location and a brief summary of the sections covered.
+Target 20–30 minutes. Do not perform implementation or expensive live-model reruns. Stop after reporting.
