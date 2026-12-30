@@ -1,23 +1,94 @@
-The updated Traceability interface is accepted in principle. Do not redesign it further.
+# Scenario Engineering — Backend Stabilization and Qualification Only
 
-Final screenshots reveal one consistency issue and a few minor presentation issues.
+Continue from checkpoint `474ebe7` on `scenario-engineering-closure`.
 
-Please perform only the following corrections:
+The intermediate checkpoint is accepted as WIP, not as a qualified implementation.
 
-1. Investigate why Advanced Details still reports AUTH-004 and AUTH-008 as “No case” while the primary RTM correctly shows their associated UI cases.
-2. Ensure Advanced Details uses the same authoritative RTM mapping, or remove the redundant outdated gap list.
-3. Clearly establish whether Advanced Details reflects the current filters or the entire project.
-4. Display an appropriate empty-state message when no test cases match the selected layer or filters.
-5. Standardize labels to Unit, API, UI and Not run.
-6. Remove the redundant Traceability heading.
-7. Ensure zero linked cases is not misleadingly presented as confirmed missing required coverage when layer applicability is unknown.
+The remaining frontend work will be handled separately. Do not modify Scenario frontend components.
 
-Preserve the existing simplified layout.
+## 1. Stabilize the current backend
 
-Do not introduce additional panels, visualizations, metrics or functionality.
+Address only the following confirmed issues:
 
-Run focused regression and browser verification, capture the corrected screenshots, update the acceptance report and commit to the existing Traceability branch.
+- Inspect demo-specific patterns and sentinels in `_technical_plans` and `_outcome_obligations`. Remove or generalize inappropriate application-specific behavior while preserving legitimate framework-specific extraction and compilation.
+- Correct the `generate` job behavior that overwrites `d["engineering"]`. Preserve existing rejection, preflight and engineering history.
+- Verify layer-specific correction handling and outcome-obligation enforcement. Essential expected outcomes must not be silently omitted because they are classified as advisory.
+- Preserve canonical approval hashing, quality gates, credential authorization and existing downstream contracts.
 
-Target 15–20 minutes where practical.
+Do not undertake unrelated refactoring.
 
-Do not merge into master. Stop after verification.
+Create a recoverable backend stabilization checkpoint before expensive live qualification.
+
+## 2. Freeze the frontend integration contract
+
+Document the existing contract for the new single `generate` job:
+
+- Request payload.
+- Scope and layer selection.
+- Job progress and terminal states.
+- Generation results.
+- Blocker information.
+- Generated case references.
+- Grouped plan data.
+- Error handling.
+- Existing review and approval endpoints.
+
+Provide actual request and response examples.
+
+This contract will be consumed by the parallel Scenario frontend implementation.
+
+Avoid further contract changes unless essential.
+
+## 3. Perform bounded live qualification
+
+Use fresh isolated Login projects with and without supplied requirements.
+
+Configure approved model settings and authorized fixtures using existing mechanisms.
+
+Do not repeat previous qualification failures caused by missing model configuration.
+
+Exercise the actual new `generate` job through product APIs.
+
+Verify:
+
+- Unit, API and UI generation.
+- Meaningful scenario grouping.
+- Source-only generation.
+- Actual generated assertions.
+- Navigation and dynamic display-name checks.
+- Correction behavior.
+- Genuine blockers.
+- Approval eligibility.
+- Existing journey and publication contract compatibility.
+
+Use the frozen 21-obligation inventory only for independent evaluation.
+
+Do not inject expected benchmark answers into the generator.
+
+Perform a bounded Task Board check to identify application-specific hardcoding.
+
+Distinguish deterministic template availability from actual generated test coverage.
+
+## 4. Deliverables
+
+Provide:
+
+- Stable backend Git checkpoint.
+- Frontend integration contract document.
+- Actual generated cases by layer.
+- Independent obligation coverage assessment.
+- Assertion correctness and manual intervention results.
+- Live-model telemetry.
+- Relevant regression results.
+- Remaining blockers.
+- Final backend qualification verdict.
+
+Do not wait for frontend completion.
+
+Do not introduce new architecture, additional agents or test data frameworks.
+
+Provide the integration contract and stabilization checkpoint as soon as available, preferably within 30–45 minutes.
+
+Continue bounded functional qualification afterward, targeting approximately 60–90 minutes plus necessary model processing time.
+
+Report actual results and stop. Do not merge into master.
