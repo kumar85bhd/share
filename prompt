@@ -1,94 +1,364 @@
-# VATE — E1: Scenario Generation Stabilization
+# VATE E2 — Intelligent Test Generation, UX Simplification and Qualification
 
-## Objective
+## 1. Objective
 
-Stabilize the current integrated Scenario Engineering implementation before improving generation completeness.
+Complete the remaining Discovery and Scenario Engineering improvements required for the VATE MVP targeted for January 3, 2027.
 
-Work from the latest integrated Scenario Frontend and Traceability baseline. Create a separate branch `fix/scenario-stabilization`.
+VATE must generate meaningful, evidence-grounded, non-redundant Unit, API and UI test cases from application source code, both with and without supplied requirements.
 
-Do not merge to master.
+The product should reduce the work of a test engineer rather than introduce additional confirmation, consolidation and review activities.
 
-## 1. Objective lifecycle and deduplication
+**Automate complexity. Expose only actionable information. Request human intervention only when necessary.**
 
-- Investigate and fix the confirmed objective accumulation defect (59 → 82 objectives).
-- Repeated identification or generation against an unchanged source and requirements revision must not create duplicate active objectives.
-- Preserve distinct behaviors, boundary conditions and test layers.
-- Preserve historical revisions, approved cases, requirement links and audit records.
-- Reconcile existing duplicates safely without deleting historical evidence.
-- Verify repeat-generation stability.
+## 2. Baseline and constraints
 
-## 2. Model connectivity and failure handling
+- Start from `fix/scenario-stabilization`, commit `660c625`. Verify the latest branch state before proceeding.
+- Create a separate branch `feature/e2-scenario-completion`.
+- Review the existing E1, Scenario Engineering, Package D and Traceability reports.
+- Preserve all accepted functionality, historical revisions, approval records and security controls.
+- Preserve the existing `k_test_004` project and handover bundle.
+- Rachit is independently working on Test Library and Execution. Do not modify their integration contracts or introduce breaking changes.
+- Do not merge to master.
+- Do not redesign the architecture or introduce new frameworks.
+- Do not implement demo-specific hardcoding.
+- Quality Lab expansion is outside scope.
 
-- Validate authorized model connectivity before starting model-dependent generation.
-- Stop repeated model-dependent attempts when a systemic authorization or connectivity failure occurs.
-- Preserve any valid deterministic results.
-- Display one actionable root-cause message rather than repeating identical errors for every objective.
-- Correct model error messages to reference the appropriate model configuration.
-- Do not weaken security or authorization controls.
+## 3. Implementation priorities
 
-## 3. Generation result accuracy
+### E2.1 — Discovery simplification and correctness
 
-Correct the mismatch where 10 persisted drafts were reported as zero new cases.
+Retain the existing discovery engine and knowledge base.
 
-Clearly distinguish:
+Correct the following:
 
-- New test cases created
-- Existing cases retained
-- Cases requiring human review
-- Quality-reviewed cases
-- Generation failures
-- Skipped or duplicate items
+- Accurate requirement-to-source and applicable-layer associations.
+- Distinguish equivalent requirements, partial overlaps and contradictions.
+- A narrower requirement must not be classified as equivalent to a broader requirement.
+- Preserve registered requirements as authoritative.
+- Consolidate equivalent AI proposals for planning without deleting their provenance.
+- Distinguish discovered implementation behavior from confirmed business intent.
+- Make requirements genuinely optional.
 
-A completed job must not imply successful generation or approval.
+Known example: AUTH-007 includes protected API access and unauthenticated UI redirection, but Discovery currently marks UI negatively. Investigate and correct the underlying association.
 
-Reconcile displayed counts with actual persisted records.
+Simplify the default Discovery UI to:
 
-## 4. Status consistency
+- Application capabilities and workflows.
+- Requirements, when provided.
+- Genuine ambiguities or conflicts requiring attention.
+- Continue to Scenario Generation.
 
-- Correct misleading blocker and readiness combinations.
-- Distinguish genuine blockers from optional confirmations and informational findings.
-- Surface unreviewed drafts clearly.
-- Investigate approved cases associated with unsupported objectives.
-- Do not silently revoke approvals or alter historical evidence.
+Remove routine semantic-consolidation reviews, evidence inventories, technical counts and individual confirmation activities from the primary workflow. Retain necessary engineering diagnostics on demand.
 
-## 5. UX
+Rename misleading coverage terminology if it actually represents source evidence or layer associations rather than test coverage.
 
-Preserve the recently implemented simplified Scenario frontend.
+### E2.2 — Coverage-driven test planning and generation
 
-- Keep objectives under collapsed Advanced Details.
-- Show concise generation results.
-- Show actionable errors.
-- Do not introduce new tabs, confirmation workflows or technical dashboards.
+Reuse the capabilities, workflows, requirements and source evidence already identified by Discovery.
 
-## 6. Acceptance checks
+Do not independently reconstruct application understanding for every test case.
 
-Demonstrate:
+The generation workflow should:
 
-1. Two identification runs against identical inputs do not increase the unique active objective inventory.
-2. Systemic model failure does not trigger repeated failing generation calls.
-3. Mixed-success generation reports accurate persisted case counts.
-4. Unreviewed drafts are clearly identified.
-5. Existing approved cases and traceability associations remain intact.
-6. Relevant regression tests pass and frontend builds successfully.
-7. Browser verification confirms the corrected generation results and error states.
+1. Establish the selected application scope and test layers.
+2. Identify meaningful behaviors and applicable test conditions.
+3. Inspect existing current test cases and their actual steps and assertions.
+4. Identify uncovered or partially covered behaviors.
+5. Generate new cases or propose improvements to existing cases.
+6. Review generated cases for correctness.
+7. Present cases ready for human sign-off.
 
-Use isolated test projects for destructive or repeat-generation checks. Preserve `k_test_004`.
+Requirements:
 
-## Scope restrictions
+- Group tests by application capability rather than placing most Unit/API tests under a generic technical assertions category.
+- Generate appropriate positive, negative and boundary cases.
+- Treat entering values, clicking buttons and submitting forms as journey steps where appropriate, not automatically as standalone test cases.
+- Preserve meaningful standalone UI tests where justified.
+- Preserve distinct boundary conditions.
+- Suppress equivalent and redundant generation attempts.
+- Support targeted generation for an uncovered behavior or requirement.
+- Respect selected Unit/API/UI layers.
+- Do not regenerate existing adequate tests unnecessarily.
+- Stop when no further justified generation progress can be made.
+- Clearly identify evidence gaps without inventing expected behavior.
 
-Do not redesign Discovery, introduce new generation templates, implement coverage-driven generation, change fixture architecture, or modify Test Library and Execution contracts.
+The objective inventory remains an internal engineering mechanism. Users should not have to manually approve or manage dozens of objectives.
 
-Those belong to subsequent activities.
+### E2.3 — Mapping and coverage integrity
 
-## Deliverables
+Ensure that requirement, objective, test case and script associations represent actual evidenced relationships.
 
-- Git checkpoint and commit IDs.
-- Before/after objective counts.
-- Acceptance checklist with PASS / FAIL / NOT VERIFIED.
-- Relevant regression results.
-- Maximum four screenshots demonstrating the fixes.
-- Remaining known limitations.
+- Requirement-to-case mapping may be many-to-many.
+- Objective coverage must reflect the applicable behavior and layer.
+- Interaction steps and outcome assertions must be recognized separately.
+- Distinguish full, partial, missing, unknown and not-applicable coverage where supported.
+- Do not claim coverage solely because a requirement was included in generation context.
+- Do not claim execution success from design coverage.
+- Preserve historical associations and revisions.
 
-Timebox: 90 minutes.
+Investigate and correct the following observed issues:
 
-If the timebox is exceeded, checkpoint the work and report the remaining items. Do not expand the scope or continue indefinitely.
+1. Existing approved login cases perform username entry, password entry and sign-in, but those interactions appear as coverage gaps.
+2. AUTH-006 appears as a coverage gap even though a health API test exists.
+3. Existing multi-step login cases are classified as standalone cases.
+4. Approved UI cases display blockers inherited from unrelated or superseded objectives.
+5. Password boundary and invalid-credential tests have questionable requirement mappings.
+
+The Scenario and Traceability views must use consistent authoritative associations.
+
+Preserve the accepted Traceability MVP layout. Retain meaningful targeted-generation actions without creating another complicated coverage dashboard.
+
+### E2.4 — Test case quality and approval
+
+Improve quality verification beyond checking whether an assertion exists.
+
+Verify:
+
+- Correct input values and arguments.
+- Correct action, function, endpoint or UI target.
+- Expected outcomes grounded in requirements or source evidence.
+- Whether the assertions actually prove the claimed behavior.
+- Correct positive, negative and boundary classification.
+- Appropriate test data requirements.
+- Correct requirement and behavior mapping.
+- Missing critical assertions.
+
+Specifically investigate whether TC-010 passes an empty string or incorrectly calls the validator without arguments. Distinguish rendering defects from persisted test specification defects.
+
+Additional known examples:
+
+- A malformed token is not necessarily a correctly structured token with an invalid signature.
+- An HTTP error response with a detail field is not necessarily sufficient to validate the required error behavior.
+- A case covering one input branch must not claim complete coverage of multiple branches.
+
+Where feasible, attempt bounded automatic correction and revalidation of weak generated cases.
+
+Do not silently modify approved cases.
+
+Approval rules:
+
+- Normal individual and bulk approval require a current passing quality verdict.
+- Unreviewed drafts must be clearly identified and excluded from normal approval eligibility.
+- Rejected or quality-blocked cases must expose actionable findings.
+- If a manual quality exception remains supported, require an explicit, individually audited decision and rationale.
+- Preserve historical approvals; do not retroactively revoke them.
+- Preserve human approval as the final sign-off checkpoint.
+
+### E2.5 — Tester-oriented UX simplification
+
+This is a high-priority product requirement.
+
+Retain two primary Scenario Engineering views:
+
+**Generate Test Cases**
+
+Show only:
+
+- Application or capability scope.
+- Unit/API/UI layer selection.
+- Generate Test Cases action.
+- Generation progress and accurate outcome.
+- Current generated and approved case counts by layer.
+- Genuine issues requiring attention.
+
+**Review & Sign Off**
+
+Show:
+
+- Test case ID and readable title.
+- Layer, test type and review status.
+- Search and useful filters.
+- Preconditions.
+- Required test data variables and descriptions.
+- Test steps with corresponding expected outcomes.
+- Actual linked requirements or discovered behaviors.
+- Actionable quality findings when applicable.
+- Edit, Reject, Approve and Approve & Next.
+- Bulk approval of eligible cases.
+
+Use natural-language test case titles. Keep source expressions, internal identifiers and implementation details under technical evidence.
+
+For example:
+
+- Verify username exceeding 50 characters is rejected.
+- Verify seven-character password is rejected.
+- Verify unauthenticated profile request returns HTTP 401.
+
+Remove from the primary experience:
+
+- Objective counts and confirmation inventories.
+- Semantic consolidation activities.
+- Technical obligation counters.
+- Redundant readiness indicators.
+- Repeated failure messages.
+- Duplicate information available in Traceability.
+- Routine model-processing statistics.
+
+Do not merely move every existing section into another accordion. Determine whether the information is useful to the user.
+
+Keep engineering diagnostics accessible without overwhelming the default experience.
+
+Do not redesign the fixture registry. Present required data through readable variable names and descriptions, preserving the existing secure fixture and script-generation contracts.
+
+### E2.6 — Generation efficiency
+
+Investigate the reported generation duration of approximately three hours for 50 items.
+
+Measure and reduce:
+
+- Redundant application analysis.
+- Duplicate model calls.
+- Repeated context submission.
+- Unnecessary per-objective processing.
+- Unproductive correction attempts.
+- Repeated generation of covered behaviors.
+
+Reuse existing analyzed knowledge where valid.
+
+Use deterministic generation where sufficient and model assistance where reasoning is necessary.
+
+Preserve E1 connectivity checks, circuit breakers, progress reporting, cancellation and accurate result accounting.
+
+Do not sacrifice correctness or evidence integrity to improve performance.
+
+## 4. Implementation checkpoint
+
+Before starting full live qualification:
+
+- Complete the implementation.
+- Run relevant regression tests.
+- Verify frontend build and browser behavior.
+- Verify approval gates at backend and UI levels.
+- Verify scope and layer selection.
+- Verify existing project and contract integrity.
+- Commit and push a recoverable checkpoint.
+
+Report implemented, partially implemented and outstanding items.
+
+**Implementation timebox: 120 minutes.**
+
+If exceeded, checkpoint and report. Do not silently continue for several additional hours or expand the scope.
+
+## 5. Mandatory live qualification
+
+Create two fresh, isolated projects using the same Auth demo application source revision.
+
+### Project A — With requirements
+
+- Supply the registered requirements.
+- Run Discovery.
+- Generate Unit, API and UI tests.
+- Run quality review.
+- Attempt bounded correction where required.
+- Review actual generated cases, coverage and traceability.
+- Verify approval and script-generation readiness.
+
+### Project B — Without requirements
+
+- Supply only the application source.
+- Do not upload requirements.
+- Exclude the requirement document and evaluation inventory from the model's discovery context.
+- Do not reuse Project A's knowledge base, generated objectives, test cases or analysis artifacts.
+- Run the same workflow independently.
+- Generate meaningful Unit, API and UI tests using source evidence.
+- Distinguish inferred behavior from authoritative requirements.
+- Verify behavior-to-test-case traceability.
+- Verify quality review, approval and script-generation readiness.
+
+Neither project may reuse previously human-edited test cases.
+
+Use a functioning, authorized model endpoint. Verify connectivity before commencing qualification.
+
+The qualification must use actual live application records, not mocked generation results.
+
+### Repeat-generation stability
+
+With a functioning model, repeat generation for an unchanged, bounded scope.
+
+Verify:
+
+- No unnecessary objective accumulation.
+- No duplicate test cases.
+- Existing adequate coverage is recognized.
+- Stable requirement and behavior associations.
+- Accurate reporting when no new cases are required.
+
+## 6. Independent coverage evaluation
+
+Evaluate both projects against the frozen 21-obligation Auth inventory.
+
+Keep the inventory strictly evaluation-only. Do not feed it into Discovery, prompts, generated templates or generation context.
+
+Report full, partial, missing and not-established coverage for every obligation.
+
+Do not assume every obligation is inferable without requirements.
+
+Compare both projects using:
+
+| Metric | With requirements | Without requirements |
+|---|---|---|
+| Discovered capabilities | Actual | Actual |
+| Meaningful Unit cases | Actual | Actual |
+| Meaningful API cases | Actual | Actual |
+| Meaningful UI cases | Actual | Actual |
+| Fully covered obligations | Actual | Actual |
+| Partially covered obligations | Actual | Actual |
+| Missing obligations | Actual | Actual |
+| Assertion correctness | Evaluated | Evaluated |
+| Requirement/behavior mapping accuracy | Evaluated | Evaluated |
+| Redundant cases | Actual | Actual |
+| Quality pass rate | Actual | Actual |
+| Automatic corrections attempted/succeeded | Actual | Actual |
+| Human intervention required | Actual | Actual |
+| Model calls and tokens | Actual | Actual |
+| Generation duration | Actual | Actual |
+| Script-generation readiness | Actual | Actual |
+
+Do not count a case as meaningful solely because a model reviewer passed it.
+
+Inspect persisted steps, inputs and assertions against the applicable evidence.
+
+## 7. Acceptance criteria
+
+E2 must demonstrate:
+
+- Meaningful generation across Unit, API and UI in both projects.
+- Coverage-driven incremental generation.
+- Correct recognition of existing journey steps.
+- Accurate requirement and behavior associations.
+- No silent quality-review bypass.
+- No unnecessary generation duplicates.
+- Clear, readable test cases.
+- Simple end-user workflow.
+- Preserved approval and downstream integration contracts.
+- Accurate and transparent qualification results.
+
+Every uncovered behavior must be explicitly accounted for. Do not hide missing coverage by removing requirements, reducing denominators or relabeling unsupported behaviors.
+
+A frontend build or regression pass alone does not establish generation qualification.
+
+## 8. Qualification timebox and deliverables
+
+Timebox live qualification separately from implementation.
+
+Allow up to 90 minutes per qualification project initially. If generation is still progressing, provide an intermediate checkpoint with actual progress, elapsed time, remaining work and estimated completion time rather than running indefinitely.
+
+Deliver:
+
+1. Git branch and commit IDs.
+2. Concise E2 implementation summary.
+3. Acceptance checklist: PASS / FAIL / PARTIAL / NOT VERIFIED.
+4. With-requirements versus without-requirements comparison.
+5. Generated case inventory with actual steps, inputs and expected outcomes.
+6. Independent 21-obligation evaluation for both projects.
+7. Performance measurements and remaining bottlenecks.
+8. Relevant regression results.
+9. Maximum eight screenshots covering Discovery, generation, review and traceability.
+10. Remaining blockers and limitations.
+11. Final MVP readiness recommendation.
+
+Use `docs/reviews/e2-completion-report.md` for the consolidated report.
+
+Do not claim end-to-end execution readiness unless that workflow has actually been demonstrated.
+
+The goal is a usable and dependable VATE MVP, not a larger implementation or a longer report.
