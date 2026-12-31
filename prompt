@@ -1,32 +1,33 @@
-Do not interrupt the running qualification job or modify code.
+At the agreed 90-minute qualification checkpoint:
 
-Please provide a concise clarification:
+1. Gracefully stop the current full-generation job,
+   preserving all generated cases and historical evidence.
 
-1. E2.2 — Coverage-driven generation:
-   What exactly was implemented?
-   Does generation now skip adequately covered behaviors
-   and prioritize uncovered behaviors?
+2. Report actual generated cases by layer, their quality
+   verdicts and meaningful coverage against the frozen
+   evaluation inventory.
 
-2. E2.6 — Generation efficiency:
-   What exactly was implemented to reduce model calls
-   and generation duration?
+3. Confirm whether normal approval requires a current
+   passing quality verdict, not merely any verdict.
 
-3. For the currently running job, provide:
-   - Items completed
-   - Actual test cases created by layer
-   - Model calls per generated case
-   - Model inference duration
-   - Time spent in generation, quality review and correction
-   - Failed calls and retries
-   - Input and output token consumption
+4. Checkpoint and push all completed E2 work.
 
-4. Is the model receiving application knowledge repeatedly
-   for each objective or test case?
+5. Do not commence another lengthy full-generation run
+   for Project B yet.
 
-5. Which processing stages are the main bottlenecks?
+6. Provide a focused performance diagnosis covering:
+   - Model calls across each generation stage.
+   - Repeated context construction and submission.
+   - Opportunities for capability-based batch generation.
+   - Deterministic versus model-dependent processing.
+   - Potential safe concurrency.
+   - Whether model reasoning effort is configurable by task.
+   - Existing telemetry that can be reused.
 
-6. Which original E2 acceptance criteria remain
-   unimplemented, partially implemented or unverified?
+7. Propose the smallest measurable performance experiment
+   using a bounded representative set of Unit, API and UI
+   cases.
 
-Return factual findings only. Continue qualification until
-the agreed checkpoint. Do not start new development.
+Do not implement a new architecture or additional features.
+
+Return a concise checkpoint report and recommendations.
