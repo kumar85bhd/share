@@ -1,164 +1,32 @@
-# VATE — Independent Architecture and Code Review
+Do not interrupt the running qualification job or modify code.
 
-## Role
+Please provide a concise clarification:
 
-Act as an independent Principal Software Architect, AI Engineering Lead and Senior Test Automation Engineer.
+1. E2.2 — Coverage-driven generation:
+   What exactly was implemented?
+   Does generation now skip adequately covered behaviors
+   and prioritize uncovered behaviors?
 
-Perform a critical, evidence-based review of the Verified AI Test Engineering (VATE) application.
+2. E2.6 — Generation efficiency:
+   What exactly was implemented to reduce model calls
+   and generation duration?
 
-You are not responsible for defending existing design decisions or implementing fixes.
+3. For the currently running job, provide:
+   - Items completed
+   - Actual test cases created by layer
+   - Model calls per generated case
+   - Model inference duration
+   - Time spent in generation, quality review and correction
+   - Failed calls and retries
+   - Input and output token consumption
 
-## Product objective
+4. Is the model receiving application knowledge repeatedly
+   for each objective or test case?
 
-VATE is an AI-assisted test engineering platform intended to:
+5. Which processing stages are the main bottlenecks?
 
-1. Understand an application from its source code and optional requirements.
-2. Build an evidence-grounded application knowledge base.
-3. Generate meaningful Unit, API and UI test cases.
-4. Verify test case quality.
-5. Enable efficient human review and approval.
-6. Generate executable automation scripts.
-7. Execute tests and maintain bidirectional traceability.
+6. Which original E2 acceptance criteria remain
+   unimplemented, partially implemented or unverified?
 
-The intended experience is simple for a professional test engineer, with minimal manual intervention.
-
-## Review constraints
-
-- Perform a read-only review.
-- Do not modify code, configuration, project data or Git history.
-- Record the exact branch and commit reviewed.
-- Prefer the stable E1 checkpoint (`fix/scenario-stabilization`, commit `660c625`) unless a newer agreed stable baseline is provided.
-- E2 implementation is progressing independently. Do not interfere with it.
-- Use an isolated workspace if runtime verification is necessary.
-- Do not expose credentials or bypass security controls.
-- Distinguish implementation observations from runtime-verified findings.
-
-## A. Project architecture and lifecycle
-
-Review:
-
-- Overall architecture and module boundaries.
-- Data models and persistence.
-- Project isolation.
-- Source and artifact versioning.
-- Project configuration.
-- Job lifecycle, cancellation and recovery.
-- Maintainability and unnecessary architectural complexity.
-
-## B. Overview module
-
-Review:
-
-- Accuracy of displayed project status and metrics.
-- Whether metrics correspond to actual persisted evidence.
-- Whether next-step recommendations are correct.
-- Whether the interface exposes unnecessary information.
-- Whether users can understand project readiness without interpreting internal engineering terminology.
-
-## C. Discovery — High priority
-
-Review the complete pipeline from source scanning to application understanding.
-
-Evaluate:
-
-- Static analysis effectiveness.
-- Knowledge base structure and completeness.
-- Source evidence and provenance.
-- Capability and workflow identification.
-- Requirements ingestion and reconciliation.
-- Requirement-to-code mapping accuracy.
-- Semantic duplication and contradiction detection.
-- Operation without supplied requirements.
-- Distinction between implemented behavior and intended business behavior.
-- LLM usage, context management and analysis reuse.
-- Scalability for large enterprise repositories.
-
-Determine whether Discovery produces sufficient, structured and reliable information for downstream test generation.
-
-Identify information that is missing, duplicated, unnecessarily reconstructed or collected but not used.
-
-## D. Scenario Engineering — Highest priority
-
-Review the complete pipeline from Discovery output through approved test cases.
-
-Evaluate:
-
-- Objective identification and lifecycle.
-- Whether the objective abstraction is necessary and appropriately designed.
-- Reuse of Discovery knowledge.
-- Capability-based test planning.
-- Unit, API and UI generation strategies.
-- Positive, negative and boundary coverage.
-- UI journey construction.
-- Existing coverage recognition and incremental generation.
-- Duplicate suppression and consolidation.
-- Assertion correctness and completeness.
-- Test data and fixture handling.
-- Quality review and automatic correction.
-- Individual and bulk approval integrity.
-- Requirement and behavior traceability.
-- Model call efficiency and generation performance.
-- Scalability and maintainability.
-- User workload and unnecessary confirmation activities.
-
-Investigate whether the architecture generates meaningful test cases or primarily converts technical source structures into test objectives.
-
-Review both operation with requirements and operation without requirements.
-
-## E. Cross-module integration
-
-Review:
-
-- Discovery → Scenario Engineering.
-- Scenario Engineering → Traceability.
-- Scenario Engineering → Test Library.
-- Test Library → Execution contracts.
-
-Test Library and Execution are being developed independently. Restrict the review of these modules to integration boundaries and compatibility risks.
-
-## F. Independent architectural recommendation
-
-Answer explicitly:
-
-1. Is the current architecture fundamentally sound?
-2. Can the existing architecture achieve the intended product objective?
-3. Which mechanisms are unnecessarily complicated?
-4. Which mechanisms are essential and should be preserved?
-5. Can Discovery and Scenario Engineering be substantially simplified?
-6. What are the principal barriers to enterprise-scale adoption?
-7. What is the smallest set of changes necessary for a dependable MVP?
-8. What should be deferred until after MVP delivery?
-
-Do not recommend a rewrite unless supported by concrete evidence.
-
-## G. Deliverables
-
-Provide:
-
-1. Executive assessment and MVP readiness verdict.
-2. Current architecture and end-to-end data flow.
-3. Module-wise findings.
-4. A prioritized defect and risk inventory.
-5. Scalability and performance assessment.
-6. UX and workflow simplification recommendations.
-7. Recommended immediate and post-MVP actions.
-
-For every material finding, include:
-
-- Finding ID.
-- Severity: P0, P1, P2 or P3.
-- Affected module.
-- Source file and function or line reference.
-- Observable problem.
-- Root cause or justified hypothesis.
-- User or engineering impact.
-- Recommended correction.
-- Evidence and verification status.
-
-Distinguish confirmed defects from architectural concerns and unverified hypotheses.
-
-The review must be independent, critical and practical. Do not equate successful builds, regression counts or implemented features with product readiness.
-
-Prioritize Discovery and Scenario Engineering over exhaustive review of unrelated modules.
-
-**No code changes. Review and recommendations only.**
+Return factual findings only. Continue qualification until
+the agreed checkpoint. Do not start new development.
