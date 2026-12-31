@@ -1,47 +1,32 @@
-Perform a focused VATE diagnostic and recovery activity.
+Before proceeding with further development, provide a concise
+assessment of all 12 existing test cases.
 
-Do not start a new development package, redesign the architecture,
-or regenerate objectives or scenarios.
+For each test case, show:
 
-1. Restore the authorized model endpoint configuration using the
-   existing startup configuration and security controls.
+1. Test case ID and title
+2. Layer: Unit / API / UI
+3. Type: Positive / Negative / Boundary
+4. Preconditions and required test data
+5. Test steps and corresponding expected outcomes
+6. Actual requirement mapping
+7. Quality verdict
+8. Approval status
+9. Any missing or incorrect assertions
+10. Whether the case is ready for script generation
 
-2. Verify actual model connectivity with one successful inference.
-   Do not bypass authorization or expose credentials.
+Also provide:
 
-3. Run the existing quality review workflow on the 10 newly
-   generated drafts from the previous generation job, without
-   regenerating objectives or creating additional cases.
+- Full, partial and missing coverage against the frozen
+  21-obligation inventory, separated by layer.
+- Explain the difference between 12 existing cases and
+  10 meaningful non-duplicate cases.
+- Screenshots of Review & Sign Off showing:
+  a. Overall test case list
+  b. One generated Unit test case
+  c. One generated API test case
+  d. One approved UI test case
 
-4. Inspect all 12 existing cases and provide a concise table:
+Do not modify code, regenerate objectives, create new cases,
+or approve existing cases.
 
-   - Test case ID and title
-   - Layer (Unit/API/UI)
-   - Existing or newly generated
-   - Actual behavior tested
-   - Expected outcome/assertions
-   - Verified requirement mapping
-   - Quality verdict
-   - Approval readiness
-   - Specific deficiency, if any
-
-5. Evaluate meaningful coverage against the frozen 21-obligation
-   inventory. Keep that inventory evaluation-only.
-
-6. Report:
-   - Model connectivity status
-   - Number of meaningful, non-duplicate test cases
-   - Number ready for approval
-   - Number requiring correction
-   - Missing test coverage by layer
-   - Whether the current generation architecture appears capable
-     of producing useful test cases
-
-Preserve existing approved cases and historical evidence.
-Do not automatically approve any cases.
-Do not modify the generation architecture.
-
-Timebox: 30 minutes.
-If blocked, stop and report the exact blocker.
-
-Return a concise summary and the test case assessment table.
+Timebox: 15 minutes.
