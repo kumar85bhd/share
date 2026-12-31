@@ -1,32 +1,94 @@
-Before proceeding with further development, provide a concise
-assessment of all 12 existing test cases.
+# VATE — E1: Scenario Generation Stabilization
 
-For each test case, show:
+## Objective
 
-1. Test case ID and title
-2. Layer: Unit / API / UI
-3. Type: Positive / Negative / Boundary
-4. Preconditions and required test data
-5. Test steps and corresponding expected outcomes
-6. Actual requirement mapping
-7. Quality verdict
-8. Approval status
-9. Any missing or incorrect assertions
-10. Whether the case is ready for script generation
+Stabilize the current integrated Scenario Engineering implementation before improving generation completeness.
 
-Also provide:
+Work from the latest integrated Scenario Frontend and Traceability baseline. Create a separate branch `fix/scenario-stabilization`.
 
-- Full, partial and missing coverage against the frozen
-  21-obligation inventory, separated by layer.
-- Explain the difference between 12 existing cases and
-  10 meaningful non-duplicate cases.
-- Screenshots of Review & Sign Off showing:
-  a. Overall test case list
-  b. One generated Unit test case
-  c. One generated API test case
-  d. One approved UI test case
+Do not merge to master.
 
-Do not modify code, regenerate objectives, create new cases,
-or approve existing cases.
+## 1. Objective lifecycle and deduplication
 
-Timebox: 15 minutes.
+- Investigate and fix the confirmed objective accumulation defect (59 → 82 objectives).
+- Repeated identification or generation against an unchanged source and requirements revision must not create duplicate active objectives.
+- Preserve distinct behaviors, boundary conditions and test layers.
+- Preserve historical revisions, approved cases, requirement links and audit records.
+- Reconcile existing duplicates safely without deleting historical evidence.
+- Verify repeat-generation stability.
+
+## 2. Model connectivity and failure handling
+
+- Validate authorized model connectivity before starting model-dependent generation.
+- Stop repeated model-dependent attempts when a systemic authorization or connectivity failure occurs.
+- Preserve any valid deterministic results.
+- Display one actionable root-cause message rather than repeating identical errors for every objective.
+- Correct model error messages to reference the appropriate model configuration.
+- Do not weaken security or authorization controls.
+
+## 3. Generation result accuracy
+
+Correct the mismatch where 10 persisted drafts were reported as zero new cases.
+
+Clearly distinguish:
+
+- New test cases created
+- Existing cases retained
+- Cases requiring human review
+- Quality-reviewed cases
+- Generation failures
+- Skipped or duplicate items
+
+A completed job must not imply successful generation or approval.
+
+Reconcile displayed counts with actual persisted records.
+
+## 4. Status consistency
+
+- Correct misleading blocker and readiness combinations.
+- Distinguish genuine blockers from optional confirmations and informational findings.
+- Surface unreviewed drafts clearly.
+- Investigate approved cases associated with unsupported objectives.
+- Do not silently revoke approvals or alter historical evidence.
+
+## 5. UX
+
+Preserve the recently implemented simplified Scenario frontend.
+
+- Keep objectives under collapsed Advanced Details.
+- Show concise generation results.
+- Show actionable errors.
+- Do not introduce new tabs, confirmation workflows or technical dashboards.
+
+## 6. Acceptance checks
+
+Demonstrate:
+
+1. Two identification runs against identical inputs do not increase the unique active objective inventory.
+2. Systemic model failure does not trigger repeated failing generation calls.
+3. Mixed-success generation reports accurate persisted case counts.
+4. Unreviewed drafts are clearly identified.
+5. Existing approved cases and traceability associations remain intact.
+6. Relevant regression tests pass and frontend builds successfully.
+7. Browser verification confirms the corrected generation results and error states.
+
+Use isolated test projects for destructive or repeat-generation checks. Preserve `k_test_004`.
+
+## Scope restrictions
+
+Do not redesign Discovery, introduce new generation templates, implement coverage-driven generation, change fixture architecture, or modify Test Library and Execution contracts.
+
+Those belong to subsequent activities.
+
+## Deliverables
+
+- Git checkpoint and commit IDs.
+- Before/after objective counts.
+- Acceptance checklist with PASS / FAIL / NOT VERIFIED.
+- Relevant regression results.
+- Maximum four screenshots demonstrating the fixes.
+- Remaining known limitations.
+
+Timebox: 90 minutes.
+
+If the timebox is exceeded, checkpoint the work and report the remaining items. Do not expand the scope or continue indefinitely.
