@@ -1,33 +1,101 @@
-At the agreed 90-minute qualification checkpoint:
+## Corporate Application Template — UI Styling Reference Extraction
 
-1. Gracefully stop the current full-generation job,
-   preserving all generated cases and historical evidence.
+Perform a **read-only inspection** of the corporate `App-Templates` repository, branch `template_log`.
 
-2. Report actual generated cases by layer, their quality
-   verdicts and meaningful coverage against the frozen
-   evaluation inventory.
+The objective is to provide the exact styling reference for a new enterprise application called the **MDM Security Operations Portal**.
 
-3. Confirm whether normal approval requires a current
-   passing quality verdict, not merely any verdict.
+Do not modify the repository, install dependencies or build a new application.
 
-4. Checkpoint and push all completed E2 work.
+### 1. Extract the complete styling system
 
-5. Do not commence another lengthy full-generation run
-   for Project B yet.
+Use `frontend/src/styles/tailwind.css` as the primary source of truth.
 
-6. Provide a focused performance diagnosis covering:
-   - Model calls across each generation stage.
-   - Repeated context construction and submission.
-   - Opportunities for capability-based batch generation.
-   - Deterministic versus model-dependent processing.
-   - Potential safe concurrency.
-   - Whether model reasoning effort is configurable by task.
-   - Existing telemetry that can be reused.
+Capture:
 
-7. Propose the smallest measurable performance experiment
-   using a bounded representative set of Unit, API and UI
-   cases.
+- Complete `@theme` block.
+- Exact colour values for all palette tokens.
+- Semantic colour tokens for light mode.
+- Semantic colour mappings for dark mode.
+- Status colour pairs for success, warning, error, information and neutral states.
+- Font families, typography, spacing, border radius, shadows and focus-ring tokens.
+- Custom variants, utility classes and existing component styles.
+- Global transition and reduced-motion conventions.
 
-Do not implement a new architecture or additional features.
+Preserve the exact token names and values. Do not approximate or invent colours.
 
-Return a concise checkpoint report and recommendations.
+### 2. Extract theme management
+
+Include the complete contents of the following files, where available:
+
+- `frontend/src/styles/tailwind.css`
+- `frontend/src/index.css`, if present
+- `frontend/index.html`
+- `frontend/src/context/ThemeContext.tsx`
+- `frontend/src/components/common/ThemeToggle.tsx`
+
+Explain briefly how the template handles:
+
+- Initial light/dark/system theme selection.
+- Theme persistence.
+- Prevention of flash of incorrect theme on page load.
+- System preference changes.
+- Manual theme override.
+- Returning to system preference.
+
+### 3. Extract layout and component conventions
+
+Inspect existing frontend components and identify conventions for:
+
+- Main application shell, header and sidebar.
+- Navigation items and selected states.
+- Page headings.
+- Cards and KPI tiles.
+- Buttons and icon buttons.
+- Tables and filters.
+- Form inputs, dropdowns and date pickers.
+- Tabs, modal dialogs and side panels.
+- Status badges.
+- Loading, empty, error and success states.
+- Responsive layout.
+
+Where a component exists in the template, provide a representative code snippet and its file path.
+
+Where no implementation exists, explicitly state **Not present in template**. Do not invent conventions and present them as existing.
+
+### 4. Generate visual reference
+
+Create a visual design-system reference showing the actual template:
+
+- Light and dark colour palettes with token names and exact hex values.
+- Typography hierarchy.
+- Status badges.
+- Primary, secondary and destructive buttons.
+- Sample cards, tables and forms.
+- Header and sidebar examples, if provided by the template.
+
+Clearly distinguish verified template components from illustrative examples.
+
+### 5. Deliverable
+
+Generate a single, self-contained, offline HTML report:
+
+`Corporate_Template_Styling_Reference.html`
+
+Requirements for the report:
+
+- Use readable formatting suitable for taking screenshots and sharing.
+- Show exact source code in clearly labelled code blocks.
+- Include visual colour swatches alongside each token's name and value.
+- Include separate light-mode and dark-mode previews.
+- Do not omit or truncate CSS tokens.
+- Include source file paths for traceability.
+- Include no credentials, secrets, private certificates, employee details or internal service configurations.
+
+The report must contain enough information for another developer, without access to the original repository, to accurately reproduce the corporate styling system in:
+
+1. A standalone offline HTML UX prototype.
+2. A React 19 / Vite / Tailwind CSS v4 application.
+
+Do not implement the MDM application itself.
+
+If any requested information is unavailable, clearly identify the missing information rather than making assumptions.
