@@ -1,61 +1,100 @@
-Proceed with the following three targeted corrections only,
-on experiment/generation-performance from fb15abc.
+# VATE — Controlled MVP Integration
 
-1. TELEMETRY CORRECTNESS
+## Objective
 
-- Record each model call exactly once, with its final outcome.
-- Distinguish transport success from response parsing and
-  validation success.
-- Distinguish logical calls from actual retry attempts.
-- Preserve accurate durations and token accounting.
-- Correct the performance report using verified evidence.
-- Add deterministic regression tests.
+Integrate the latest Discovery, Scenario Engineering, Quality and Traceability improvements with Rachit's Test Library and UI Execution implementation.
 
-2. REUSE EXISTING DISCOVERY ANALYSIS
+Establish one recoverable, integrated baseline for final UAT.
 
-- Skip redundant behavior analysis when persisted application
-  understanding is complete, applicable to the selected scope
-  and valid for the current inputs.
-- Analyze only new, changed or incomplete evidence.
-- Never reuse failed or interrupted analysis as completed work.
+## 1. Baseline
 
-3. CORRECT ANALYSIS INVALIDATION
+- Upstream: `experiment/generation-performance`, commit `aecbe4e`.
+- Downstream: Rachit's `vate-ui` branch. Fetch and record the latest HEAD.
+- Create a new branch `integration/vate-mvp-jan03`.
+- Preserve both source branches.
+- Do not merge into master.
 
-Replace global settings revision-based invalidation with
-the actual analysis dependencies, including:
+## 2. Integration assessment
 
-- Source/fact content.
-- Relevant requirement context.
-- Analyst prompt and schema revision.
-- Effective analyst model identity and relevant configuration.
+Before merging, identify overlapping changes involving:
 
-Unrelated settings changes, including reviewer-only settings,
-must not invalidate completed Discovery analysis.
+- API endpoints and shared backend modules.
+- Persistence and data models.
+- Scenario and approved-case contracts.
+- Test data and fixture references.
+- Test Library and generated scripts.
+- Playwright execution and recovery.
+- Frontend navigation and shared components.
+- Execution results and traceability.
 
-Handle existing analysis stamps conservatively. Do not
-assume validity when historical provenance cannot establish it.
+Resolve conflicts based on intended functionality, not by blindly selecting either branch.
 
-ACCEPTANCE TESTS
+If a material contract conflict requires a product decision, checkpoint and report it.
 
-- Unchanged valid knowledge results in zero redundant
-  behavior analyst calls.
-- Unrelated settings changes preserve analysis validity.
-- Relevant source, requirement or analyst configuration
-  changes trigger appropriate re-analysis.
-- Failed/incomplete analysis is not reused as complete.
-- Each model request is counted accurately.
-- Existing quality, approval and traceability controls remain
-  unchanged.
-- Relevant regression tests pass.
+## 3. Preserve accepted capabilities
 
-Use deterministic fixtures and mocked model responses.
+Ensure the integrated application retains:
 
-No live model calls.
-No full generation runs.
-No additional UX changes.
-No architectural redesign.
-No changes to Rachit's branch or master.
+- Discovery with optional requirements.
+- Knowledge reuse and correct analysis invalidation.
+- Scenario generation for Unit, API and UI.
+- Quality review and current-revision approval gates.
+- Individual audited quality exceptions.
+- Accurate requirement and behavior mappings.
+- Secure test data handling.
+- Test Library and Playwright execution.
+- Execution recovery and step timings.
+- Historical approvals and project records.
+- Accurate model telemetry.
 
-Timebox: 45–60 minutes.
+Do not allow execution recovery to silently change approved expected outcomes, skip assertions or invalidate script provenance.
 
-Commit, push and return a concise acceptance matrix.
+## 4. Integration verification
+
+Using existing approved cases and isolated test projects:
+
+1. Build and start the integrated application.
+2. Verify existing projects remain accessible.
+3. Verify Discovery and Scenario workflows.
+4. Generate or publish scripts from approved cases without manually rewriting their steps.
+5. Execute representative Unit, API and UI tests against the demo application.
+6. Verify test data resolution.
+7. Verify execution results, screenshots, timings and failure details.
+8. Verify failed-test rerun and recovery.
+9. Verify bidirectional traceability through published scripts and execution results.
+10. Verify critical quality approval restrictions remain enforced.
+11. Run relevant cross-module regression tests and frontend build.
+
+Distinguish actual execution evidence from mocked or synthetic results.
+
+Do not initiate full live LLM generation. Use existing cases and deterministic fixtures wherever possible.
+
+Record any existing failures or deselected tests separately.
+
+## 5. Browser walkthrough
+
+Review the integrated workflow:
+
+Projects → Overview → Discovery → Scenarios → Test Library → Execution → Traceability → Reports.
+
+Capture screenshots of meaningful working states. Report navigation, usability and functional integration issues.
+
+Do not begin another UX redesign.
+
+## 6. Deliverables
+
+- Source branch and commit details.
+- Integration branch and commit.
+- Merge conflicts and resolutions.
+- Regression and build results.
+- Actual script generation and execution results by layer.
+- Concise acceptance matrix.
+- Remaining critical integration defects.
+- Maximum six relevant screenshots.
+- Recommendation on readiness for manual UAT.
+
+Timebox: 90 minutes, with a Git checkpoint after completing the merge.
+
+If integration verification takes longer, preserve the checkpoint and report the remaining work.
+
+No new features, architectural changes, performance experiments or master merge.
