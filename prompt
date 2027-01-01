@@ -1,101 +1,100 @@
-## Corporate Application Template — UI Styling Reference Extraction
+# VATE — Critical Integrity Corrections
 
-Perform a **read-only inspection** of the corporate `App-Templates` repository, branch `template_log`.
+Work from the latest E2 checkpoint, including verification report commit `d0b999f`.
 
-The objective is to provide the exact styling reference for a new enterprise application called the **MDM Security Operations Portal**.
+Create branch `fix/critical-quality-integrity`.
 
-Do not modify the repository, install dependencies or build a new application.
+Implement only the following targeted corrections. Do not expand scope.
 
-### 1. Extract the complete styling system
+## 1. QA-1 and QA-2 — Quality approval integrity
 
-Use `frontend/src/styles/tailwind.css` as the primary source of truth.
+- Normal individual and bulk approval must require an explicit passing quality verdict associated with the current case revision.
+- Failed, needs-work, missing, invalid or outdated verdicts must block normal approval, independently of whether findings are present.
+- Applying an automatic correction must not mark semantic findings as resolved solely because deterministic validation passes.
+- Distinguish structural revalidation from semantic quality re-review.
+- Re-review the corrected case and persist the new verdict.
+- If re-review fails or is unavailable, retain a blocked or unreviewed status.
+- Invalidate outdated quality verdicts when relevant case content changes.
+- Preserve historical quality results and correction records.
 
-Capture:
+## 2. QA-7 — Restrict quality overrides
 
-- Complete `@theme` block.
-- Exact colour values for all palette tokens.
-- Semantic colour tokens for light mode.
-- Semantic colour mappings for dark mode.
-- Status colour pairs for success, warning, error, information and neutral states.
-- Font families, typography, spacing, border radius, shadows and focus-ring tokens.
-- Custom variants, utility classes and existing component styles.
-- Global transition and reduced-motion conventions.
+The previous verification confirms that bulk requests can contain quality overrides. This contradicts the E2 requirements.
 
-Preserve the exact token names and values. Do not approximate or invent colours.
+- Reject quality override operations through the bulk approval endpoint.
+- Permit normal bulk approval only for eligible, quality-passed cases.
+- Retain individual quality exceptions only with explicit acknowledgement, mandatory rationale and an auditable record.
+- Never present a manually overridden case as having passed automated quality review.
 
-### 2. Extract theme management
+Enforce this policy at the backend, not only in the frontend.
 
-Include the complete contents of the following files, where available:
+## 3. QA-3 — Meaningful assertion validation
 
-- `frontend/src/styles/tailwind.css`
-- `frontend/src/index.css`, if present
-- `frontend/index.html`
-- `frontend/src/context/ThemeContext.tsx`
-- `frontend/src/components/common/ThemeToggle.tsx`
+- Prevent unrelated or tautological assertions from satisfying a test case's claimed behavioral outcome.
+- Validate assertions against the intended behavior, relevant evidence and triggering actions where applicable.
+- Preserve legitimate visibility, enabled/disabled, checked, hidden and initial-content assertions.
+- Do not require a value-bearing assertion for every UI test.
+- Surface weak or insufficient assertions as actionable quality findings.
 
-Explain briefly how the template handles:
+Use narrow, evidence-based rules. Do not implement a new validation framework.
 
-- Initial light/dark/system theme selection.
-- Theme persistence.
-- Prevention of flash of incorrect theme on page load.
-- System preference changes.
-- Manual theme override.
-- Returning to system preference.
+## 4. QA-12 — Complete lifecycle verification
 
-### 3. Extract layout and component conventions
+After retiring a case linked to an objective, directly verify:
 
-Inspect existing frontend components and identify conventions for:
+- Objective expansion.
+- Journey generation eligibility.
+- Objective discard.
+- Coverage recalculation.
 
-- Main application shell, header and sidebar.
-- Navigation items and selected states.
-- Page headings.
-- Cards and KPI tiles.
-- Buttons and icon buttons.
-- Tables and filters.
-- Form inputs, dropdowns and date pickers.
-- Tabs, modal dialogs and side panels.
-- Status badges.
-- Loading, empty, error and success states.
-- Responsive layout.
+If stale case references block these operations, correct the affected gates using active-case membership while retaining historical associations.
 
-Where a component exists in the template, provide a representative code snippet and its file path.
+Do not delete historical evidence.
 
-Where no implementation exists, explicitly state **Not present in template**. Do not invent conventions and present them as existing.
+## 5. Mandatory regression tests
 
-### 4. Generate visual reference
+Demonstrate:
 
-Create a visual design-system reference showing the actual template:
+- Fail verdict with findings: approval blocked.
+- Fail verdict without findings: approval blocked.
+- Needs-work verdict without findings: approval blocked.
+- Missing or stale verdict: approval blocked.
+- Corrected case without semantic re-review: approval blocked.
+- Corrected case with passing re-review: normal approval allowed.
+- Review model unavailable after correction: approval blocked.
+- Valid passing verdict: normal approval allowed.
+- Bulk quality override: rejected.
+- Individual audited override: permitted and clearly identified.
+- Unrelated UI assertion: does not establish behavioral coverage.
+- Legitimate state-based UI assertion: accepted.
+- All relevant operations work correctly after linked case retirement.
 
-- Light and dark colour palettes with token names and exact hex values.
-- Typography hierarchy.
-- Status badges.
-- Primary, secondary and destructive buttons.
-- Sample cards, tables and forms.
-- Header and sidebar examples, if provided by the template.
+Use deterministic fixtures and mocked review responses for these tests. No lengthy live LLM generation jobs.
 
-Clearly distinguish verified template components from illustrative examples.
+## 6. Preserve existing functionality
 
-### 5. Deliverable
+- Existing historical approvals and project records.
+- E1 stabilization.
+- E2 Discovery, Scenario and Traceability improvements.
+- Test Library and Execution integration contracts.
+- Secure fixture handling.
+- Canonical case hashing and revision integrity.
 
-Generate a single, self-contained, offline HTML report:
+Do not silently revoke historical approvals. Identify potentially affected existing records separately.
 
-`Corporate_Template_Styling_Reference.html`
+Do not modify Rachit's branch or merge into master.
 
-Requirements for the report:
+## 7. Deliverables
 
-- Use readable formatting suitable for taking screenshots and sharing.
-- Show exact source code in clearly labelled code blocks.
-- Include visual colour swatches alongside each token's name and value.
-- Include separate light-mode and dark-mode previews.
-- Do not omit or truncate CSS tokens.
-- Include source file paths for traceability.
-- Include no credentials, secrets, private certificates, employee details or internal service configurations.
+- Commit and branch details.
+- Before/after reproduction results.
+- Regression results.
+- Frontend build result if affected.
+- Concise acceptance matrix.
+- Remaining limitations.
 
-The report must contain enough information for another developer, without access to the original repository, to accurately reproduce the corporate styling system in:
+Timebox: 60–90 minutes.
 
-1. A standalone offline HTML UX prototype.
-2. A React 19 / Vite / Tailwind CSS v4 application.
+Do not start performance optimization, Project B qualification or unrelated UX changes.
 
-Do not implement the MDM application itself.
-
-If any requested information is unavailable, clearly identify the missing information rather than making assumptions.
+Checkpoint and report at the timebox. Do not claim completion for unverified items.
