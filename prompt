@@ -1,100 +1,113 @@
-# VATE — Critical Integrity Corrections
+# VATE — Focused Generation Performance Experiment
 
-Work from the latest E2 checkpoint, including verification report commit `d0b999f`.
+## Objective
 
-Create branch `fix/critical-quality-integrity`.
+Identify and materially reduce the excessive test generation duration without compromising test quality, evidence integrity or approval controls.
 
-Implement only the following targeted corrections. Do not expand scope.
+Start from `fix/critical-quality-integrity` at commit `509a684`.
 
-## 1. QA-1 and QA-2 — Quality approval integrity
+Create a separate branch `experiment/generation-performance`.
 
-- Normal individual and bulk approval must require an explicit passing quality verdict associated with the current case revision.
-- Failed, needs-work, missing, invalid or outdated verdicts must block normal approval, independently of whether findings are present.
-- Applying an automatic correction must not mark semantic findings as resolved solely because deterministic validation passes.
-- Distinguish structural revalidation from semantic quality re-review.
-- Re-review the corrected case and persist the new verdict.
-- If re-review fails or is unavailable, retain a blocked or unreviewed status.
-- Invalidate outdated quality verdicts when relevant case content changes.
-- Preserve historical quality results and correction records.
+Do not merge to master.
 
-## 2. QA-7 — Restrict quality overrides
+## 1. Establish measurable performance
 
-The previous verification confirms that bulk requests can contain quality overrides. This contradicts the E2 requirements.
+Reuse existing telemetry where possible. Add minimal instrumentation where necessary to record:
 
-- Reject quality override operations through the bulk approval endpoint.
-- Permit normal bulk approval only for eligible, quality-passed cases.
-- Retain individual quality exceptions only with explicit acknowledgement, mandatory rationale and an auditable record.
-- Never present a manually overridden case as having passed automated quality review.
+- Model call count by processing stage.
+- Model inference duration.
+- Input and output tokens, where available.
+- Context construction time.
+- Deterministic processing time.
+- Quality review and correction duration.
+- Total elapsed time.
+- Meaningful cases produced and their quality verdicts.
 
-Enforce this policy at the backend, not only in the frontend.
+Do not log credentials, fixture secrets or unnecessary proprietary source content.
 
-## 3. QA-3 — Meaningful assertion validation
+## 2. Investigate the main bottlenecks
 
-- Prevent unrelated or tautological assertions from satisfying a test case's claimed behavioral outcome.
-- Validate assertions against the intended behavior, relevant evidence and triggering actions where applicable.
-- Preserve legitimate visibility, enabled/disabled, checked, hidden and initial-content assertions.
-- Do not require a value-bearing assertion for every UI test.
-- Surface weak or insufficient assertions as actionable quality findings.
+Review:
 
-Use narrow, evidence-based rules. Do not implement a new validation framework.
+- Sequential per-objective model calls.
+- Repeated application context construction and submission.
+- Model calls for cases that could be generated deterministically.
+- Reasoning effort configuration by task.
+- Opportunities for grouping related test conditions.
+- Opportunities for batched quality review.
+- Unnecessary repository rescans.
+- Safe model concurrency, subject to server capacity and authorization.
 
-## 4. QA-12 — Complete lifecycle verification
+Do not assume that batching, caching or concurrency improves performance without measuring it.
 
-After retiring a case linked to an objective, directly verify:
+## 3. Run a bounded comparison
 
-- Objective expansion.
-- Journey generation eligibility.
-- Objective discard.
-- Coverage recalculation.
+Select a representative, fixed set of up to six test conditions spanning Unit, API and UI.
 
-If stale case references block these operations, correct the affected gates using active-case membership while retaining historical associations.
+Use identical source evidence, requirements and test conditions for baseline and experimental comparisons.
 
-Do not delete historical evidence.
+Evaluate the smallest practical optimization first, such as:
 
-## 5. Mandatory regression tests
+- Task-specific reasoning effort.
+- Eliminating demonstrably redundant model calls.
+- Reusing prepared application context.
+- Grouping closely related generation or review requests.
 
-Demonstrate:
+Use only supported model features.
 
-- Fail verdict with findings: approval blocked.
-- Fail verdict without findings: approval blocked.
-- Needs-work verdict without findings: approval blocked.
-- Missing or stale verdict: approval blocked.
-- Corrected case without semantic re-review: approval blocked.
-- Corrected case with passing re-review: normal approval allowed.
-- Review model unavailable after correction: approval blocked.
-- Valid passing verdict: normal approval allowed.
-- Bulk quality override: rejected.
-- Individual audited override: permitted and clearly identified.
-- Unrelated UI assertion: does not establish behavioral coverage.
-- Legitimate state-based UI assertion: accepted.
-- All relevant operations work correctly after linked case retirement.
+Do not implement a complete generation architecture redesign.
 
-Use deterministic fixtures and mocked review responses for these tests. No lengthy live LLM generation jobs.
+Do not run full-application generation.
 
-## 6. Preserve existing functionality
+## 4. Acceptance criteria
 
-- Existing historical approvals and project records.
-- E1 stabilization.
-- E2 Discovery, Scenario and Traceability improvements.
-- Test Library and Execution integration contracts.
-- Secure fixture handling.
-- Canonical case hashing and revision integrity.
+Compare baseline and experimental results:
 
-Do not silently revoke historical approvals. Identify potentially affected existing records separately.
+| Metric | Baseline | Optimized |
+|---|---|---|
+| Total elapsed time | Measured | Measured |
+| Model calls | Measured | Measured |
+| Token consumption | Measured | Measured |
+| Meaningful cases generated | Actual | Actual |
+| Assertion correctness | Evaluated | Evaluated |
+| Coverage achieved | Actual | Actual |
+| Quality verdicts | Actual | Actual |
 
-Do not modify Rachit's branch or merge into master.
+Verify test quality through inspection of actual steps, inputs and assertions, not solely through model verdicts.
+
+Target at least a 50% reduction in elapsed time on the bounded workload, without reducing meaningful coverage or correctness. If this is not achieved, report the actual improvement and remaining bottleneck.
+
+## 5. Small integrity follow-up
+
+For new approval decisions, require re-review of unapproved legacy drafts whose quality verdict cannot be associated with the current case content.
+
+Preserve existing historical approvals.
+
+Verify the individual quality override workflow in the browser.
+
+## 6. Constraints
+
+- Preserve all critical integrity corrections.
+- Do not weaken quality verification for performance.
+- Do not bypass model authorization.
+- Do not modify existing approved projects.
+- Do not modify Rachit's integration contracts.
+- Do not start Project B qualification yet.
+- No unrelated UX changes.
 
 ## 7. Deliverables
 
-- Commit and branch details.
-- Before/after reproduction results.
+Return a concise report containing:
+
+- Branch and commit.
+- Measured bottlenecks.
+- Baseline versus optimized results.
+- Generated case quality comparison.
 - Regression results.
-- Frontend build result if affected.
-- Concise acceptance matrix.
-- Remaining limitations.
+- Recommendation for the production generation strategy.
 
-Timebox: 60–90 minutes.
+Checkpoint after 60 minutes with actual measurements and progress.
 
-Do not start performance optimization, Project B qualification or unrelated UX changes.
+Maximum initial activity timebox: 90 minutes.
 
-Checkpoint and report at the timebox. Do not claim completion for unverified items.
+If the model workload prevents completing the experiment within the timebox, preserve the evidence and report what remains unverified. Do not continue indefinitely.
