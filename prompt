@@ -1,113 +1,17 @@
-# VATE — Focused Generation Performance Experiment
+Provide the five ordered production recommendations
+from generation-performance-experiment.md.
 
-## Objective
+Also clarify:
 
-Identify and materially reduce the excessive test generation duration without compromising test quality, evidence integrity or approval controls.
+1. Was redundant behavior analysis actually eliminated,
+   or was the root cause only identified?
 
-Start from `fix/critical-quality-integrity` at commit `509a684`.
+2. Was the analysis validity key corrected to avoid
+   invalidation from unrelated global settings changes?
 
-Create a separate branch `experiment/generation-performance`.
+3. The baseline elapsed time is 2405 seconds, while
+   behavior analyst calls total 4048.5 seconds.
+   Are these measurements from the same job or
+   aggregated across multiple attempts?
 
-Do not merge to master.
-
-## 1. Establish measurable performance
-
-Reuse existing telemetry where possible. Add minimal instrumentation where necessary to record:
-
-- Model call count by processing stage.
-- Model inference duration.
-- Input and output tokens, where available.
-- Context construction time.
-- Deterministic processing time.
-- Quality review and correction duration.
-- Total elapsed time.
-- Meaningful cases produced and their quality verdicts.
-
-Do not log credentials, fixture secrets or unnecessary proprietary source content.
-
-## 2. Investigate the main bottlenecks
-
-Review:
-
-- Sequential per-objective model calls.
-- Repeated application context construction and submission.
-- Model calls for cases that could be generated deterministically.
-- Reasoning effort configuration by task.
-- Opportunities for grouping related test conditions.
-- Opportunities for batched quality review.
-- Unnecessary repository rescans.
-- Safe model concurrency, subject to server capacity and authorization.
-
-Do not assume that batching, caching or concurrency improves performance without measuring it.
-
-## 3. Run a bounded comparison
-
-Select a representative, fixed set of up to six test conditions spanning Unit, API and UI.
-
-Use identical source evidence, requirements and test conditions for baseline and experimental comparisons.
-
-Evaluate the smallest practical optimization first, such as:
-
-- Task-specific reasoning effort.
-- Eliminating demonstrably redundant model calls.
-- Reusing prepared application context.
-- Grouping closely related generation or review requests.
-
-Use only supported model features.
-
-Do not implement a complete generation architecture redesign.
-
-Do not run full-application generation.
-
-## 4. Acceptance criteria
-
-Compare baseline and experimental results:
-
-| Metric | Baseline | Optimized |
-|---|---|---|
-| Total elapsed time | Measured | Measured |
-| Model calls | Measured | Measured |
-| Token consumption | Measured | Measured |
-| Meaningful cases generated | Actual | Actual |
-| Assertion correctness | Evaluated | Evaluated |
-| Coverage achieved | Actual | Actual |
-| Quality verdicts | Actual | Actual |
-
-Verify test quality through inspection of actual steps, inputs and assertions, not solely through model verdicts.
-
-Target at least a 50% reduction in elapsed time on the bounded workload, without reducing meaningful coverage or correctness. If this is not achieved, report the actual improvement and remaining bottleneck.
-
-## 5. Small integrity follow-up
-
-For new approval decisions, require re-review of unapproved legacy drafts whose quality verdict cannot be associated with the current case content.
-
-Preserve existing historical approvals.
-
-Verify the individual quality override workflow in the browser.
-
-## 6. Constraints
-
-- Preserve all critical integrity corrections.
-- Do not weaken quality verification for performance.
-- Do not bypass model authorization.
-- Do not modify existing approved projects.
-- Do not modify Rachit's integration contracts.
-- Do not start Project B qualification yet.
-- No unrelated UX changes.
-
-## 7. Deliverables
-
-Return a concise report containing:
-
-- Branch and commit.
-- Measured bottlenecks.
-- Baseline versus optimized results.
-- Generated case quality comparison.
-- Regression results.
-- Recommendation for the production generation strategy.
-
-Checkpoint after 60 minutes with actual measurements and progress.
-
-Maximum initial activity timebox: 90 minutes.
-
-If the model workload prevents completing the experiment within the timebox, preserve the evidence and report what remains unverified. Do not continue indefinitely.
+No code changes or new model calls.
