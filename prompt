@@ -1,155 +1,35 @@
-# VATE — Independent Generalization and Anti-Overfitting Audit
+Perform a read-only Git readiness check before starting
+the generalization corrections.
 
-## Objective
+1. Fetch the latest remote branch information.
 
-Determine whether VATE remains a general-purpose AI test engineering platform or has unintentionally been optimized specifically for the Auth demo application during repeated remediation and qualification activities.
+2. Report the current branch and HEAD commit for:
+   - master
+   - integration/vate-mvp-jan03
+   - experiment/generation-performance
+   - vate-ui
+   - fix/application-generalization, if it exists
 
-## Baseline
+3. Verify whether the integration branch contains:
+   - Upstream checkpoint aecbe4e
+   - Rachit's checkpoint 5580606
+   - Integrated checkpoint 845ae11
 
-Review `integration/vate-mvp-jan03` at commit `845ae11`.
+4. Identify any newer commits on the relevant branches
+   that are not incorporated into the integration branch.
 
-Use an independent checkout or Git worktree.
+5. List existing Git worktrees and their checked-out
+   branches.
 
-OMP is independently performing execution stabilization and product walkthrough activities.
+6. Check your own working directory for uncommitted changes.
 
-Do not interfere with its workspace.
+7. Recommend the appropriate baseline and isolated
+   worktree for the generalization corrections, without
+   interfering with OMP's ongoing work.
 
-## 1. Review scope
+Return a concise branch and commit matrix.
 
-Inspect the production implementation of:
+Do not create branches, switch branches, merge, rebase,
+stash, delete files or modify production code.
 
-- Projects and configuration.
-- Discovery and application understanding.
-- Knowledge base reuse.
-- Requirements ingestion and reconciliation.
-- Scenario planning and generation.
-- Unit, API and UI test generation.
-- Quality review and automatic correction.
-- Coverage calculation and traceability.
-- Test data and fixtures.
-- Test Library and script generation.
-- Playwright execution and recovery.
-
-## 2. Detect application-specific assumptions
-
-Identify hardcoded or implicitly embedded assumptions involving:
-
-- Auth demo requirements and identifiers.
-- Login, logout and authentication workflows.
-- Function names and API endpoints.
-- UI routes, controls and selectors.
-- Password constraints.
-- Session tokens and expected responses.
-- Test data and fixture names.
-- Expected assertion values.
-- Application-specific capability names.
-- Demo repository structure and technologies.
-- Generation prompts and few-shot examples.
-- Special-case quality or approval logic.
-- Coverage classification and requirement mapping.
-
-Distinguish legitimate generic patterns from demo-specific assumptions.
-
-For example, a generic mechanism that derives password boundaries from source evidence is acceptable. Hardcoding an eight-character password boundary for unrelated applications is not.
-
-## 3. Evaluation leakage
-
-Verify that:
-
-- The frozen 21-obligation Auth evaluation inventory is not used as generation input.
-- Qualification expectations are not embedded in production templates or prompts.
-- Demo-specific evaluation artifacts cannot influence unrelated projects.
-- Test cases are generated from application evidence rather than benchmark expectations.
-
-## 4. Generalization assessment
-
-Determine whether VATE can reasonably support applications with:
-
-- Different functional domains.
-- Different repository structures.
-- Different function, route and control names.
-- Applications without authentication.
-- CRUD workflows.
-- Multi-step business workflows.
-- Optional or absent requirements.
-- Different validation rules and expected outcomes.
-- Different test data requirements.
-
-Distinguish limitations of currently supported technology stacks from application-specific overfitting.
-
-Do not assume support for technologies that are not implemented.
-
-## 5. Bounded verification
-
-Where practical, use isolated deterministic fixtures or existing non-Auth test applications to validate material findings.
-
-Examples:
-
-- Rename function names, API paths and UI selectors.
-- Change input validation boundaries.
-- Replace authentication workflows with task or inventory management workflows.
-- Verify requirement-free discovery and planning.
-- Verify identical generic mechanisms operate on different application evidence.
-
-No lengthy live model generation.
-
-No modification of existing user projects.
-
-## 6. Findings
-
-For each material finding provide:
-
-- Finding ID.
-- Affected module.
-- File and function or line reference.
-- Specific hardcoded or implicit assumption.
-- Evidence.
-- Impact on unrelated applications.
-- Severity.
-- Recommended minimal correction.
-
-Classify each finding as:
-
-1. Confirmed application-specific production logic.
-2. Potential overfitting or generalization concern.
-3. Legitimate generic mechanism.
-4. Legitimate demo or test fixture.
-5. Evaluation leakage.
-
-Prioritize confirmed defects over speculative concerns.
-
-## 7. Deliverable
-
-Provide a concise report:
-
-`docs/reviews/generalization-audit.md`
-
-Include:
-
-- Exact commit reviewed.
-- Executive verdict.
-- Confirmed application-specific defects.
-- Potential generalization risks.
-- Evidence of generic functionality.
-- Evaluation leakage findings.
-- Release-blocking versus post-MVP recommendations.
-- Recommended second-application qualification approach.
-
-## Constraints
-
-- Read-only review of production code.
-- No production fixes.
-- No architecture redesign.
-- No live LLM generation jobs.
-- No changes to master or integration branches.
-- Preserve existing security and quality controls.
-
-Timebox: 60 minutes.
-
-At the timebox, return the report with actual findings and explicitly identify unreviewed areas.
-
-Do not continue indefinitely.
-
-The central question is:
-
-**Have we built a generic test engineering platform, or have repeated Auth demo remediation activities introduced application-specific behavior into production code?**
+Timebox: 10 minutes.
