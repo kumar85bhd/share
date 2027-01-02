@@ -1,331 +1,155 @@
-# VATE — Integrated Execution Stabilization and Product Walkthrough
+# VATE — Independent Generalization and Anti-Overfitting Audit
 
-## 1. Objective
+## Objective
 
-Stabilize the integrated VATE application and prepare a comprehensive visual walkthrough for product acceptance.
+Determine whether VATE remains a general-purpose AI test engineering platform or has unintentionally been optimized specifically for the Auth demo application during repeated remediation and qualification activities.
 
-Work from:
+## Baseline
 
-- Branch: `integration/vate-mvp-jan03`
-- Commit: `845ae11`
+Review `integration/vate-mvp-jan03` at commit `845ae11`.
 
-The integrated baseline is accepted for engineering UAT, but successful Unit, API and UI execution is mandatory for MVP release.
+Use an independent checkout or Git worktree.
 
-Do not merge to master.
+OMP is independently performing execution stabilization and product walkthrough activities.
 
-## 2. Priority 1 — API execution stabilization
+Do not interfere with its workspace.
 
-Investigate and correct the server-mediated API execution timeout on Windows.
+## 1. Review scope
 
-The generated API test passes manually in approximately 14.8 seconds but times out through VATE.
+Inspect the production implementation of:
 
-Determine the actual blocking stage using targeted diagnostics.
+- Projects and configuration.
+- Discovery and application understanding.
+- Knowledge base reuse.
+- Requirements ingestion and reconciliation.
+- Scenario planning and generation.
+- Unit, API and UI test generation.
+- Quality review and automatic correction.
+- Coverage calculation and traceability.
+- Test data and fixtures.
+- Test Library and script generation.
+- Playwright execution and recovery.
 
-Review:
+## 2. Detect application-specific assumptions
 
-- Pytest subprocess termination.
-- Standard output and error stream handling.
-- Windows job-object lifecycle.
-- Sandbox teardown.
-- VATE-owned child-process cleanup.
-- Execution worker completion.
+Identify hardcoded or implicitly embedded assumptions involving:
 
-Do not simply increase the timeout without establishing the root cause.
+- Auth demo requirements and identifiers.
+- Login, logout and authentication workflows.
+- Function names and API endpoints.
+- UI routes, controls and selectors.
+- Password constraints.
+- Session tokens and expected responses.
+- Test data and fixture names.
+- Expected assertion values.
+- Application-specific capability names.
+- Demo repository structure and technologies.
+- Generation prompts and few-shot examples.
+- Special-case quality or approval logic.
+- Coverage classification and requirement mapping.
 
-Preserve execution isolation, secure credentials, cancellation, resource cleanup and AUT lifecycle ownership.
+Distinguish legitimate generic patterns from demo-specific assumptions.
 
-Verify:
+For example, a generic mechanism that derives password boundaries from source evidence is acceptable. Hardcoding an eight-character password boundary for unrelated applications is not.
 
-- API execution completes through the Control Center.
-- Correct results and artifacts are persisted.
-- Failed API tests are accurately reported.
-- Rerun works correctly.
-- Unit and UI execution remain functional.
-- No orphaned VATE-owned processes remain.
+## 3. Evaluation leakage
 
-## 3. Priority 2 — Existing regression failures
+Verify that:
 
-Classify the 15 pre-existing vate-ui regression failures:
+- The frozen 21-obligation Auth evaluation inventory is not used as generation input.
+- Qualification expectations are not embedded in production templates or prompts.
+- Demo-specific evaluation artifacts cannot influence unrelated projects.
+- Test cases are generated from application evidence rather than benchmark expectations.
 
-- Execution grants: 7.
-- Credentials UI: 4.
-- Journey YAML: 2.
-- UI static checks: 1.
-- Edit provenance: 1.
+## 4. Generalization assessment
 
-For each failure identify:
+Determine whether VATE can reasonably support applications with:
 
-- Actual product defect or outdated test expectation.
-- Root cause.
+- Different functional domains.
+- Different repository structures.
+- Different function, route and control names.
+- Applications without authentication.
+- CRUD workflows.
+- Multi-step business workflows.
+- Optional or absent requirements.
+- Different validation rules and expected outcomes.
+- Different test data requirements.
+
+Distinguish limitations of currently supported technology stacks from application-specific overfitting.
+
+Do not assume support for technologies that are not implemented.
+
+## 5. Bounded verification
+
+Where practical, use isolated deterministic fixtures or existing non-Auth test applications to validate material findings.
+
+Examples:
+
+- Rename function names, API paths and UI selectors.
+- Change input validation boundaries.
+- Replace authentication workflows with task or inventory management workflows.
+- Verify requirement-free discovery and planning.
+- Verify identical generic mechanisms operate on different application evidence.
+
+No lengthy live model generation.
+
+No modification of existing user projects.
+
+## 6. Findings
+
+For each material finding provide:
+
+- Finding ID.
+- Affected module.
+- File and function or line reference.
+- Specific hardcoded or implicit assumption.
+- Evidence.
+- Impact on unrelated applications.
 - Severity.
-- User impact.
-- Whether it blocks MVP release.
+- Recommended minimal correction.
 
-Pay particular attention to execution authorization, credential handling and artifact provenance.
+Classify each finding as:
 
-Correct only confirmed release-blocking defects.
+1. Confirmed application-specific production logic.
+2. Potential overfitting or generalization concern.
+3. Legitimate generic mechanism.
+4. Legitimate demo or test fixture.
+5. Evaluation leakage.
 
-Do not weaken security controls or change tests merely to obtain passing results.
+Prioritize confirmed defects over speculative concerns.
 
-## 4. Priority 3 — Comprehensive product walkthrough
+## 7. Deliverable
 
-After stabilization, start the actual integrated application using the latest built frontend and backend.
+Provide a concise report:
 
-Perform a browser-based walkthrough from the perspective of a professional test engineer.
-
-Capture screenshots of every significant user-facing step, screen, dialog and resulting state.
-
-Use existing projects and persisted test cases where appropriate. Do not initiate lengthy live LLM generation jobs solely to obtain screenshots.
-
-Clearly distinguish existing persisted results from newly demonstrated actions.
-
-### A. Application startup and Settings
-
-Capture:
-
-1. Application landing page.
-2. Global model configuration.
-3. Model connection status.
-4. Relevant global application settings.
-5. Execution configuration, where applicable.
-
-Mask passwords, API keys, tokens and sensitive endpoint information.
-
-### B. Projects
-
-Capture:
-
-1. Project list.
-2. New project creation form.
-3. Source repository configuration.
-4. Optional requirements configuration.
-5. Test layer configuration, if applicable.
-6. Project creation confirmation.
-7. Project editing.
-8. Project selection and navigation.
-
-Demonstrate that requirements are optional in the project configuration.
-
-Do not delete existing projects.
-
-### C. Overview
-
-Capture:
-
-1. Newly created project overview.
-2. Existing analyzed project overview.
-3. Project progress and status.
-4. Available next actions.
-5. Any meaningful issues requiring attention.
-
-### D. Discovery
-
-Capture:
-
-1. Initial Discovery screen before analysis.
-2. Source scanning configuration.
-3. Analysis progress, where observable without restarting lengthy jobs.
-4. Completed application understanding.
-5. Application capabilities.
-6. Expanded capability details.
-7. Use cases and workflows.
-8. Registered requirements.
-9. AI-inferred behaviors.
-10. Requirement and source evidence details.
-11. Discovery results without provided requirements, if available.
-12. Transition to Scenario Generation.
-
-Show the actual default experience, including any excessive information, unclear instructions or unnecessary user confirmation activities.
-
-### E. Scenario Generation
-
-Capture:
-
-1. Initial Generate Test Cases view.
-2. Scope selection.
-3. Unit/API/UI layer selection.
-4. Generation action and available progress information.
-5. Completed or partially completed generation results.
-6. Generated test case summary.
-7. Application test plan, if present.
-8. Genuine generation blockers and resolution instructions.
-9. Any targeted generation or coverage-gap actions.
-10. Transition to Review & Sign Off.
-
-Do not present historical generation results as newly generated results.
-
-### F. Review & Sign Off
-
-Capture:
-
-1. Complete test case list.
-2. Search and filtering.
-3. Representative Unit positive or boundary case.
-4. Representative API positive case.
-5. Representative API negative case.
-6. Representative UI end-to-end journey.
-7. Test steps and corresponding expected outcomes.
-8. Required test data variables.
-9. Linked requirements or discovered behaviors.
-10. Passing quality review.
-11. Quality-blocked case and actionable finding.
-12. Test case editing.
-13. Individual approval.
-14. Bulk approval.
-15. Rejection workflow.
-16. Individual audited quality override.
-17. Approved test case detail.
-18. Transition to Test Library.
-
-Use isolated projects for any actions that change review or approval state.
-
-### G. Test Library — Detailed review required
-
-Capture every significant step of the approved-test-case-to-executable-script workflow.
+`docs/reviews/generalization-audit.md`
 
 Include:
 
-1. Initial Test Library view.
-2. Approved cases available for script generation.
-3. Script generation or publication action.
-4. Script-generation progress.
-5. Required test data identification.
-6. Test data availability and missing-data handling.
-7. Unit script generation result.
-8. API script generation result.
-9. UI Playwright script generation result.
-10. Generated script list.
-11. Script filtering by layer and status.
-12. Representative generated script detail for each layer.
-13. Test case and script associations.
-14. Requirement mapping.
-15. Script revision and provenance.
-16. Script edit or regeneration workflow, if supported.
-17. Script selection for execution.
-18. Transition to Execution.
+- Exact commit reviewed.
+- Executive verdict.
+- Confirmed application-specific defects.
+- Potential generalization risks.
+- Evidence of generic functionality.
+- Evaluation leakage findings.
+- Release-blocking versus post-MVP recommendations.
+- Recommended second-application qualification approach.
 
-Show how the user interacts with test data. Do not expose actual secret values in screenshots or source previews.
+## Constraints
 
-### H. Execution
+- Read-only review of production code.
+- No production fixes.
+- No architecture redesign.
+- No live LLM generation jobs.
+- No changes to master or integration branches.
+- Preserve existing security and quality controls.
 
-Capture:
+Timebox: 60 minutes.
 
-1. Execution landing page.
-2. Environment and AUT configuration.
-3. Test data selection or resolution.
-4. Script selection across Unit, API and UI.
-5. Headed/headless UI options, where supported.
-6. Execution preflight.
-7. Missing prerequisites and corrective guidance.
-8. Execution in progress.
-9. Successful Unit execution.
-10. Successful API execution.
-11. Successful UI execution.
-12. Execution summary.
-13. Step-level timings.
-14. Failure details.
-15. Screenshots and trace artifacts.
-16. Failed-test rerun.
-17. Previous execution history.
+At the timebox, return the report with actual findings and explicitly identify unreviewed areas.
 
-Use actual execution evidence and record the corresponding run identifiers.
+Do not continue indefinitely.
 
-### I. Traceability and Reports
+The central question is:
 
-Capture:
-
-1. Traceability by Requirement.
-2. Expanded requirement-to-test-case mapping.
-3. Unit/API/UI associations.
-4. Traceability by Test Case.
-5. Published script association.
-6. Latest execution result.
-7. Genuine uncovered requirements and behaviors.
-8. Export options.
-9. Reports overview and actual available reports.
-
-## 5. Screenshot capture standards
-
-- Capture screenshots from the actual running application.
-- Use a consistent desktop viewport, preferably 1440 × 900 or 1600 × 1000.
-- Retain enough navigation context to identify the module and selected project.
-- Capture both default views and relevant expanded details.
-- Use additional screenshots where scrolling is required.
-- Do not crop out important information or actions.
-- Do not fabricate application states.
-- Do not hide genuine defects.
-- Redact credentials and sensitive information.
-- Avoid duplicating screenshots where no meaningful state has changed.
-- Explicitly document unavailable or unsupported workflow steps rather than silently omitting them.
-
-## 6. HTML walkthrough report
-
-Create:
-
-`VATE_Integrated_Product_Walkthrough.html`
-
-The report must be self-contained and readable offline without network access.
-
-Embed all screenshots within the HTML so the file can be transferred and reviewed independently.
-
-Include:
-
-- Application version, branch and commit.
-- Review environment and date.
-- Clickable table of contents.
-- Sections A–I corresponding to the walkthrough above.
-- Screenshots in actual workflow order.
-- Click-to-enlarge screenshot capability.
-- A short description of the action performed.
-- Expected behavior.
-- Actual observed behavior.
-- PASS / FAIL / PARTIAL / NOT VERIFIED status.
-- Brief functional or UX observations where applicable.
-
-Keep the report visually clean and easy to navigate. Screenshots should be the primary content, not lengthy explanations.
-
-Also retain the original screenshots separately in:
-
-`docs/reviews/walkthrough/screenshots/`
-
-Provide a screenshot index linking each screenshot to its module and walkthrough step.
-
-## 7. Preserve existing functionality
-
-- Existing projects and historical records.
-- All critical quality and approval corrections.
-- Discovery knowledge reuse.
-- E2 mapping and traceability improvements.
-- Secure fixture handling.
-- Rachit's Test Library and Execution functionality.
-- Model telemetry.
-- Existing integration contracts.
-
-No unrelated feature additions or architecture redesign.
-
-## 8. Deliverables
-
-1. API execution root cause and correction.
-2. Actual execution results for Unit, API and UI.
-3. Classification of the 15 pre-existing regression failures.
-4. Relevant regression test results.
-5. Git branch and commit.
-6. `VATE_Integrated_Product_Walkthrough.html`.
-7. Original screenshot directory and screenshot index.
-8. Concise list of remaining release blockers.
-
-## 9. Time management
-
-Timebox execution stabilization to 60–90 minutes.
-
-Checkpoint the implementation before beginning the walkthrough.
-
-Allow a separate 45–60 minute timebox for browser walkthrough and HTML generation.
-
-Do not restart full application generation or spend hours waiting for model inference.
-
-If a screen or workflow cannot be reached, document the reason and move to the next step.
-
-The objective is to provide a truthful, comprehensive view of the integrated product for manual functional and UX acceptance.
-
-Do not claim final release readiness until all mandatory acceptance criteria have been verified.
+**Have we built a generic test engineering platform, or have repeated Auth demo remediation activities introduced application-specific behavior into production code?**
