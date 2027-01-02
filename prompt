@@ -1,44 +1,16 @@
-G2 checkpoint conditionally accepted. Proceed with G3 only.
+We need to accelerate closure without compromising product integrity.
 
-Continue in the existing isolated worktree on `fix/application-generalization` from commit `a5ce0fd`.
+1. Continue monitoring the existing UI execution, but stop waiting indefinitely. Allow a maximum of 15 additional minutes before checkpointing its status.
+2. Start the browser walkthrough and screenshot collection immediately, in parallel where safe. Do not make the walkthrough dependent on the current execution finishing.
+3. Reuse today's actual Unit/API/UI execution evidence and artifacts wherever applicable. Clearly identify the run ID and build revision.
+4. No further root-cause diagnostics, repeated execution attempts, dependency installations or broad regression runs during this phase.
+5. Complete the self-contained HTML walkthrough, including every user-facing step from project creation through Discovery, Scenarios, Review & Sign Off, Test Library, Execution and Traceability.
+6. Ensure all credentials and sensitive configuration are redacted.
+7. Preserve and push all verified work on the existing integration branch. Do not merge to master or interfere with OpenCode.
+8. Provide the remaining release blockers and exact commit hash.
 
-Address G-01 and G-07 from `generalization-audit.md`.
+Target: walkthrough and closure checkpoint within the next 45–60 minutes.
 
-**G-01 — Legacy demo-specific implementation isolation**
+Separately, recommend which remaining verification tasks could be performed on our Linux server to avoid Windows process-startup overhead. Do not deploy anything there yet.
 
-- Identify whether the legacy demo-hardcoded MVP stack is reachable through normal V6 application workflows, startup commands, API routes or execution paths.
-- Ensure normal VATE projects cannot accidentally use demo-specific implementation paths.
-- Preserve explicitly selected demo mode.
-- Do not undertake large-scale legacy code deletion or unrelated architectural refactoring.
-
-**G-07 — Demo template and fixture isolation**
-
-- Verify demo credentials, sample users, requirement paths, template defaults and other demo-specific sentinels cannot influence normal projects.
-- Ensure demo mode remains explicitly selected and clean mode remains the default.
-- Verify normal projects work without requirements or demo fixtures.
-
-**Regression investigation**
-
-- Investigate the recurring demo bundle digest mismatch reported in G1 and G2.
-- Establish whether the mismatch is caused by source changes, packaging, Windows checkout normalization or a genuine integrity defect.
-- Do not blindly regenerate digests, bypass integrity checks or weaken tests.
-- Fix only a clearly established issue within scope; otherwise document it.
-
-**Verification**
-
-- Add focused deterministic tests proving normal-project isolation.
-- Verify explicit demo mode remains functional where possible.
-- Run targeted G1/G2/G3 regressions.
-- Report all failures, skips and unverified areas honestly.
-
-**Constraints**
-
-- Maximum 60-minute timebox, intermediate checkpoint after 30 minutes.
-- No live LLM calls or full generation jobs.
-- No new branches, no merge, no changes to master or OMP's workspace.
-- No unrelated UI changes or new features.
-- Preserve existing user projects, approvals, security, execution and traceability contracts.
-
-Commit and push only relevant changes to `fix/application-generalization`.
-
-Provide the acceptance matrix, regression results, commit hash and remaining limitations. Stop after G3.
+We are prioritizing a stable release candidate and real application qualification, not further engineering expansion.
