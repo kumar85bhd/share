@@ -1,16 +1,15 @@
-We need to accelerate closure without compromising product integrity.
+G1–G3 implementation is accepted as an engineering checkpoint.
 
-1. Continue monitoring the existing UI execution, but stop waiting indefinitely. Allow a maximum of 15 additional minutes before checkpointing its status.
-2. Start the browser walkthrough and screenshot collection immediately, in parallel where safe. Do not make the walkthrough dependent on the current execution finishing.
-3. Reuse today's actual Unit/API/UI execution evidence and artifacts wherever applicable. Clearly identify the run ID and build revision.
-4. No further root-cause diagnostics, repeated execution attempts, dependency installations or broad regression runs during this phase.
-5. Complete the self-contained HTML walkthrough, including every user-facing step from project creation through Discovery, Scenarios, Review & Sign Off, Test Library, Execution and Traceability.
-6. Ensure all credentials and sensitive configuration are redacted.
-7. Preserve and push all verified work on the existing integration branch. Do not merge to master or interfere with OpenCode.
-8. Provide the remaining release blockers and exact commit hash.
+Complete a documentation-only handover:
 
-Target: walkthrough and closure checkpoint within the next 45–60 minutes.
+1. Preserve and commit `docs/reviews/generalization-audit.md`.
+2. Produce a concise consolidated G1–G3 closure report containing all seven findings, correction locations, commit references, regression results, remaining failures and limitations.
+3. Explicitly document the fresh-checkout demo build artifact requirement.
+4. Record recommended post-merge verification, including prevention of automatic demo project creation when navigating without an active project.
+5. Confirm the current branch, remote commit and working-tree status.
 
-Separately, recommend which remaining verification tasks could be performed on our Linux server to avoid Windows process-startup overhead. Do not deploy anything there yet.
+No production code changes, test reruns, model calls, new branches or merges.
 
-We are prioritizing a stable release candidate and real application qualification, not further engineering expansion.
+Timebox: 10–15 minutes.
+
+Push documentation to the existing `fix/application-generalization` branch and stop.
