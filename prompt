@@ -1,66 +1,37 @@
-G0 is accepted. Proceed with G1 only.
+G1 checkpoint accepted. Proceed with G2 only.
 
-GIT AND WORKSPACE
+Continue in the existing isolated worktree on branch `fix/application-generalization`, starting from commit `88892f0`.
 
-Create a new isolated worktree named VATE-V6-generalization
-from commit 845ae11 of origin/integration/vate-mvp-jan03.
+Address the following findings from `generalization-audit.md`:
 
-Create branch fix/application-generalization.
+**G-04 — Generic export and requirement parsing**
+- Remove demo-specific password literal checks from generic export validation.
+- Preserve credential protection through generic secret and fixture handling. Do not weaken any security controls.
+- Remove demo-specific heading assumptions from generic requirements parsing while preserving protection of sensitive fixture data.
 
-Do not modify the existing VATE-V6-scenario-fe worktree
-used by OMP.
+**G-06 — Journey authentication assumptions**
+- Remove hardcoded assumptions that protected journeys always require username/password login.
+- Derive authentication and prerequisite journeys from actual application evidence and explicitly configured prerequisites.
+- Support applications without authentication.
+- Support alternative authentication mechanisms without inventing unsupported steps.
+- Preserve existing journey approval, credential handling, and execution contracts.
 
-Preserve the existing audit worktree and all untracked
-files in the main workspace.
+Verification:
+- Add focused deterministic tests using non-demo examples.
+- Verify existing legitimate password-based journeys still work.
+- Verify unauthenticated journeys do not receive an unnecessary login step.
+- Verify unsupported authentication prerequisites are reported rather than fabricated.
+- Run relevant targeted regressions.
+- Compare any failures against the pre-change baseline.
 
-Use docs/reviews/generalization-audit.md as your reference.
-Copy only the audit report into your new workspace if needed.
+Constraints:
+- Maximum 60-minute timebox; provide an intermediate checkpoint after 30 minutes.
+- No live LLM calls or full generation jobs.
+- Do not modify G-01 or G-07 yet.
+- Do not modify OMP's worktree, integration branch, master, or existing user projects.
+- Do not create another branch.
+- No unrelated refactoring or UI changes.
 
-G1 TASKS
+Commit and push only G2 changes to the existing branch.
 
-G-02: Remove application-specific Auth and Task Board
-qualification expectations from shared production prompts.
-Replace them with generic evidence-grounded instructions.
-
-G-03: Remove hardcoded display_name handling and mandatory
-demo-specific fixture assumptions.
-Derive dynamic values and required data from application
-evidence and configuration.
-
-G-05: Replace hardcoded Discovery gap-answering topic maps
-with generic evidence and capability associations.
-Do not invent unsupported expected behavior.
-
-VERIFICATION
-
-Use deterministic tests and non-Auth fixtures.
-
-Verify that:
-- Arbitrary dynamic fields are supported.
-- Different application capabilities are handled.
-- No demo-specific assumptions remain in the corrected paths.
-- Quality gates, traceability, knowledge reuse and
-  credential protection remain intact.
-
-CONSTRAINTS
-
-- Do not address other generalization findings yet.
-- No live model calls.
-- No architecture redesign or unrelated refactoring.
-- Do not modify downstream integration contracts.
-- Commit only relevant files.
-- Do not include project data, handover ZIPs or unrelated
-  untracked files.
-- Push only fix/application-generalization.
-- Do not merge into any other branch.
-
-DELIVERABLE
-
-Return a concise summary:
-Finding | Correction | Verification | Status
-
-Include regression results, commit ID, push status and
-remaining limitations.
-
-Timebox: 60 minutes.
-Checkpoint and stop at the timebox.
+Return a concise acceptance matrix, test results, commit hash, and remaining limitations. Stop after G2.
