@@ -1,35 +1,66 @@
-Perform a read-only Git readiness check before starting
-the generalization corrections.
+G0 is accepted. Proceed with G1 only.
 
-1. Fetch the latest remote branch information.
+GIT AND WORKSPACE
 
-2. Report the current branch and HEAD commit for:
-   - master
-   - integration/vate-mvp-jan03
-   - experiment/generation-performance
-   - vate-ui
-   - fix/application-generalization, if it exists
+Create a new isolated worktree named VATE-V6-generalization
+from commit 845ae11 of origin/integration/vate-mvp-jan03.
 
-3. Verify whether the integration branch contains:
-   - Upstream checkpoint aecbe4e
-   - Rachit's checkpoint 5580606
-   - Integrated checkpoint 845ae11
+Create branch fix/application-generalization.
 
-4. Identify any newer commits on the relevant branches
-   that are not incorporated into the integration branch.
+Do not modify the existing VATE-V6-scenario-fe worktree
+used by OMP.
 
-5. List existing Git worktrees and their checked-out
-   branches.
+Preserve the existing audit worktree and all untracked
+files in the main workspace.
 
-6. Check your own working directory for uncommitted changes.
+Use docs/reviews/generalization-audit.md as your reference.
+Copy only the audit report into your new workspace if needed.
 
-7. Recommend the appropriate baseline and isolated
-   worktree for the generalization corrections, without
-   interfering with OMP's ongoing work.
+G1 TASKS
 
-Return a concise branch and commit matrix.
+G-02: Remove application-specific Auth and Task Board
+qualification expectations from shared production prompts.
+Replace them with generic evidence-grounded instructions.
 
-Do not create branches, switch branches, merge, rebase,
-stash, delete files or modify production code.
+G-03: Remove hardcoded display_name handling and mandatory
+demo-specific fixture assumptions.
+Derive dynamic values and required data from application
+evidence and configuration.
 
-Timebox: 10 minutes.
+G-05: Replace hardcoded Discovery gap-answering topic maps
+with generic evidence and capability associations.
+Do not invent unsupported expected behavior.
+
+VERIFICATION
+
+Use deterministic tests and non-Auth fixtures.
+
+Verify that:
+- Arbitrary dynamic fields are supported.
+- Different application capabilities are handled.
+- No demo-specific assumptions remain in the corrected paths.
+- Quality gates, traceability, knowledge reuse and
+  credential protection remain intact.
+
+CONSTRAINTS
+
+- Do not address other generalization findings yet.
+- No live model calls.
+- No architecture redesign or unrelated refactoring.
+- Do not modify downstream integration contracts.
+- Commit only relevant files.
+- Do not include project data, handover ZIPs or unrelated
+  untracked files.
+- Push only fix/application-generalization.
+- Do not merge into any other branch.
+
+DELIVERABLE
+
+Return a concise summary:
+Finding | Correction | Verification | Status
+
+Include regression results, commit ID, push status and
+remaining limitations.
+
+Timebox: 60 minutes.
+Checkpoint and stop at the timebox.
