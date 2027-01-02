@@ -1,15 +1,24 @@
-G1–G3 implementation is accepted as an engineering checkpoint.
+Perform controlled integration only.
 
-Complete a documentation-only handover:
+1. Fetch remote branches and verify the latest commits.
+2. Confirm the existing integration branch `integration/vate-mvp-jan03` contains checkpoint `d4eee71`.
+3. Confirm `fix/application-generalization` contains OpenCode's G1–G3 checkpoint `aa18696` and identify any subsequent documentation commits.
+4. Confirm the worktrees are clean or safely account for uncommitted changes. Preserve a pre-merge checkpoint.
+5. Merge `fix/application-generalization` into `integration/vate-mvp-jan03`.
+6. Resolve conflicts carefully, particularly in `v5.py`, `sandbox_demo.py`, script templates and journey handling. Preserve both branches' functionality.
+7. Run focused deterministic regression tests covering generalization, execution stabilization, quality gates, credential protection and journey compilation.
+8. Verify the frontend build.
+9. Commit and push the consolidated integration branch.
 
-1. Preserve and commit `docs/reviews/generalization-audit.md`.
-2. Produce a concise consolidated G1–G3 closure report containing all seven findings, correction locations, commit references, regression results, remaining failures and limitations.
-3. Explicitly document the fresh-checkout demo build artifact requirement.
-4. Record recommended post-merge verification, including prevention of automatic demo project creation when navigating without an active project.
-5. Confirm the current branch, remote commit and working-tree status.
+Do not modify master, delete branches, force-push, launch live LLM jobs or introduce unrelated fixes.
 
-No production code changes, test reruns, model calls, new branches or merges.
+If a critical regression or ambiguous conflict occurs, stop and report it without weakening existing controls.
 
-Timebox: 10–15 minutes.
+Return:
+- Before/after commit hashes.
+- Merge conflicts and resolutions.
+- Regression results.
+- Confirmation of branch ancestry.
+- Remaining issues.
 
-Push documentation to the existing `fix/application-generalization` branch and stop.
+Timebox: 45 minutes. Stop after integration.
